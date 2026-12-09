@@ -1,0 +1,120 @@
+{
+  "hero": {
+    "impact": "IMPACT",
+    "measuredNotClaimed": "Measured, not claimed.",
+    "impactIsTheLast": "Impact is the last stage of the Sensegrass loop. Every intervention is tracked against its baseline, so results are shown, not asserted."
+  },
+  "resultsWhatThe": {
+    "results": "RESULTS",
+    "whatTheEngineHas": "What the engine has delivered so far.",
+    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+  },
+  "caseStudiesAnd": {
+    "caseStudiesAndPilots": "CASE STUDIES AND PILOTS",
+    "fromFieldTrialsTo": "From field trials to city pilots."
+  },
+  "recognitionRecognisedOn": {
+    "recognition": "RECOGNITION",
+    "recognisedOnGlobalStages": "Recognised on global stages."
+  },
+  "howWeMeasure": {
+    "howWeMeasure": "HOW WE MEASURE",
+    "threeRulesForEvery": "Three rules for every result we publish."
+  },
+  "runAPilot": {
+    "runAPilotAnd": "Run a pilot and measure the result on your own land.",
+    "runAPilot": "Run a pilot",
+    "seeSolutions": "See solutions"
+  },
+  "data": {
+    "results": [
+      {
+        "v": "[00]",
+        "k": "Farms using YieldSync"
+      },
+      {
+        "v": "[00]",
+        "k": "Hectares under monitoring"
+      },
+      {
+        "v": "[00]%",
+        "k": "Fertiliser savings in field trials"
+      },
+      {
+        "v": "[00]",
+        "k": "Pilots across land and cities"
+      }
+    ],
+    "cases": [
+      {
+        "p": "YIELDSYNC · FIELD TRIAL",
+        "t": "[Fertiliser optimisation, region]",
+        "d": "Context: [farm size, crop, season]\nIntervention: [zone-based input plan]\nOutcome: [measured change vs baseline]"
+      },
+      {
+        "p": "TERRAINSYNC · PILOT",
+        "t": "[Land restoration, region]",
+        "d": "Context: [area, degradation type]\nIntervention: [restoration plan]\nOutcome: [measured change vs baseline]"
+      },
+      {
+        "p": "URBANSYNC · PILOT",
+        "t": "[Green cover, city]",
+        "d": "Context: [site, heat and cover baseline]\nIntervention: [green infrastructure]\nOutcome: [measured change vs baseline]"
+      }
+    ],
+    "awards": [
+      {
+        "n": "Oct 2024",
+        "t": "Milestone Makers",
+        "d": "Selected for the Fall 2024 Milestone Makers cohort."
+      },
+      {
+        "n": "Sep 2024",
+        "t": "Nasdaq",
+        "d": "Recognised among the Top 100 Climate Change Solutions."
+      },
+      {
+        "n": "Aug 2024",
+        "t": "MIT Technology Review",
+        "d": "Founder Lalit Gautam named an Innovator Under 35."
+      },
+      {
+        "n": "Aug 2024",
+        "t": "MIT Solve",
+        "d": "Featured as an innovative soil intelligence solution."
+      },
+      {
+        "n": "Jun 2024",
+        "t": "Forbes 30 Under 30 Asia",
+        "d": "Sensegrass named on the 2024 list."
+      },
+      {
+        "n": "Jun 2024",
+        "t": "G20 Innovation League",
+        "d": "Represented India with its agricultural technology."
+      },
+      {
+        "n": "2020",
+        "t": "Cisco Global Problem Solver Challenge",
+        "d": "India Impact Grand Prize winner."
+      }
+    ],
+    "rules": [
+      {
+        "n": "01",
+        "t": "Baseline first",
+        "d": "Every site is measured before an intervention, so change is compared with where it started."
+      },
+      {
+        "n": "02",
+        "t": "Outcomes, not activity",
+        "d": "We report what changed on the land, not how many alerts or reports were produced."
+      },
+      {
+        "n": "03",
+        "t": "Illustrative is labelled",
+        "d": "Any example that is not a verified customer result says so, on the page where it appears."
+      }
+    ]
+  }
+}

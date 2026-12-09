@@ -1,11 +1,12 @@
 {
-  "name": "site",
-  "version": "0.1.0",
+  "name": "sensegrass-website",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "cms:config": "python3 scripts/build_cms_config.py"
   },
   "dependencies": {
     "react": "19.1.0",

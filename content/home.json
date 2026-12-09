@@ -1,0 +1,179 @@
+{
+  "loadingScreen": {
+    "sense": "SENSE",
+    "grass": "GRASS"
+  },
+  "hero": {
+    "aiPoweredEnvironmentalIntelligen": "AI-POWERED ENVIRONMENTAL INTELLIGENCE",
+    "understandTheEnvironment": "Understand the Environment.",
+    "transformTheWayWe": "Transform the Way We Act.",
+    "sensegrassTurnsComplexEnvironmen": "Sensegrass turns complex environmental and geospatial data into actionable intelligence for agriculture, cities, businesses and communities.",
+    "poweredByAiSatellite": "Powered by AI, satellite observations, geospatial analytics and connected environmental sensing.",
+    "exploreThePlatform": "Explore the Platform",
+    "bookADemo": "Book a Demo",
+    "activeLayer": "ACTIVE LAYER",
+    "vegetationAndLand": "Vegetation and land",
+    "urbanHeatAndGreen": "Urban heat and green cover",
+    "illustrativeViewOneConnected": "Illustrative view · one connected intelligence platform"
+  },
+  "theProblem": {
+    "theProblemWithClimate": "THE PROBLEM WITH CLIMATE MONITORING",
+    "dashboardsTellUsThe": "Dashboards tell us the world is changing. Sensegrass tells us what to do about it, and proves that it worked."
+  },
+  "theLivingRock": {
+    "aNewCategoryAi": "[ A new category · AI climate action ]",
+    "fromEnvironmentalIntelligence": "From environmental intelligence",
+    "toIntervention": "to intervention.",
+    "everyMeasuredOutcomeFeeds": "↺ Every measured outcome feeds the next decision — the loop learns."
+  },
+  "whyItCompounds": {
+    "whyItCompounds": "WHY IT COMPOUNDS",
+    "aClosedLoopThat": "A closed loop that learns.",
+    "everyInterventionIsMeasured": "Every intervention is measured against its baseline, and the result feeds the next decision. Monitoring companies stop after Sense. Sensegrass runs the full loop, and each turn makes the engine better.",
+    "everyOutcome": "every outcome",
+    "becomesSignal": "becomes signal",
+    "sense": "Sense",
+    "think": "Think",
+    "act": "Act",
+    "measure": "Measure"
+  },
+  "proof": {
+    "proof": "PROOF",
+    "resultsFromTheField": "Results from the field.",
+    "seeCaseStudiesAnd": "See case studies and pilots →",
+    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+  },
+  "trust": {
+    "recognisedAndTrusted": "RECOGNISED AND TRUSTED",
+    "backedByPeopleWho": "Backed by people who look closely.",
+    "customerOrPartnerQuote": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the result they saw.]”",
+    "nameRoleOrganisation": "[NAME] · [ROLE], [ORGANISATION]",
+    "partnersAndCustomers": "PARTNERS AND CUSTOMERS"
+  },
+  "faq": {
+    "questions": "QUESTIONS",
+    "beforeYouBookA": "Before you book a demo.",
+    "somethingWeHavenT": "Something we haven't covered?",
+    "talkToTheTeam": "Talk to the team"
+  },
+  "finalCta": {
+    "startAConversation": "START A CONVERSATION",
+    "stopWatchingThePlanet": "Stop watching the planet change. Start acting on it.",
+    "bookADemo": "Book a demo",
+    "runAPilot": "Run a pilot",
+    "partner": "Partner"
+  },
+  "data": {
+    "problems": [
+      {
+        "n": "01",
+        "t": "Dashboards",
+        "d": "They show that the world is changing, but not how to fix it."
+      },
+      {
+        "n": "02",
+        "t": "Data without action",
+        "d": "Without a decision attached, environmental data is just noise."
+      },
+      {
+        "n": "03",
+        "t": "Monitoring is a commodity",
+        "d": "Sensing is everywhere now. Intelligence is the frontier."
+      },
+      {
+        "n": "04",
+        "t": "Passive observation",
+        "d": "Sensegrass breaks the cycle of watching and waiting."
+      }
+    ],
+    "proof": [
+      {
+        "v": "[00]",
+        "k": "Farms using YieldSync"
+      },
+      {
+        "v": "[00]",
+        "k": "Hectares under monitoring"
+      },
+      {
+        "v": "[00]%",
+        "k": "Fertiliser savings in field trials"
+      },
+      {
+        "v": "[00]",
+        "k": "Pilots across land and cities"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What does Sensegrass actually do?",
+        "a": "It turns satellite, sensor, weather and geospatial data into specific recommendations — what to do, where and how much — then measures whether the intervention worked."
+      },
+      {
+        "q": "Who is it for?",
+        "a": "Farms and agribusinesses (YieldSync), land and landscape managers (TerrainSync), and cities (UrbanSync), all on one intelligence layer."
+      },
+      {
+        "q": "Where does the data come from?",
+        "a": "Satellite imagery, connected field sensors, weather feeds, GIS and other environmental datasets, combined into a hyper-local picture of each site."
+      },
+      {
+        "q": "Do I need to install hardware?",
+        "a": "[ANSWER — e.g. which parts work from satellite data alone and when field sensors are added.]"
+      },
+      {
+        "q": "How do you prove the impact?",
+        "a": "Every intervention is compared against its baseline using historical data and performance indicators, so results are measured rather than assumed."
+      },
+      {
+        "q": "How do we get started?",
+        "a": "[ANSWER — e.g. a demo, then a scoped pilot on one site, typical timeline and cost.]"
+      }
+    ],
+    "stages": [
+      {
+        "t": "Observe",
+        "g": "Sense",
+        "tag": "01 · Observe — reading the site",
+        "b": "Satellite imagery, field sensors, weather, GIS and environmental datasets build a hyper-local picture of each place.",
+        "tags": "Satellite · Sensors · Weather · GIS"
+      },
+      {
+        "t": "Analyse",
+        "g": "Think",
+        "tag": "02 · Analyse — finding what is changing",
+        "b": "AI, geospatial analytics, image processing and environmental modelling turn those signals into an understanding of what is changing and why.",
+        "tags": "AI/ML · Geospatial analytics · Modelling"
+      },
+      {
+        "t": "Recommend",
+        "g": "Think",
+        "tag": "03 · Recommend — what, where, how much",
+        "b": "Location-specific insights, resource estimates and intervention recommendations: what to do, where, and with how much.",
+        "tags": "Resource estimation · Prescriptive recommendations"
+      },
+      {
+        "t": "Act",
+        "g": "Act",
+        "tag": "04 · Act — from screen to ground",
+        "b": "Operational workflows, implementation plans, alerts and task management move the recommendation from screen to ground.",
+        "tags": "Workflows · Alerts · Task management"
+      },
+      {
+        "t": "Measure",
+        "g": "Act",
+        "tag": "05 · Measure — proving the return",
+        "b": "Historical comparisons, performance indicators and intervention outcomes show the return, and feed the next decision.",
+        "tags": "Outcomes · Resource ROI · Feedback loop"
+      }
+    ],
+    "awards": [
+      "Forbes 30 Under 30 Asia",
+      "MIT Solve",
+      "Cisco Global Problem Solver",
+      "G20 Innovation League",
+      "Nasdaq Top 100 Climate Solutions",
+      "MIT Technology Review Innovators Under 35"
+    ]
+  }
+}

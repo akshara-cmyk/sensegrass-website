@@ -1,0 +1,259 @@
+{
+  "header": {
+    "oneEngineEveryLandscape": "[ One engine · every landscape ]",
+    "farmsAndForests": "Farms and forests",
+    "onOneIntelligenceLayer": "on one intelligence layer.",
+    "watchEachLandscapeFrom": "Watch each landscape from above, and where Sensegrass steps in at every stage.",
+    "satellitePassCropVigour": "Satellite pass · crop vigour",
+    "droneViewWheatField": "Drone view · wheat field ·",
+    "day000": "Day 000",
+    "illustrativeImagery": "Illustrative imagery",
+    "forestGain": "Forest gain",
+    "before": "Before",
+    "now": "Now",
+    "satelliteViewTropicalForest": "Satellite view · tropical forest ·",
+    "clearSky": "Clear sky"
+  },
+  "data": {
+    "tabs": [
+      {
+        "n": "01",
+        "place": "Farms",
+        "name": "YieldSync"
+      },
+      {
+        "n": "02",
+        "place": "Forests and land",
+        "name": "TerrainSync"
+      }
+    ],
+    "terrainCallouts": [
+      [
+        {
+          "fx": 0.2,
+          "fy": 0.4,
+          "tag": "Sense · multi-sensor",
+          "t": "Satellites, every pass",
+          "b": "Optical, radar, thermal and climate data, fused for each hectare."
+        },
+        {
+          "fx": 0.8,
+          "fy": 0.62,
+          "tag": "Sense · canopy",
+          "t": "Canopy health at 10 m",
+          "b": "Vegetation indices show how dense and healthy the forest is."
+        }
+      ],
+      [
+        {
+          "fx": 0.4,
+          "fy": 0.8,
+          "tag": "Sense · radar",
+          "t": "Sees through monsoon cloud",
+          "b": "Radar keeps watching when optical images are blocked."
+        },
+        {
+          "fx": 0.62,
+          "fy": 0.48,
+          "tag": "Think · change detected",
+          "t": "New road and clearing flagged",
+          "b": "The area is measured and an alert goes out before it spreads."
+        }
+      ],
+      [
+        {
+          "fx": 0.3,
+          "fy": 0.36,
+          "tag": "Think · fire readiness",
+          "t": "Dry fuel, low rain, rising risk",
+          "b": "Fire readiness is tracked month by month from weather and dryness."
+        },
+        {
+          "fx": 0.72,
+          "fy": 0.32,
+          "tag": "Act · hotspot",
+          "t": "Fire caught early",
+          "b": "A thermal hotspot triggers an alert to the field team."
+        }
+      ],
+      [
+        {
+          "fx": 0.57,
+          "fy": 0.62,
+          "tag": "Act · restoration",
+          "t": "Replant where it matters",
+          "b": "Restoration is planned for the cleared and burnt patches."
+        },
+        {
+          "fx": 0.7,
+          "fy": 0.36,
+          "tag": "Measure · regrowth",
+          "t": "Saplings tracked from space",
+          "b": "Green cover is measured each pass as the forest returns."
+        }
+      ],
+      [
+        {
+          "fx": 0.38,
+          "fy": 0.5,
+          "tag": "Measure · before and after",
+          "t": "Then and now, side by side",
+          "b": "Any two dates compared with a swipe."
+        },
+        {
+          "fx": 0.62,
+          "fy": 0.48,
+          "tag": "Measure · report",
+          "t": "Forest gain, verified",
+          "b": "Gain and carbon recovery exported for EUDR, ESG and carbon reporting."
+        }
+      ]
+    ],
+    "yieldCallouts": [
+      [
+        {
+          "fx": 0.24,
+          "fy": 0.32,
+          "top": true,
+          "left": true,
+          "tag": "Sense · soil",
+          "t": "Soil read before the first pass",
+          "b": "Sensors and satellite map moisture, salinity and organic carbon, zone by zone."
+        },
+        {
+          "fx": 0.74,
+          "fy": 0.68,
+          "top": false,
+          "left": false,
+          "tag": "Think · tillage",
+          "t": "Tillage only where it pays",
+          "b": "Depth and timing set by soil condition, so no pass is wasted."
+        }
+      ],
+      [
+        {
+          "fx": 0.3,
+          "fy": 0.64,
+          "top": false,
+          "left": true,
+          "tag": "Think · seeding",
+          "t": "Variable-rate sowing",
+          "b": "Seed density changes with the potential of each zone."
+        },
+        {
+          "fx": 0.76,
+          "fy": 0.3,
+          "top": true,
+          "left": false,
+          "tag": "Sense · weather",
+          "t": "The right sowing window",
+          "b": "Forecasts and soil moisture pick the days that give the best start."
+        }
+      ],
+      [
+        {
+          "fx": 0.28,
+          "fy": 0.36,
+          "top": true,
+          "left": true,
+          "tag": "Sense · satellite",
+          "t": "Crop vigour, every pass",
+          "b": "Satellite imagery tracks how each part of the field is growing."
+        },
+        {
+          "fx": 0.64,
+          "fy": 0.46,
+          "top": true,
+          "left": false,
+          "tag": "Think · alert",
+          "t": "Weak zone flagged early",
+          "b": "Growth falling behind here: likely nitrogen deficit."
+        }
+      ],
+      [
+        {
+          "fx": 0.64,
+          "fy": 0.46,
+          "top": true,
+          "left": false,
+          "tag": "Act · prescription",
+          "t": "Treat the zone, not the field",
+          "b": "The sprayer applies inputs only where the crop needs them."
+        },
+        {
+          "fx": 0.22,
+          "fy": 0.7,
+          "top": false,
+          "left": true,
+          "tag": "Act · in the cab",
+          "t": "Prescription sent to the machine",
+          "b": "Rates and zone boundaries load straight into the sprayer."
+        }
+      ],
+      [
+        {
+          "fx": 0.3,
+          "fy": 0.3,
+          "top": true,
+          "left": true,
+          "tag": "Measure · forecast",
+          "t": "Yield forecast, weeks ahead",
+          "b": "Expected yield and harvest date from the season’s data."
+        },
+        {
+          "fx": 0.76,
+          "fy": 0.68,
+          "top": false,
+          "left": false,
+          "tag": "Measure · return",
+          "t": "Result feeds next season",
+          "b": "The yield map is compared with the baseline, and the engine learns."
+        }
+      ]
+    ],
+    "terrainStages": [
+      {
+        "t": "Observe",
+        "n": "01 · Sense"
+      },
+      {
+        "t": "Detect",
+        "n": "02 · Think"
+      },
+      {
+        "t": "Fire risk",
+        "n": "03 · Think"
+      },
+      {
+        "t": "Restore",
+        "n": "04 · Act"
+      },
+      {
+        "t": "Verify",
+        "n": "05 · Measure"
+      }
+    ],
+    "yieldStages": [
+      {
+        "t": "Prepare",
+        "n": "01 · Sense"
+      },
+      {
+        "t": "Sow",
+        "n": "02 · Think"
+      },
+      {
+        "t": "Grow",
+        "n": "03 · Sense"
+      },
+      {
+        "t": "Treat",
+        "n": "04 · Act"
+      },
+      {
+        "t": "Harvest",
+        "n": "05 · Measure"
+      }
+    ]
+  }
+}

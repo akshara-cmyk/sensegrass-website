@@ -1,0 +1,182 @@
+{
+  "hero": {
+    "platformTheEnvironmentalAction": "PLATFORM · THE ENVIRONMENTAL ACTION AI",
+    "oneEngineThatSenses": "One engine that senses, thinks and acts.",
+    "sensegrassConnectsSatelliteSenso": "Sensegrass connects satellite, sensor and environmental data to AI that prescribes interventions, then measures what each one achieved. Monitoring stops at the first step; Sensegrass runs the whole loop."
+  },
+  "howItWorks": {
+    "howItWorks": "HOW IT WORKS",
+    "senseThinkActIn": "Sense. Think. Act. In five stages."
+  },
+  "architectureFromRaw": {
+    "architecture": "ARCHITECTURE",
+    "fromRawSignalTo": "From raw signal to a tracked intervention.",
+    "securityAndGovernance": "SECURITY AND GOVERNANCE"
+  },
+  "senseInThe": {
+    "senseInTheField": "SENSE, IN THE FIELD TODAY",
+    "detectorsAlreadyRunningOn": "Detectors already running on farmland."
+  },
+  "technologyTheIntelligence": {
+    "technology": "TECHNOLOGY",
+    "theIntelligenceBehindThe": "The intelligence behind the engine."
+  },
+  "whyItCompounds": {
+    "whyItCompounds": "WHY IT COMPOUNDS",
+    "aClosedLoopThat": "A closed loop that learns.",
+    "everyInterventionIsMeasured": "Every intervention is measured against its baseline, and the result feeds the next decision. Monitoring companies stop after Sense. Sensegrass runs the full loop, and each turn makes the engine better.",
+    "everyOutcome": "every outcome",
+    "becomesSignal": "becomes signal",
+    "sense": "Sense",
+    "think": "Think",
+    "act": "Act",
+    "measure": "Measure"
+  },
+  "seeTheEngine": {
+    "seeTheEngineOn": "See the engine on the places you manage.",
+    "bookADemo": "Book a demo",
+    "runAPilot": "Run a pilot"
+  },
+  "data": {
+    "groups": [
+      {
+        "name": "SENSE",
+        "d": "Hyper-local environmental awareness",
+        "cols": "1fr",
+        "stages": [
+          {
+            "n": "01",
+            "t": "Observe",
+            "d": "Satellite imagery, field sensors, weather, GIS and environmental datasets."
+          }
+        ]
+      },
+      {
+        "name": "THINK",
+        "d": "AI-driven decision support",
+        "cols": "1fr 1fr",
+        "stages": [
+          {
+            "n": "02",
+            "t": "Analyse",
+            "d": "AI, geospatial analytics, image processing and environmental modelling."
+          },
+          {
+            "n": "03",
+            "t": "Recommend",
+            "d": "Location-specific insights, resource estimates and intervention plans."
+          }
+        ]
+      },
+      {
+        "name": "ACT",
+        "d": "Prescriptive action with measurable ROI",
+        "cols": "1fr 1fr",
+        "stages": [
+          {
+            "n": "04",
+            "t": "Act",
+            "d": "Workflows, implementation plans, alerts and task management."
+          },
+          {
+            "n": "05",
+            "t": "Measure",
+            "d": "Historical comparisons, performance indicators and intervention outcomes."
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "t": "Early crop growth detector",
+        "d": "Tracks early growth stages while minimising soil interference, so insight arrives even as plants are just sprouting."
+      },
+      {
+        "t": "Salinity index",
+        "d": "Flags soil salinity that cuts productivity and degrades land over time, before the damage sets in."
+      },
+      {
+        "t": "Bare soil and erosion detector",
+        "d": "Finds exposed soil so erosion can be controlled and fields prepared for planting."
+      },
+      {
+        "t": "Flood and waterlogging monitor",
+        "d": "Watches soil and plant water levels so drainage can be improved before crops are lost."
+      }
+    ],
+    "tech": [
+      {
+        "n": "01",
+        "t": "Satellite and Earth observation",
+        "d": "Multispectral imagery over every field, parcel and city block."
+      },
+      {
+        "n": "02",
+        "t": "GIS and geospatial analytics",
+        "d": "Location-aware processing that ties every signal to a place."
+      },
+      {
+        "n": "03",
+        "t": "Ground-level sensors",
+        "d": "Field and indoor sensing that confirms what imagery suggests."
+      },
+      {
+        "n": "04",
+        "t": "Environmental data integration",
+        "d": "Weather, climate and public datasets alongside customer data."
+      },
+      {
+        "n": "05",
+        "t": "Artificial intelligence",
+        "d": "Models that read patterns across layers and over time."
+      },
+      {
+        "n": "06",
+        "t": "Predictive models",
+        "d": "Forecasts of what comes next, from yield to surface heat."
+      },
+      {
+        "n": "07",
+        "t": "Recommendation models",
+        "d": "Interventions with resource estimates for each place."
+      },
+      {
+        "n": "08",
+        "t": "Enterprise APIs",
+        "d": "Insight delivered into the systems teams already use."
+      }
+    ],
+    "layers": [
+      {
+        "t": "Data acquisition",
+        "d": "Signals come in from above and on the ground, on a schedule set for each place.",
+        "items": "Satellite and Earth observation\nGround-level and indoor sensors\nWeather and climate datasets\nCustomer and GIS data"
+      },
+      {
+        "t": "Data processing",
+        "d": "Raw signals are cleaned, aligned in time and space, and turned into consistent layers.",
+        "items": "Cloud masking and calibration\nTime-series alignment\nQuality checks"
+      },
+      {
+        "t": "Geospatial intelligence",
+        "d": "Each layer is tied to the exact field, parcel, block or campus it describes.",
+        "items": "Boundaries and parcels\nVegetation, soil, water and heat indices\nChange detection"
+      },
+      {
+        "t": "AI and recommendations",
+        "d": "Models interpret the layers, estimate resources and prescribe interventions for each place.",
+        "items": "Decision support\nResource estimation\nPrescriptive recommendations"
+      },
+      {
+        "t": "Action management",
+        "d": "Recommendations become work: plans, alerts and tasks that teams carry out on the ground.",
+        "items": "Implementation plans\nAlerts and notifications\nTask tracking"
+      },
+      {
+        "t": "Reporting and APIs",
+        "d": "Outcomes are measured against the baseline and shared where decisions are made.",
+        "items": "Before-and-after comparisons\nResource ROI\nEnterprise reporting\nAPIs for existing systems"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "siteName": "Sensegrass",
+  "pages": {
+    "home": { "title": "Sensegrass — Environmental Action AI", "description": "Sensegrass turns environmental and geospatial data into actionable intelligence for agriculture, land and cities — and measures whether it worked." },
+    "platform": { "title": "Platform — Sensegrass", "description": "How the Sensegrass engine senses, thinks and acts: from satellite and sensor data to prescribed, measured interventions." },
+    "solutions": { "title": "Solutions — Sensegrass", "description": "YieldSync, TerrainSync, UrbanSync and ECO: one environmental intelligence engine for farms, land, cities and enterprises." },
+    "impact": { "title": "Impact — Sensegrass", "description": "Results, case studies and recognition. Every intervention is measured against its baseline." },
+    "company": { "title": "Company — Sensegrass", "description": "The mission, story, team and partners behind Sensegrass." },
+    "investors": { "title": "Investors — Sensegrass", "description": "The investment thesis, business model and traction of Sensegrass." },
+    "demo": { "title": "Book a demo — Sensegrass", "description": "See Sensegrass run on your own land or sites." }
+  }
+}

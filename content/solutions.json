@@ -1,0 +1,137 @@
+{
+  "hero": {
+    "solutions": "SOLUTIONS",
+    "oneEngineThreeLandscapes": "One engine. Three landscapes. One way for enterprises to buy.",
+    "yieldsyncProvedTheEngine": "YieldSync proved the engine on farms. TerrainSync and UrbanSync take it to land and cities. ECO packages it for organisations that manage many places at once."
+  },
+  "theProblemWhat": {
+    "theProblem": "THE PROBLEM",
+    "whatSensegrassDoes": "WHAT SENSEGRASS DOES",
+    "exampleWorkflow": "EXAMPLE WORKFLOW",
+    "keyCapabilities": "KEY CAPABILITIES",
+    "whoItIsFor": "WHO IT IS FOR"
+  },
+  "bySectorWherever": {
+    "bySector": "BY SECTOR",
+    "whereverLandBuildingsAnd": "Wherever land, buildings and people meet."
+  },
+  "notSureWhich": {
+    "notSureWhichFits": "Not sure which fits? Tell us about the places you manage.",
+    "talkToOurTeam": "Talk to our team",
+    "seeThePlatform": "See the platform"
+  },
+  "data": {
+    "industries": [
+      {
+        "t": "Agriculture",
+        "d": "Turn crop, soil and water signals into input decisions.",
+        "p": "YieldSync"
+      },
+      {
+        "t": "Land restoration and carbon",
+        "d": "Prioritise restoration and estimate carbon potential.",
+        "p": "TerrainSync"
+      },
+      {
+        "t": "Real estate",
+        "d": "Bring heat and green-cover context into portfolio decisions.",
+        "p": "UrbanSync · ECO"
+      },
+      {
+        "t": "Education",
+        "d": "Understand the environment around schools and campuses.",
+        "p": "UrbanSync · ECO"
+      },
+      {
+        "t": "Healthcare facilities",
+        "d": "See heat and air conditions around sensitive sites.",
+        "p": "UrbanSync · ECO"
+      },
+      {
+        "t": "Industrial operations",
+        "d": "Place operational sites in a clear environmental context.",
+        "p": "ECO"
+      },
+      {
+        "t": "Infrastructure",
+        "d": "Connect drainage, heat and land layers to the assets teams manage.",
+        "p": "TerrainSync · UrbanSync"
+      },
+      {
+        "t": "Urban development",
+        "d": "Weigh heat, drainage and green cover where cities change.",
+        "p": "UrbanSync"
+      }
+    ],
+    "solutions": [
+      {
+        "name": "YieldSync",
+        "land": "Farms",
+        "status": "ESTABLISHED",
+        "headline": "Crop, soil and water decisions, prescribed field by field.",
+        "problem": "Farmers and agri-businesses apply inputs by habit or by averages, losing yield and money on fields that differ metre by metre.",
+        "solution": "YieldSync reads crop health, soil and water from satellite and sensors, then recommends how much fertiliser and water each part of a field needs.",
+        "caps": "Early crop growth detection\nSoil salinity and moisture\nFertiliser and input recommendations\nFlood and waterlogging alerts\nAI-Agronomist",
+        "who": "Farm operators, agri-input companies, cooperatives and agri-finance teams.",
+        "cta": "Book a YieldSync demo",
+        "wf": [
+          "Map the field and its boundaries",
+          "Read crop, soil and water layers",
+          "Recommend inputs by zone",
+          "Track application and yield"
+        ]
+      },
+      {
+        "name": "TerrainSync",
+        "land": "Land and ecosystems",
+        "status": "SCALING",
+        "headline": "Find degrading land early, and plan what restores it.",
+        "problem": "Erosion, bare soil and vegetation loss are spotted late, and restoration budgets are spent without clear priorities or proof.",
+        "solution": "TerrainSync tracks vegetation cover, bare soil and water across landscapes, prioritises interventions, and estimates their resource needs and carbon potential.",
+        "caps": "Vegetation cover and change\nBare soil and erosion\nCarbon sequestration planning\nFlood and waterlogging",
+        "who": "Land managers, restoration programmes, carbon project developers and public agencies.",
+        "cta": "Book a TerrainSync demo",
+        "wf": [
+          "Set the landscape baseline",
+          "Detect degradation and its drivers",
+          "Prioritise restoration interventions",
+          "Measure recovery against the baseline"
+        ]
+      },
+      {
+        "name": "UrbanSync",
+        "land": "Cities",
+        "status": "IN DEVELOPMENT",
+        "headline": "Making cities more understandable, and more actionable.",
+        "problem": "Cities and property owners see heat, flooding and poor air quality, but lack a way to decide which interventions to fund where.",
+        "solution": "UrbanSync brings the same engine to cities: heat, green cover, air and drainage layers, with green-infrastructure interventions planned and tracked.",
+        "caps": "Urban heat intelligence\nGreen cover intelligence\nAir quality intelligence\nWater and drainage intelligence\nIndoor environmental intelligence",
+        "who": "City planners, real-estate owners, campuses and infrastructure operators.",
+        "cta": "Join the UrbanSync pilot",
+        "wf": [
+          "Map heat and green cover by block",
+          "Identify the hottest, greyest areas",
+          "Recommend trees, roofs and surfaces",
+          "Measure cooling and cover over time"
+        ]
+      },
+      {
+        "name": "ECO",
+        "land": "Enterprise Climate Operations",
+        "status": "IN DEVELOPMENT",
+        "headline": "Find the gap. Prescribe the fix. Prove the return.",
+        "problem": "Organisations with many sites report on environmental risk but cannot turn it into a prioritised, costed plan of action.",
+        "solution": "ECO runs the engine across every site: automated gap analysis, prescriptive interventions with indicative costs, and resource ROI tracked over time.",
+        "caps": "Automated gap analysis\nPrescriptive interventions\nResource ROI\nMulti-site dashboards\nReporting and APIs",
+        "who": "Enterprises managing portfolios of properties, campuses, farms or operational sites.",
+        "cta": "Talk to us about ECO",
+        "wf": [
+          "Connect every site",
+          "Run automated gap analysis",
+          "Approve prescribed interventions",
+          "Track resource ROI"
+        ]
+      }
+    ]
+  }
+}

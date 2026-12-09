@@ -1,0 +1,92 @@
+{
+  "hero": {
+    "investors": "INVESTORS",
+    "investingInTheAction": "Investing in the action layer for climate.",
+    "climateMonitoringIsCrowded": "Climate monitoring is crowded. Sensegrass is building the category after it: AI that prescribes environmental interventions and proves their return."
+  },
+  "theThesisFour": {
+    "theThesis": "THE THESIS",
+    "fourReasonsThisIs": "Four reasons this is the moment."
+  },
+  "businessModelHow": {
+    "businessModel": "BUSINESS MODEL",
+    "howSensegrassMakesMoney": "How Sensegrass makes money."
+  },
+  "tractionWhereWe": {
+    "traction": "TRACTION",
+    "whereWeAreToday": "Where we are today.",
+    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+  },
+  "requestTheDeck": {
+    "requestTheDeck": "REQUEST THE DECK",
+    "getTheInvestorDeck": "Get the investor deck and a call with the founder.",
+    "weShareTheFull": "We share the full deck, data room access and pilot results with qualified investors.",
+    "thankYou": "Thank you.",
+    "weWillSendThe": "We will send the deck within two working days.",
+    "name": "Name",
+    "workEmail": "Work email",
+    "firm": "Firm",
+    "stageOfInterest": "Stage of interest",
+    "seed": "Seed",
+    "seriesA": "Series A",
+    "strategic": "Strategic",
+    "message": "Message",
+    "requestTheDeck2": "Request the deck"
+  },
+  "data": {
+    "thesis": [
+      {
+        "n": "01 · Problem",
+        "t": "Dashboards are not decisions",
+        "d": "Organisations can see that the environment is changing, but tools stop at monitoring. Data without action is noise."
+      },
+      {
+        "n": "02 · Category",
+        "t": "AI Climate Action",
+        "d": "Sense, think and act in one loop. Monitoring is a commodity; prescriptive, measured action has no clear leader."
+      },
+      {
+        "n": "03 · Engine",
+        "t": "Already proven in the field",
+        "d": "The decision engine was built and tested on farms with YieldSync, and is now extending to land and cities."
+      },
+      {
+        "n": "04 · Moat",
+        "t": "A loop that learns",
+        "d": "Every measured intervention feeds the next decision, so the engine improves with each customer and season."
+      }
+    ],
+    "model": [
+      {
+        "k": "WHO PAYS",
+        "v": "[Farms, agri-businesses, land managers, enterprises and cities]"
+      },
+      {
+        "k": "HOW WE CHARGE",
+        "v": "[Subscription per site or hectare, plus intervention services]"
+      },
+      {
+        "k": "HOW IT GROWS",
+        "v": "[From one application to ECO across every site an organisation runs]"
+      }
+    ],
+    "traction": [
+      {
+        "v": "[00]",
+        "k": "Paying customers"
+      },
+      {
+        "v": "[00]",
+        "k": "Hectares under monitoring"
+      },
+      {
+        "v": "[00]",
+        "k": "Active pilots"
+      },
+      {
+        "v": "[$0]",
+        "k": "Annual recurring revenue"
+      }
+    ]
+  }
+}

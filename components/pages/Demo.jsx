@@ -1,0 +1,154 @@
+'use client';
+// Generated from the approved design (Demo). Text lives in content/demo.json.
+import React from 'react';
+import { css, words, wordCount, maskWords } from '@/lib/dc';
+import Footer from './Footer';
+import Nav from './Nav';
+import './Demo.css';
+
+class Component extends React.Component {
+  sgInit() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const upd = () => {
+      const root = this._root; if (!root) return;
+      const vh = window.innerHeight || 900, full = vh > 1600;
+      root.querySelectorAll('[data-sgp]').forEach((el) => {
+        const r = el.getBoundingClientRect(), m = el.getAttribute('data-sgp');
+        let p = m === 'read' ? (vh * 0.9 - r.top) / (r.height + vh * 0.4) : m === 'float' ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
+        if (full) p = m === 'float' ? 0.5 : 1;
+        el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
+      });
+    };
+    this._upd = upd; this._sc = () => requestAnimationFrame(upd);
+    document.addEventListener('scroll', this._sc, true); window.addEventListener('resize', this._sc); upd();
+  }
+  sgStop() { if (this._sc) { document.removeEventListener('scroll', this._sc, true); window.removeEventListener('resize', this._sc); } }
+  componentDidMount() { this.sgInit(); }
+  componentDidUpdate() { if (this._upd) this._upd(); }
+  componentWillUnmount() { this.sgStop(); }
+
+  constructor(p) { super(p); this.state = { sent: false }; }
+  _rv() {
+    return {
+      sent: this.state.sent, notSent: !this.state.sent, submit: (e) => { e.preventDefault(); const f = e.target; fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() }).catch(() => {}).finally(() => this.setState({ sent: true })); },
+      steps: this.props.content.data.steps
+    };
+  }
+  renderVals() { return Object.assign(this._rv(), { rootRef: (n) => { this._root = n; } }); }
+
+  render() {
+    const v = this.renderVals();
+    const c = this.props.content;
+    return (
+      <div ref={v.rootRef} style={css("font-family: 'Barlow', system-ui, sans-serif; color: #16323A; background: #F3F2EB")}>
+        <Nav active="demo" content={this.props.content && this.props.content.nav} />
+        <section className="sg-hero" style={css("position: relative; overflow: hidden; background: #102D27; color: #FAF8F1; padding: 104px 0 96px")}>
+          <div aria-hidden="true" className="sg-diamond" style={css("position: absolute; left: 82%; top: 50%; width: 380px; height: 380px; border: 1px solid rgba(183,200,167,0.28); transform: translate(-50%,-50%) rotate(45deg)")}>
+            <div style={css("position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #B7C8A7")}></div>
+          </div>
+          <div aria-hidden="true" className="sg-diamond-r" style={css("position: absolute; left: 82%; top: 50%; width: 220px; height: 220px; border: 1px solid rgba(250,248,241,0.14); transform: translate(-50%,-50%) rotate(45deg)")}></div>
+          <div aria-hidden="true" className="sg-scan" style={css("position: absolute; top: 0; bottom: 0; width: 160px; background: linear-gradient(90deg, rgba(183,200,167,0), rgba(183,200,167,0.07), rgba(183,200,167,0))")}></div>
+          <div className="sg-wrap sg-intro" style={css("position: relative")}>
+            <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
+              <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
+              {c.hero.bookADemo}
+            </div>
+            <h1 className="sg-h1" style={css("margin: 22px 0 0; max-width: 900px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 64px; line-height: 1.04; color: #FAF8F1")}>{maskWords(c.hero.letSLookAt, 0)}</h1>
+            <p style={css("margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: rgba(250,248,241,0.8)")}>{c.hero.tellUsAboutYour}</p>
+          </div>
+        </section>
+        <section style={css("padding: 112px 0;")}>
+          <div className="sg-wrap">
+            <div className="sg-g2" style={css("display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start")}>
+              {v.sent ? (<>
+                <div style={css("padding: 48px; border-radius: 4px; background: #102D27; color: #FAF8F1")}>
+                  <h2 style={css("margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 500")}>{c.form.thankYouWeWill}</h2>
+                  <a href="/" style={css("display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 600; color: #B7C8A7; text-decoration: none")}>{c.form.backToHome}</a>
+                </div>
+              </>) : null}
+              {v.notSent ? (<>
+                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.name}
+                    <input name="name" className="sg-field" type="text" required />
+                  </label>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.workEmail}
+                    <input name="email" className="sg-field" type="email" required />
+                  </label>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.organisation}
+                    <input name="organisation" className="sg-field" type="text" />
+                  </label>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.industry}
+                    <select name="industry" className="sg-field">
+                      <option>{c.form.agriculture}</option>
+                      <option>{c.form.landRestorationAndCarbon}</option>
+                      <option>{c.form.realEstate}</option>
+                      <option>{c.form.education}</option>
+                      <option>{c.form.healthcareFacilities}</option>
+                      <option>{c.form.industrialOperations}</option>
+                      <option>{c.form.infrastructure}</option>
+                      <option>{c.form.urbanDevelopment}</option>
+                      <option>{c.form.other}</option>
+                    </select>
+                  </label>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.solution}
+                    <select name="solution" className="sg-field">
+                      <option>{c.form.yieldsync}</option>
+                      <option>{c.form.terrainsync}</option>
+                      <option>{c.form.urbansync}</option>
+                      <option>{c.form.ecoForEnterprises}</option>
+                      <option>{c.form.notSureYet}</option>
+                    </select>
+                  </label>
+                  <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.iWouldLikeTo}
+                    <select name="intent" className="sg-field">
+                      <option>{c.form.seeADemo}</option>
+                      <option>{c.form.runAPilot}</option>
+                      <option>{c.form.partnerWithSensegrass}</option>
+                    </select>
+                  </label>
+                  <label style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
+                    {c.form.message}
+                    <textarea name="message" className="sg-field" rows="5" style={css("height: 130px; padding: 10px 12px")}></textarea>
+                  </label>
+                  <button type="submit" style={css("grid-column: 1 / -1; justify-self: start; height: 46px; padding: 0 32px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{c.form.bookADemo}</button>
+                </form>
+              </>) : null}
+              <aside>
+                <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+                  <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
+                  {c.form.whatHappensNext}
+                </div>
+                <div style={css("margin-top: 24px; border-top: 1px solid rgba(22,50,58,0.16)")}>
+                  {(v.steps || []).map((r, $index) => (
+                    <React.Fragment key={$index}>
+                      <div style={css("display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid rgba(22,50,58,0.16)")}>
+                        <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 14px; color: #63866D")}>{r.n}</span>
+                        <div>
+                          <h3 style={css("margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{r.t}</h3>
+                          <p style={css("margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #566E70")}>{r.d}</p>
+                        </div>
+                      </div>
+                    </React.Fragment>
+                  ))}
+                </div>
+                <p style={css("margin: 28px 0 0; font-size: 14px; color: #566E70")}>
+                  {c.form.investor}{" "}
+                  <a href="/investors" style={css("font-weight: 600; color: #102D27")}>{c.form.requestTheDeck}</a>
+                </p>
+              </aside>
+            </div>
+          </div>
+        </section>
+        <Footer  content={this.props.content && this.props.content.footer} />
+      </div>
+    );
+  }
+}
+
+export default Component;

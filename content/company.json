@@ -1,0 +1,102 @@
+{
+  "hero": {
+    "company": "COMPANY",
+    "fromOneFarmS": "From one farm’s questions to the planet’s.",
+    "sensegrassBeganByHelping": "Sensegrass began by helping farmers understand their soil. Today it is building the Environmental Action AI: one engine that senses, thinks and acts across farms, land and cities."
+  },
+  "missionMakeEnvironmental": {
+    "mission": "MISSION",
+    "makeEnvironmentalIntelligenceAcc": "Make environmental intelligence accessible, understandable and actionable.",
+    "vision": "VISION",
+    "aWorldWhereDecisions": "A world where decisions about land, cities and the environment are informed by reliable intelligence."
+  },
+  "ourEvolutionProven": {
+    "ourEvolution": "OUR EVOLUTION",
+    "provenInTheField": "Proven in the field. Now scaling to the city."
+  },
+  "teamThePeople": {
+    "team": "TEAM",
+    "thePeopleBuildingIt": "The people building it.",
+    "photo": "Photo"
+  },
+  "partnersBuiltWith": {
+    "partners": "PARTNERS",
+    "builtWithTheOrganisations": "Built with the organisations that deliver change."
+  },
+  "newsroomlatestFromSensegrass": {
+    "newsroom": "NEWSROOM",
+    "latestFromSensegrass": "Latest from Sensegrass.",
+    "allNews": "All news →",
+    "read": "Read →",
+    "careersHelpBuildThe": "Careers: help build the action layer for climate.",
+    "openRoles": "Open roles →"
+  },
+  "data": {
+    "chapters": [
+      {
+        "n": "Where we started",
+        "t": "Agricultural intelligence",
+        "d": "YieldSync turned satellite and soil signals into input decisions for farmers, and proved the decision engine in the field.",
+        "dot": "#63866D"
+      },
+      {
+        "n": "2020 to 2024",
+        "t": "Recognised globally",
+        "d": "Cisco, MIT Solve, Forbes 30 Under 30 Asia, the G20 Innovation League, MIT Technology Review and Nasdaq recognised the work.",
+        "dot": "#63866D"
+      },
+      {
+        "n": "Today",
+        "t": "Environmental Action AI",
+        "d": "The same engine now reaches land, carbon and cities, and closes the loop from insight to measured action.",
+        "dot": "#102D27"
+      }
+    ],
+    "team": [
+      {
+        "name": "Lalit Gautam",
+        "role": "Founder · [title]"
+      },
+      {
+        "name": "[Name]",
+        "role": "[Role]"
+      },
+      {
+        "name": "[Name]",
+        "role": "[Role]"
+      },
+      {
+        "name": "[Name]",
+        "role": "[Role]"
+      }
+    ],
+    "partners": [
+      {
+        "t": "Enterprise clients",
+        "d": "Organisations that use the engine to manage agricultural risk, inform policy and strengthen sustainability programmes."
+      },
+      {
+        "t": "Channel partners",
+        "d": "Consultancies, advisors and service providers who bring Sensegrass analytics to their own clients."
+      },
+      {
+        "t": "Integration partners",
+        "d": "Software, data and IoT companies that build Sensegrass intelligence into their products."
+      }
+    ],
+    "news": [
+      {
+        "d": "8 October 2024",
+        "t": "Sensegrass joins the Fall 2024 Milestone Makers cohort"
+      },
+      {
+        "d": "29 September 2024",
+        "t": "Recognised by Nasdaq among the Top 100 Climate Change Solutions"
+      },
+      {
+        "d": "15 August 2024",
+        "t": "Lalit Gautam named an MIT Technology Review Innovator Under 35"
+      }
+    ]
+  }
+}

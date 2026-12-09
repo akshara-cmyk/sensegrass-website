@@ -1,0 +1,58 @@
+{
+  "hero": {
+    "bookADemo": "BOOK A DEMO",
+    "letSLookAt": "Let’s look at the places you manage.",
+    "tellUsAboutYour": "Tell us about your land, sites or city, and the decisions you are working through. We will show you what the engine sees, and what it would recommend."
+  },
+  "form": {
+    "thankYouWeWill": "Thank you. We will be in touch within one working day.",
+    "backToHome": "Back to home →",
+    "name": "Name",
+    "workEmail": "Work email",
+    "organisation": "Organisation",
+    "industry": "Industry",
+    "agriculture": "Agriculture",
+    "landRestorationAndCarbon": "Land restoration and carbon",
+    "realEstate": "Real estate",
+    "education": "Education",
+    "healthcareFacilities": "Healthcare facilities",
+    "industrialOperations": "Industrial operations",
+    "infrastructure": "Infrastructure",
+    "urbanDevelopment": "Urban development",
+    "other": "Other",
+    "solution": "Solution",
+    "yieldsync": "YieldSync",
+    "terrainsync": "TerrainSync",
+    "urbansync": "UrbanSync",
+    "ecoForEnterprises": "ECO for enterprises",
+    "notSureYet": "Not sure yet",
+    "iWouldLikeTo": "I would like to",
+    "seeADemo": "See a demo",
+    "runAPilot": "Run a pilot",
+    "partnerWithSensegrass": "Partner with Sensegrass",
+    "message": "Message",
+    "bookADemo": "Book a demo",
+    "whatHappensNext": "WHAT HAPPENS NEXT",
+    "investor": "Investor?",
+    "requestTheDeck": "Request the deck →"
+  },
+  "data": {
+    "steps": [
+      {
+        "n": "01",
+        "t": "A short call",
+        "d": "We learn about your places and decisions."
+      },
+      {
+        "n": "02",
+        "t": "Your sites, mapped",
+        "d": "We run the engine on a sample of your land or sites."
+      },
+      {
+        "n": "03",
+        "t": "A live walkthrough",
+        "d": "You see the readings and the recommended interventions."
+      }
+    ]
+  }
+}

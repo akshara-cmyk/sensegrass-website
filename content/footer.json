@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "sense": "SENSE",
+    "grass": "GRASS",
+    "theWorldSFirst": "The world’s first Environmental Action AI. Climate intelligence and autonomous action.",
+    "platform": "PLATFORM",
+    "howItWorks": "How it works",
+    "technology": "Technology",
+    "apis": "APIs",
+    "solutions": "SOLUTIONS",
+    "yieldsync": "YieldSync",
+    "terrainsync": "TerrainSync",
+    "urbansync": "UrbanSync",
+    "ecoForEnterprises": "ECO for enterprises",
+    "company": "COMPANY",
+    "about": "About",
+    "impact": "Impact",
+    "newsroom": "Newsroom",
+    "partners": "Partners",
+    "connect": "CONNECT",
+    "bookADemo": "Book a demo",
+    "runAPilot": "Run a pilot",
+    "investors": "Investors",
+    "logIn": "Log in",
+    "sensegrass": "© Sensegrass",
+    "makingEnvironmentalIntelligenceA": "Making environmental intelligence actionable"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "nav": {
+    "sense": "SENSE",
+    "grass": "GRASS",
+    "environmentalIntelligence": "Environmental intelligence",
+    "bookADemo": "Book a demo"
+  },
+  "data": {
+    "links": [
+      {
+        "label": "Platform",
+        "page": "platform"
+      },
+      {
+        "label": "Solutions",
+        "page": "solutions"
+      },
+      {
+        "label": "Impact",
+        "page": "impact"
+      },
+      {
+        "label": "Company",
+        "page": "company"
+      },
+      {
+        "label": "Investors",
+        "page": "investors"
+      }
+    ]
+  }
+}
