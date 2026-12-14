@@ -3,7 +3,8 @@
     "sense": "SENSE",
     "grass": "GRASS",
     "environmentalIntelligence": "Environmental intelligence",
-    "bookADemo": "Book a demo"
+    "bookADemo": "Book a demo",
+    "skipToContent": "Skip to content"
   },
   "data": {
     "links": [

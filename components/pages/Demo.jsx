@@ -4,6 +4,7 @@ import React from 'react';
 import { css, words, wordCount, maskWords } from '@/lib/dc';
 import Footer from './Footer';
 import Nav from './Nav';
+import { makeSubmit, focusOnMount } from '@/lib/forms';
 import './Demo.css';
 
 class Component extends React.Component {
@@ -27,10 +28,10 @@ class Component extends React.Component {
   componentDidUpdate() { if (this._upd) this._upd(); }
   componentWillUnmount() { this.sgStop(); }
 
-  constructor(p) { super(p); this.state = { sent: false }; }
+  constructor(p) { super(p); this.state = { sent: false, sending: false, error: false }; this._submit = makeSubmit(this); }
   _rv() {
     return {
-      sent: this.state.sent, notSent: !this.state.sent, submit: (e) => { e.preventDefault(); const f = e.target; fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() }).catch(() => {}).finally(() => this.setState({ sent: true })); },
+      sent: this.state.sent, notSent: !this.state.sent, submit: this._submit, sending: this.state.sending, error: this.state.error,
       steps: this.props.content.data.steps
     };
   }
@@ -40,8 +41,9 @@ class Component extends React.Component {
     const v = this.renderVals();
     const c = this.props.content;
     return (
-      <div ref={v.rootRef} style={css("font-family: 'Barlow', system-ui, sans-serif; color: #16323A; background: #F3F2EB")}>
+      <div ref={v.rootRef} style={css("font-family: var(--f-barlow), system-ui, sans-serif; color: #16323A; background: #F3F2EB")}>
         <Nav active="demo" content={this.props.content && this.props.content.nav} />
+        <main id="main" tabIndex={-1} style={css("outline: none")}>
         <section className="sg-hero" style={css("position: relative; overflow: hidden; background: #102D27; color: #FAF8F1; padding: 104px 0 96px")}>
           <div aria-hidden="true" className="sg-diamond" style={css("position: absolute; left: 82%; top: 50%; width: 380px; height: 380px; border: 1px solid rgba(183,200,167,0.28); transform: translate(-50%,-50%) rotate(45deg)")}>
             <div style={css("position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #B7C8A7")}></div>
@@ -49,11 +51,11 @@ class Component extends React.Component {
           <div aria-hidden="true" className="sg-diamond-r" style={css("position: absolute; left: 82%; top: 50%; width: 220px; height: 220px; border: 1px solid rgba(250,248,241,0.14); transform: translate(-50%,-50%) rotate(45deg)")}></div>
           <div aria-hidden="true" className="sg-scan" style={css("position: absolute; top: 0; bottom: 0; width: 160px; background: linear-gradient(90deg, rgba(183,200,167,0), rgba(183,200,167,0.07), rgba(183,200,167,0))")}></div>
           <div className="sg-wrap sg-intro" style={css("position: relative")}>
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
+            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
               <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
               {c.hero.bookADemo}
             </div>
-            <h1 className="sg-h1" style={css("margin: 22px 0 0; max-width: 900px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 64px; line-height: 1.04; color: #FAF8F1")}>{maskWords(c.hero.letSLookAt, 0)}</h1>
+            <h1 className="sg-h1" style={css("margin: 22px 0 0; max-width: 900px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 64px; line-height: 1.04; color: #FAF8F1")}>{maskWords(c.hero.letSLookAt, 0)}</h1>
             <p style={css("margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: rgba(250,248,241,0.8)")}>{c.hero.tellUsAboutYour}</p>
           </div>
         </section>
@@ -61,13 +63,13 @@ class Component extends React.Component {
           <div className="sg-wrap">
             <div className="sg-g2" style={css("display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start")}>
               {v.sent ? (<>
-                <div style={css("padding: 48px; border-radius: 4px; background: #102D27; color: #FAF8F1")}>
-                  <h2 style={css("margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 500")}>{c.form.thankYouWeWill}</h2>
+                <div role="status" tabIndex={-1} ref={focusOnMount} style={css("padding: 48px; border-radius: 4px; background: #102D27; color: #FAF8F1; outline: none")}>
+                  <h2 style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 32px; font-weight: 500")}>{c.form.thankYouWeWill}</h2>
                   <a href="/" style={css("display: inline-block; margin-top: 20px; font-size: 14px; font-weight: 600; color: #B7C8A7; text-decoration: none")}>{c.form.backToHome}</a>
                 </div>
               </>) : null}
               {v.notSent ? (<>
-                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
+                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.name}
                     <input name="name" className="sg-field" type="text" required />
@@ -116,21 +118,22 @@ class Component extends React.Component {
                     {c.form.message}
                     <textarea name="message" className="sg-field" rows="5" style={css("height: 130px; padding: 10px 12px")}></textarea>
                   </label>
-                  <button type="submit" style={css("grid-column: 1 / -1; justify-self: start; height: 46px; padding: 0 32px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{c.form.bookADemo}</button>
+                  {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{c.form.sendError}</p> : null}
+                  <button type="submit" disabled={v.sending} aria-disabled={v.sending} style={css("grid-column: 1 / -1; justify-self: start; height: 46px; padding: 0 32px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{v.sending ? c.form.sending : c.form.bookADemo}</button>
                 </form>
               </>) : null}
               <aside>
-                <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+                <h2 className="sg-label" style={css("margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
                   <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
                   {c.form.whatHappensNext}
-                </div>
+                </h2>
                 <div style={css("margin-top: 24px; border-top: 1px solid rgba(22,50,58,0.16)")}>
                   {(v.steps || []).map((r, $index) => (
                     <React.Fragment key={$index}>
                       <div style={css("display: grid; grid-template-columns: 48px 1fr; gap: 12px; padding: 20px 0; border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-                        <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 14px; color: #63866D")}>{r.n}</span>
+                        <span style={css("font-family: var(--f-bc), sans-serif; font-size: 14px; color: #4A6B55")}>{r.n}</span>
                         <div>
-                          <h3 style={css("margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{r.t}</h3>
+                          <h3 style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{r.t}</h3>
                           <p style={css("margin: 6px 0 0; font-size: 14.5px; line-height: 1.55; color: #566E70")}>{r.d}</p>
                         </div>
                       </div>
@@ -139,12 +142,13 @@ class Component extends React.Component {
                 </div>
                 <p style={css("margin: 28px 0 0; font-size: 14px; color: #566E70")}>
                   {c.form.investor}{" "}
-                  <a href="/investors" style={css("font-weight: 600; color: #102D27")}>{c.form.requestTheDeck}</a>
+                  <a href="/investors/" style={css("font-weight: 600; color: #102D27")}>{c.form.requestTheDeck}</a>
                 </p>
               </aside>
             </div>
           </div>
         </section>
+        </main>
         <Footer  content={this.props.content && this.props.content.footer} />
       </div>
     );

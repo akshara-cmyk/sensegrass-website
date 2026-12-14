@@ -8,9 +8,16 @@ html, body { overflow-x: clip; }
 @media (max-width: 900px) {
   .sg-g2, .sg-g3, .sg-g4, .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr) !important; }
 }
+/* Lead forms: one column on phones (SG-024) */
 @media (max-width: 600px) {
-  .co { width: 38% !important; }
-  .co .co-x > span:first-child { flex-wrap: wrap; gap: 2px 6px !important; }
-  .co span[style*="font-size:24px"] { font-size: 15px !important; }
-  .co .m { font-size: 9px !important; }
+  .sg-form { grid-template-columns: minmax(0, 1fr) !important; padding: 24px !important; }
 }
+button[disabled] { opacity: .6; cursor: progress !important; }
+
+/* Section labels that are headings for screen readers but keep the small-label look (SG-026) */
+h2.sg-label { font-weight: 500 !important; letter-spacing: 0.22em !important; font-size: 13px !important; }
+
+/* Contrast (SG-012): grey body text on the beige #EAE8DE sections */
+[style*="background:#EAE8DE"] [style*="color:#566E70"], [style*="background:#E2E0D6"][style*="color:#566E70"] { color: #4E6466 !important; }
+/* With reduced motion the scroll-reveal headline is shown in full */
+@media (prefers-reduced-motion: reduce) { .sg-words .w { opacity: 1 !important; } }

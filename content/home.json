@@ -14,7 +14,9 @@
     "activeLayer": "ACTIVE LAYER",
     "vegetationAndLand": "Vegetation and land",
     "urbanHeatAndGreen": "Urban heat and green cover",
-    "illustrativeViewOneConnected": "Illustrative view · one connected intelligence platform"
+    "illustrativeViewOneConnected": "Illustrative view · one connected intelligence platform",
+    "agriculture": "Agriculture",
+    "urban": "Urban"
   },
   "theProblem": {
     "theProblemWithClimate": "THE PROBLEM WITH CLIMATE MONITORING",
@@ -174,6 +176,32 @@
       "G20 Innovation League",
       "Nasdaq Top 100 Climate Solutions",
       "MIT Technology Review Innovators Under 35"
+    ],
+    "partners": [
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      },
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      },
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      },
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      },
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      },
+      {
+        "name": "[LOGO]",
+        "logo": ""
+      }
     ]
   }
 }

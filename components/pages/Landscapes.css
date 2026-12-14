@@ -1,11 +1,11 @@
 
 body{margin:0;background:#0B110E}
 a{color:#ECEAE0}a:hover{color:#C3D9A5}
-.m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.m{font-family:var(--f-mono), ui-monospace,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .ls-wrap{max-width:1360px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
-.ls-h2{margin:0;font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:300;font-size:clamp(34px,3.6vw,56px);line-height:1.02;letter-spacing:-.025em}.ls-h2 b{font-weight:500}
+.ls-h2{margin:0;font-family:var(--f-archivo), sans-serif;font-stretch:112%;font-weight:300;font-size:clamp(34px,3.6vw,56px);line-height:1.02;letter-spacing:-.025em}.ls-h2 b{font-weight:500}
 .ls-tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:44px;padding:14px 22px 14px 0;margin-right:22px;border:0;border-top:1px solid rgba(236,234,224,.18);background:none;color:rgba(236,234,224,.5);font-family:inherit;text-align:left;cursor:pointer;transition:color .3s,border-color .3s}
-.ls-tab[aria-selected="true"]{color:#ECEAE0;border-top:2px solid #C3D9A5}.ls-tab:hover{color:#ECEAE0}
+.ls-tab[aria-pressed="true"]{color:#ECEAE0;border-top:2px solid #C3D9A5}.ls-tab:hover{color:#ECEAE0}
 .surf{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
 .mach{position:absolute;top:50%;left:0;height:auto;opacity:0;pointer-events:none}
 .mach img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
@@ -22,3 +22,17 @@ a{color:#ECEAE0}a:hover{color:#C3D9A5}
 .mist{position:absolute;width:5%;opacity:0;background:linear-gradient(90deg,rgba(225,238,232,0),rgba(225,238,232,.42) 40%,rgba(225,238,232,.18) 70%,rgba(225,238,232,0));filter:blur(3px);pointer-events:none}
 @media (max-width:900px){.ls-txt{display:none !important}.ls-tabs{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.dust,.ls-ping{animation:none !important}}
+
+/* QA fixes: phones (SG-009), pressed tabs (SG-028), sized images (SG-030) */
+.rk img[width]{height:auto}
+.ls-mob{display:none}
+@media (max-width:900px){
+  .ls-mob{display:block;max-width:1296px;margin:18px auto 0;padding:0 clamp(20px,4vw,72px)}
+  .ls-mob-i{padding:14px 0;border-top:1px solid rgba(236,234,224,.14)}
+}
+@media (max-width:600px){
+  .ls-chips{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .ls-chip{flex:0 0 auto !important;min-width:104px;scroll-snap-align:start}
+  .ls-cap-r{bottom:calc(12% + 18px) !important;right:auto !important;left:7% !important}
+}
+@media (max-width:900px){.rk g[data-k^="co"]{display:none}}

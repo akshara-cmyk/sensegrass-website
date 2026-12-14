@@ -25,7 +25,7 @@ class Component extends React.Component {
       if (m === 'pin') {
         p = full ? 1 : c(-r.top / Math.max(1, r.height - Math.min(vh, 980)));
         el.style.setProperty('--e', (full ? 1 : c((vh - r.top) / vh)).toFixed(3));
-        const s = Math.min(4, Math.floor(p * 5)); if (s !== this.state.stage) this.setState({ stage: s });
+        const n = Math.max(1, Math.min(5, this.props.content.data.stages.length)), s = Math.min(n - 1, Math.floor(p * n)); if (s !== this.state.stage) this.setState({ stage: s });
       } else if (m === 'read') p = full ? 1 : (vh * 0.9 - r.top) / (r.height + vh * 0.4);
       else if (m === 'float') p = full ? 0.5 : (vh - r.top) / (vh + r.height);
       else p = full ? 1 : (vh - r.top) / (vh * 0.85);
@@ -59,12 +59,11 @@ class Component extends React.Component {
   renderVals() {
     const st = this.state, A = this.art();
     const ENV = {
-      agriculture: { label: 'Agriculture', x: '34%', y: '58%', spot: 'radial-gradient(circle at 34% 58%, rgba(183,200,167,0.16) 0%, rgba(183,200,167,0) 28%)' },
-      urban: { label: 'Urban', x: '78%', y: '34%', spot: 'radial-gradient(circle at 78% 34%, rgba(183,200,167,0.16) 0%, rgba(183,200,167,0) 26%)' }
+      agriculture: { label: this.props.content.hero.agriculture, x: '34%', y: '58%', spot: 'radial-gradient(circle at 34% 58%, rgba(183,200,167,0.16) 0%, rgba(183,200,167,0) 28%)' },
+      urban: { label: this.props.content.hero.urban, x: '78%', y: '34%', spot: 'radial-gradient(circle at 78% 34%, rgba(183,200,167,0.16) 0%, rgba(183,200,167,0) 26%)' }
     };
     const env = ENV[st.env];
     const tabs = ['agriculture', 'urban'].map((k) => ({ label: ENV[k].label, on: st.env === k ? 'true' : 'false', pick: () => this.setState({ env: k, envHeld: true }), bar: st.env === k && !st.envHeld, bg: st.env === k ? 'rgba(250,248,241,0.16)' : 'transparent', fg: '#FAF8F1' }));
-    const STAGES = this.props.content.data.stages;
     const CO = [
       { a: [720, 250], e: [820, 140], z: [950, 140], side: 'r' },
       { a: [560, 268], e: [460, 230], z: [330, 230], side: 'l' },
@@ -72,8 +71,9 @@ class Component extends React.Component {
       { a: [525, 400], e: [450, 450], z: [330, 450], side: 'l' },
       { a: [700, 455], e: [800, 560], z: [950, 560], side: 'r' }
     ];
+    const STAGES = this.props.content.data.stages.slice(0, CO.length);
     const stages = STAGES.map((x, i) => { const c = CO[i], r = c.side === 'r', top = (c.z[1] / 720 * 100).toFixed(2), cur = i === st.stage; return {
-      n: '0' + (i + 1), t2: x.t, g: x.g, b: x.b, tags: x.tags, on: cur, cur: cur ? 'step' : 'false',
+      n: '0' + (i + 1), t2: x.t, g: x.g, b: x.b, tags: x.tags, on: cur, cur: cur ? 'step' : undefined,
       op: cur ? 1 : 0.6, fw: cur ? 500 : 300, pick: () => this.goStage(i),
       t: (i * 0.2 + 0.02).toFixed(2), dir: r ? 1 : -1, jc: r ? 'flex-start' : 'flex-end',
       pos: r ? 'left: ' + ((c.z[0] + 10) / 1280 * 100).toFixed(2) + '%; top: calc(' + top + '% - 14px); text-align: left' : 'right: ' + ((1280 - c.z[0] + 10) / 1280 * 100).toFixed(2) + '%; top: calc(' + top + '% - 14px); text-align: right',
@@ -86,9 +86,9 @@ class Component extends React.Component {
       problems: this.props.content.data.problems.map((p, i) => Object.assign(p, { rule: i < 3 ? '1px solid rgba(22,50,58,0.16)' : '0' })),
       proof: this.props.content.data.proof,
       awards: (() => { const a = this.props.content.data.awards; return a.concat(a); })(),
-      partners: ['[LOGO]', '[LOGO]', '[LOGO]', '[LOGO]', '[LOGO]', '[LOGO]'],
+      partners: this.props.content.data.partners || [],
       faqs: this.props.content.data.faqs,
-      pinH: st.full ? '980px' : '3600px', stages, stageTag: STAGES[st.stage].tag,
+      pinH: st.full ? '980px' : '3600px', stages, stageTag: (STAGES[st.stage] || STAGES[0] || {}).tag,
       mosaic: A.mosaic
     };
   }
@@ -97,12 +97,13 @@ class Component extends React.Component {
     const v = this.renderVals();
     const c = this.props.content;
     return (
-      <div ref={v.rootRef} style={css("position: relative; font-family: 'Barlow', system-ui, sans-serif; color: #16323A; background: #F3F2EB")}>
+      <div ref={v.rootRef} style={css("position: relative; font-family: var(--f-barlow), system-ui, sans-serif; color: #16323A; background: #F3F2EB")}>
         <div className="sg-ov" aria-hidden="true">
           <span>{c.loadingScreen.sense}</span>
           <span>{c.loadingScreen.grass}</span>
         </div>
         <Nav active="home" content={this.props.content && this.props.content.nav} />
+        <main id="main" tabIndex={-1} style={css("outline: none")}>
         {/* HERO (exact Lovable layout, two tabs) */}
         <section className="sg-hero" style={css("position: relative; height: 690px; overflow: hidden; background: #102D27; color: #FAF8F1")}>
           <svg className="sg-ken" viewBox="0 0 1440 690" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style={css("position: absolute; inset: 0; width: 100%; height: 100%")}>
@@ -138,11 +139,11 @@ class Component extends React.Component {
           </div>
           <div className="sg-wrap" style={css("position: relative; height: 100%; display: flex; align-items: center")}>
             <div className="sg-intro" style={css("max-width: 640px")}>
-              <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
+              <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
                 <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
                 {c.hero.aiPoweredEnvironmentalIntelligen}
               </div>
-              <h1 className="sg-h1" style={css("margin: 22px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 72px; line-height: 1.03; letter-spacing: 0.005em; color: #FAF8F1")}>
+              <h1 className="sg-h1" style={css("margin: 22px 0 0; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 72px; line-height: 1.03; letter-spacing: 0.005em; color: #FAF8F1")}>
                 <span style={css("font-weight: 200")}>{maskWords(c.hero.understandTheEnvironment, 0)}</span>
                 <br />
                 <b >{maskWords(c.hero.transformTheWayWe, 3)}</b>
@@ -150,7 +151,7 @@ class Component extends React.Component {
               <p style={css("margin: 24px 0 0; max-width: 560px; font-size: 17px; line-height: 1.6; color: rgba(250,248,241,0.85)")}>{c.hero.sensegrassTurnsComplexEnvironmen}</p>
               <p style={css("margin: 10px 0 0; font-size: 13.1px; color: rgba(250,248,241,0.68)")}>{c.hero.poweredByAiSatellite}</p>
               <div style={css("display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px")}>
-                <a href="/platform" style={css("display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 32px; border-radius: 4px; background: #B7C8A7; color: #102D27; font-size: 14px; font-weight: 500; text-decoration: none")}>
+                <a href="/platform/" style={css("display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 32px; border-radius: 4px; background: #B7C8A7; color: #102D27; font-size: 14px; font-weight: 500; text-decoration: none")}>
                   <span className="sg-roll">
                     <span>{c.hero.exploreThePlatform}</span>
                   </span>
@@ -159,7 +160,7 @@ class Component extends React.Component {
                     <path d="M1 6.5h10M7.5 3l3.5 3.5L7.5 10" fill="none" stroke="currentColor" strokeWidth="1.3"></path>
                   </svg>
                 </a>
-                <a href="/demo" style={css("display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 32px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
+                <a href="/demo/" style={css("display: inline-flex; align-items: center; gap: 10px; height: 40px; padding: 0 32px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
                   <span className="sg-roll">
                     <span>{c.hero.bookADemo}</span>
                   </span>
@@ -172,10 +173,10 @@ class Component extends React.Component {
             </div>
           </div>
           <div className="sg-hero-panel sg-late" style={css("position: absolute; right: clamp(20px, 4vw, 72px); bottom: 56px; width: 340px; border-top: 1px solid rgba(250,248,241,0.3); padding-top: 18px")}>
-            <div role="tablist" aria-label="Choose an environment" style={css("display: flex; gap: 8px")}>
+            <div role="group" aria-label="Choose an environment" style={css("display: flex; gap: 8px")}>
               {(v.tabs || []).map((t, $index) => (
                 <React.Fragment key={$index}>
-                  <button type="button" role="tab" aria-selected={t.on} onClick={t.pick} style={css(`position: relative; overflow: hidden; height: 32px; padding: 0 12px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); background: ${t.bg}; color: ${t.fg}; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer`)}>
+                  <button type="button" aria-pressed={t.on} onClick={t.pick} style={css(`position: relative; overflow: hidden; height: 32px; padding: 0 12px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); background: ${t.bg}; color: ${t.fg}; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer`)}>
                     {t.label}
                     {t.bar ? (<>
                       <span className="sg-bar" style={css("position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #B7C8A7")}></span>
@@ -187,10 +188,10 @@ class Component extends React.Component {
             <div style={css("margin-top: 16px; display: flex; align-items: baseline; gap: 20px")}>
               <span style={css("font-size: 10.5px; letter-spacing: 0.06em; color: rgba(250,248,241,0.65)")}>{c.hero.activeLayer}</span>
               {v.isAgri ? (<>
-                <span className="sg-swap" style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 500; color: #FAF8F1")}>{c.hero.vegetationAndLand}</span>
+                <span className="sg-swap" style={css("font-family: var(--f-bc), sans-serif; font-size: 17px; font-weight: 500; color: #FAF8F1")}>{c.hero.vegetationAndLand}</span>
               </>) : null}
               {v.isUrban ? (<>
-                <span className="sg-swap" style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 500; color: #FAF8F1")}>{c.hero.urbanHeatAndGreen}</span>
+                <span className="sg-swap" style={css("font-family: var(--f-bc), sans-serif; font-size: 17px; font-weight: 500; color: #FAF8F1")}>{c.hero.urbanHeatAndGreen}</span>
               </>) : null}
             </div>
             <p style={css("margin: 10px 0 0; font-size: 11.2px; color: rgba(250,248,241,0.65)")}>{c.hero.illustrativeViewOneConnected}</p>
@@ -199,17 +200,17 @@ class Component extends React.Component {
         {/* 2. THE PROBLEM (statement + four problems, from v2 homepage) */}
         <section style={css("padding: 140px 0 112px")}>
           <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+            <h2 className="sg-label" style={css("margin: 0; display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
               <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
               {c.theProblem.theProblemWithClimate}
-            </div>
-            <p className="sg-words" data-sgp="read" style={{ ...css("margin: 24px 0 0; max-width: 1080px; font-family: 'Barlow Condensed', sans-serif; font-size: 64px; font-weight: 300; line-height: 1.08; color: #102D27"), "--n": wordCount(c.theProblem.dashboardsTellUsThe) }}>{words(c.theProblem.dashboardsTellUsThe)}</p>
+            </h2>
+            <p className="sg-words" data-sgp="read" style={{ ...css("margin: 24px 0 0; max-width: 1080px; font-family: var(--f-bc), sans-serif; font-size: 64px; font-weight: 300; line-height: 1.08; color: #102D27"), "--n": wordCount(c.theProblem.dashboardsTellUsThe) }}>{words(c.theProblem.dashboardsTellUsThe)}</p>
             <div className="g4" style={css("margin-top: 80px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid rgba(22,50,58,0.16)")}>
               {(v.problems || []).map((p, $index) => (
                 <React.Fragment key={$index}>
                   <div style={css(`padding: 28px 28px 0 0; border-right: ${p.rule}; margin-right: 28px`)}>
-                    <div style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 13px; color: #63866D")}>{p.n}</div>
-                    <h3 style={css("margin: 14px 0 0; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 500; color: #102D27")}>{p.t}</h3>
+                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; color: #4A6B55")}>{p.n}</div>
+                    <h3 style={css("margin: 14px 0 0; font-family: var(--f-bc), sans-serif; font-size: 22px; font-weight: 500; color: #102D27")}>{p.t}</h3>
                     <p style={css("margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #566E70")}>{p.d}</p>
                   </div>
                 </React.Fragment>
@@ -218,7 +219,7 @@ class Component extends React.Component {
           </div>
         </section>
         {/* 3. HOW IT WORKS: THE LIVING ROCK (from v2) */}
-        <div className="rk" style={css("--pad: clamp(20px, 4vw, 64px); background: #0B110E; color: #ECEAE0; font-family: 'Inter', system-ui, sans-serif")}>
+        <div className="rk" style={css("--pad: clamp(20px, 4vw, 64px); background: #0B110E; color: #ECEAE0; font-family: var(--f-inter), system-ui, sans-serif")}>
           {/* 5. THE LIVING ROCK: five-stage loop, scroll-driven */}
           <div id="platform" role="region" aria-label="From environmental intelligence to intervention" ref={v.pinRef} data-sgp="pin" style={css(`position: relative; height: ${v.pinH}; border-top: 1px solid rgba(236,234,224,0.12)`)}>
             <div style={css("position: sticky; top: 0; height: min(100vh, 980px); overflow: hidden; box-sizing: border-box; padding: 40px var(--pad) 24px; display: flex; flex-direction: column; align-items: center")}>
@@ -240,9 +241,9 @@ class Component extends React.Component {
                         <div className="gx-tile rk-bare" style={css(`--t: ${z.t}; --dx: ${z.dx}; --dy: ${z.dy}; position: absolute; left: ${z.x}; top: ${z.y}; width: 12.5%; height: 14.286%; background-size: 800% 700%; background-position: ${z.bx} ${z.by}`)}></div>
                       </React.Fragment>
                     ))}
-                    <img className="rk-full" src="/images/rock-bare.webp" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
-                    <img className="rk-moss" src="/images/rock-moss.webp" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
-                    <img className="rk-trees" src="/images/rock-forest.webp" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    <img className="rk-full" src="/images/rock-bare.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    <img className="rk-moss" src="/images/rock-moss.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    <img className="rk-trees" src="/images/rock-forest.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
                   </div>
                   <svg viewBox="0 0 1100 880" aria-hidden="true" style={css("position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible")}>
                     <defs>
@@ -292,7 +293,7 @@ class Component extends React.Component {
                       <span className="co-x" style={css("display: block")}>
                         <span style={css(`display: flex; align-items: baseline; gap: 10px; justify-content: ${s.jc}`)}>
                           <span className="m" style={css("font-size: 11px; color: #C3D9A5")}>{s.n}{" \u00b7 "}{s.g}</span>
-                          <span style={css(`font-family: 'Archivo', sans-serif; font-stretch: 112%; font-size: 24px; font-weight: ${s.fw}; line-height: 1.1`)}>{s.t2}</span>
+                          <span style={css(`font-family: var(--f-archivo), sans-serif; font-stretch: 112%; font-size: 24px; font-weight: ${s.fw}; line-height: 1.1`)}>{s.t2}</span>
                         </span>
                         {s.on ? (<>
                           <span className="co-b co-box" style={css("display: block; margin-top: 12px; padding: 14px 16px; box-sizing: border-box; border: 1px solid rgba(236,234,224,0.12); border-radius: 4px; background: rgba(236,234,224,0.035); text-align: left")}>
@@ -308,30 +309,36 @@ class Component extends React.Component {
               <div className="m" style={css("margin-top: auto; font-size: 10.5px; color: rgba(236,234,224,0.6); text-align: center")}>{c.theLivingRock.everyMeasuredOutcomeFeeds}</div>
             </div>
           </div>
+          {/* Phones and tablets: the same five stages as a plain list (the callouts above are hidden there) */}
+          <ol className="rk-mlist">
+            {(v.stages || []).map((s) => (
+              <li key={s.n}><span className="m">{s.n}{" \u00b7 "}{s.g}</span><strong>{s.t2}</strong><p>{s.b}</p></li>
+            ))}
+          </ol>
         </div>
         {/* 4. WHY IT COMPOUNDS: the closed loop (from v1 Platform) */}
         <section style={css("padding: 112px 0;")}>
           <div className="sg-wrap">
             <div className="sg-g2" style={css("display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center")}>
               <div>
-                <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+                <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
                   <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
                   {c.whyItCompounds.whyItCompounds}
                 </div>
-                <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 44px; line-height: 1.08; color: #102D27")}>{c.whyItCompounds.aClosedLoopThat}</h2>
+                <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 44px; line-height: 1.08; color: #102D27")}>{c.whyItCompounds.aClosedLoopThat}</h2>
                 <p style={css("margin: 20px 0 0; font-size: 17px; line-height: 1.6; color: #566E70")}>{c.whyItCompounds.everyInterventionIsMeasured}</p>
               </div>
               <div style={css("position: relative; height: 360px")}>
                 <div style={css("position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(16,45,39,0.35)")}></div>
-                <div style={css("position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 15px; color: #566E70")}>
+                <div style={css("position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--f-bc), sans-serif; font-size: 15px; color: #566E70")}>
                   {c.whyItCompounds.everyOutcome}
                   <br />
                   {c.whyItCompounds.becomesSignal}
                 </div>
-                <span style={css("position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.sense}</span>
-                <span style={css("position: absolute; right: calc(50% - 176px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.think}</span>
-                <span style={css("position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #102D27; border: 1px solid #102D27; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; color: #FAF8F1")}>{c.whyItCompounds.act}</span>
-                <span style={css("position: absolute; left: calc(50% - 196px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.measure}</span>
+                <span style={css("position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.sense}</span>
+                <span style={css("position: absolute; right: calc(50% - 176px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.think}</span>
+                <span style={css("position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #102D27; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #FAF8F1")}>{c.whyItCompounds.act}</span>
+                <span style={css("position: absolute; left: calc(50% - 196px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.measure}</span>
               </div>
             </div>
           </div>
@@ -341,19 +348,19 @@ class Component extends React.Component {
         {/* 6. PROOF: results from the field (from v2 homepage) */}
         <section style={css("padding: 112px 0")}>
           <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
               <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
               {c.proof.proof}
             </div>
             <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; margin-top: 20px")}>
-              <h2 className="sg-h2" style={css("margin: 0; max-width: 640px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.proof.resultsFromTheField}</h2>
-              <a href="/impact" style={css("font-size: 14px; font-weight: 600; color: #102D27; text-decoration: none")}>{c.proof.seeCaseStudiesAnd}</a>
+              <h2 className="sg-h2" style={css("margin: 0; max-width: 640px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.proof.resultsFromTheField}</h2>
+              <a href="/impact/" style={css("font-size: 14px; font-weight: 600; color: #102D27; text-decoration: none")}>{c.proof.seeCaseStudiesAnd}</a>
             </div>
             <div className="g4" style={css("margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(22,50,58,0.16)")}>
               {(v.proof || []).map((m, $index) => (
                 <React.Fragment key={$index}>
                   <div style={css("padding: 32px 24px 0 0")}>
-                    <div style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 64px; font-weight: 200; line-height: 1; color: #102D27")}>{m.v}</div>
+                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 64px; font-weight: 200; line-height: 1; color: #102D27")}>{m.v}</div>
                     <div style={css("margin-top: 12px; font-size: 14px; line-height: 1.5; color: #566E70")}>{m.k}</div>
                   </div>
                 </React.Fragment>
@@ -365,17 +372,17 @@ class Component extends React.Component {
         {/* 7. TRUST: recognition and partners */}
         <section style={css("padding: 112px 0; background: #EAE8DE; overflow: hidden")}>
           <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
               <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
               {c.trust.recognisedAndTrusted}
             </div>
-            <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.trust.backedByPeopleWho}</h2>
+            <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.trust.backedByPeopleWho}</h2>
           </div>
           <div style={css("margin-top: 56px; padding: 28px 0; border-top: 1px solid rgba(22,50,58,0.12); border-bottom: 1px solid rgba(22,50,58,0.12); overflow: hidden")}>
             <div className="sg-marquee" style={css("gap: 40px; align-items: center")}>
               {(v.awards || []).map((a, $index) => (
                 <React.Fragment key={$index}>
-                  <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 300; letter-spacing: 0.06em; color: #16323A; white-space: nowrap")}>{a}</span>
+                  <span style={css("font-family: var(--f-bc), sans-serif; font-size: 24px; font-weight: 300; letter-spacing: 0.06em; color: #16323A; white-space: nowrap")}>{a}</span>
                   <span aria-hidden="true" style={css("width: 6px; height: 6px; border-radius: 50%; background: #63866D; flex: none")}></span>
                 </React.Fragment>
               ))}
@@ -384,15 +391,15 @@ class Component extends React.Component {
           <div className="sg-wrap">
             <div className="g2" style={css("margin-top: 56px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start")}>
               <figure style={css("margin: 0; padding: 32px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}>
-                <blockquote style={css("margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #102D27")}>{c.trust.customerOrPartnerQuote}</blockquote>
+                <blockquote style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #102D27")}>{c.trust.customerOrPartnerQuote}</blockquote>
                 <figcaption style={css("margin-top: 20px; font-size: 14px; color: #566E70")}>{c.trust.nameRoleOrganisation}</figcaption>
               </figure>
               <div>
-                <div style={css("font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #63866D")}>{c.trust.partnersAndCustomers}</div>
+                <div style={css("font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #4A6B55")}>{c.trust.partnersAndCustomers}</div>
                 <div style={css("margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px")}>
                   {(v.partners || []).map((p, $index) => (
                     <React.Fragment key={$index}>
-                      <div style={css("height: 72px; display: flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px dashed rgba(22,50,58,0.28); font-family: 'Barlow Condensed', sans-serif; font-size: 13px; letter-spacing: 0.12em; color: #566E70")}>{p}</div>
+                      <div style={css("height: 72px; display: flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px dashed rgba(22,50,58,0.28); font-family: var(--f-bc), sans-serif; font-size: 13px; letter-spacing: 0.12em; color: #566E70")}>{p.logo ? <img src={p.logo} alt={p.name || ''} style={css("max-width: 80%; max-height: 40px; object-fit: contain")} /> : (p.name || '[LOGO]')}</div>
                     </React.Fragment>
                   ))}
                 </div>
@@ -405,14 +412,14 @@ class Component extends React.Component {
           <div className="sg-wrap">
             <div className="g2" style={css("display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start")}>
               <div>
-                <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #63866D")}>
+                <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
                   <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
                   {c.faq.questions}
                 </div>
-                <h2 className="sg-h2" style={css("margin: 20px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.faq.beforeYouBookA}</h2>
+                <h2 className="sg-h2" style={css("margin: 20px 0 0; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.faq.beforeYouBookA}</h2>
                 <p style={css("margin: 20px 0 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: #566E70")}>
                   {c.faq.somethingWeHavenT}{" "}
-                  <a href="/demo" style={css("color: #102D27; font-weight: 600")}>{c.faq.talkToTheTeam}</a>
+                  <a href="/demo/" style={css("color: #102D27; font-weight: 600")}>{c.faq.talkToTheTeam}</a>
                   {"."}
                 </p>
               </div>
@@ -420,7 +427,7 @@ class Component extends React.Component {
                 {(v.faqs || []).map((q, $index) => (
                   <React.Fragment key={$index}>
                     <details style={css("border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-                      <summary style={css("display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 44px; padding: 22px 0; cursor: pointer; list-style: none; font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 500; color: #102D27")}>
+                      <summary style={css("display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 44px; padding: 22px 0; cursor: pointer; list-style: none; font-family: var(--f-bc), sans-serif; font-size: 22px; font-weight: 500; color: #102D27")}>
                         {q.q}
                         <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style={css("flex: none")}>
                           <path d="M7 1v12M1 7h12" fill="none" stroke="#102D27" strokeWidth="1.3"></path>
@@ -468,24 +475,24 @@ class Component extends React.Component {
           </div>
           <div className="sg-wrap" style={css("position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px 64px")}>
             <div style={css("max-width: 720px")}>
-              <div style={css("display: flex; align-items: center; gap: 12px; font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
+              <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
                 <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
                 {c.finalCta.startAConversation}
               </div>
-              <h2 className="sg-h2" style={css("margin: 20px 0 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 56px; line-height: 1.05")}>{c.finalCta.stopWatchingThePlanet}</h2>
+              <h2 className="sg-h2" style={css("margin: 20px 0 0; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 56px; line-height: 1.05")}>{c.finalCta.stopWatchingThePlanet}</h2>
             </div>
             <div style={css("display: flex; flex-wrap: wrap; gap: 14px")}>
-              <a href="/demo" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; background: #B7C8A7; color: #102D27; font-size: 14px; font-weight: 500; text-decoration: none")}>
+              <a href="/demo/" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; background: #B7C8A7; color: #102D27; font-size: 14px; font-weight: 500; text-decoration: none")}>
                 <span className="sg-roll">
                   <span>{c.finalCta.bookADemo}</span>
                 </span>
               </a>
-              <a href="/demo" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
+              <a href="/demo/" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
                 <span className="sg-roll">
                   <span>{c.finalCta.runAPilot}</span>
                 </span>
               </a>
-              <a href="/company" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
+              <a href="/company/" style={css("display: inline-flex; align-items: center; height: 44px; padding: 0 24px; border-radius: 4px; border: 0.8px solid rgba(250,248,241,0.55); color: #FAF8F1; font-size: 14px; font-weight: 500; text-decoration: none")}>
                 <span className="sg-roll">
                   <span>{c.finalCta.partner}</span>
                 </span>
@@ -493,6 +500,7 @@ class Component extends React.Component {
             </div>
           </div>
         </section>
+        </main>
         <Footer  content={this.props.content && this.props.content.footer} />
       </div>
     );

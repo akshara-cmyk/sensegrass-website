@@ -1,1 +1,2 @@
 body{margin:0}
+@media (max-width:600px){.sg-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px 24px !important}}
