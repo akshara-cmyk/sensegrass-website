@@ -50,8 +50,10 @@
     "backedByPeopleWho": "Backed by people who look closely.",
     "customerOrPartnerQuote": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the result they saw.]”",
     "nameRoleOrganisation": "[NAME] · [ROLE], [ORGANISATION]",
-    "partnersAndCustomers": "CLIENTS AND PARTNERS",
-    "supportedBy": "SUPPORTED BY"
+    "partnersAndCustomers": "GLOBAL PARTNERS",
+    "globalHeadline": "Trusted by global leaders in food, farming and climate.",
+    "globalBody": "Multinational food companies, crop-science and seed leaders, farm-machinery makers and global foundations already work with Sensegrass.",
+    "activeIn": "Active in"
   },
   "faq": {
     "questions": "QUESTIONS",
@@ -178,48 +180,39 @@
       "Nasdaq Top 100 Climate Solutions",
       "MIT Technology Review Innovators Under 35"
     ],
-    "partners": [
-      {
-        "name": "PepsiCo",
-        "logo": "/images/partners/pepsico.webp"
-      },
-      {
-        "name": "Cisco",
-        "logo": "/images/partners/cisco.webp"
-      },
-      {
-        "name": "Corteva Agriscience",
-        "logo": "/images/partners/corteva.webp"
-      },
-      {
-        "name": "Bayer",
-        "logo": "/images/partners/bayer.webp"
-      },
-      {
-        "name": "John Deere",
-        "logo": "/images/partners/john-deere.webp"
-      },
-      {
-        "name": "Kaveri Seeds",
-        "logo": "/images/partners/kaveri-seeds.webp"
-      }
+    "partnerTypes": [
+      "Global food & beverage",
+      "Crop science",
+      "Seed companies",
+      "Farm machinery",
+      "Technology leaders",
+      "Global foundations"
     ],
-    "backers": [
+    "regions": [
       {
-        "name": "Google.org",
-        "logo": "/images/partners/google-org.webp"
+        "name": "India",
+        "x": 138,
+        "y": 92
       },
       {
-        "name": "Techstars",
-        "logo": "/images/partners/techstars.webp"
+        "name": "United States",
+        "x": 52,
+        "y": 78
       },
       {
-        "name": "Visa Foundation",
-        "logo": "/images/partners/visa-foundation.webp"
+        "name": "United Kingdom",
+        "x": 96,
+        "y": 62
       },
       {
-        "name": "IKEA Foundation",
-        "logo": "/images/partners/ikea-foundation.webp"
+        "name": "Spain",
+        "x": 92,
+        "y": 76
+      },
+      {
+        "name": "Ghana",
+        "x": 98,
+        "y": 118
       }
     ]
   }

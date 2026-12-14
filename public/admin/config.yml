@@ -270,12 +270,22 @@
                 },
                 {
                   "name": "partnersAndCustomers",
-                  "label": "CLIENTS AND PARTNERS",
+                  "label": "GLOBAL PARTNERS",
                   "widget": "string"
                 },
                 {
-                  "name": "supportedBy",
-                  "label": "SUPPORTED BY",
+                  "name": "globalHeadline",
+                  "label": "Trusted by global leaders in food, farming and climate.",
+                  "widget": "string"
+                },
+                {
+                  "name": "globalBody",
+                  "label": "Multinational food companies, crop-science and seed leaders…",
+                  "widget": "text"
+                },
+                {
+                  "name": "activeIn",
+                  "label": "Active in",
                   "widget": "string"
                 }
               ]
@@ -456,42 +466,38 @@
                   }
                 },
                 {
-                  "name": "partners",
-                  "label": "Client and partner logos",
+                  "name": "partnerTypes",
+                  "label": "Global partners: kinds of partner (shown as tags)",
                   "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.name}}",
-                  "fields": [
-                    {
-                      "name": "name",
-                      "label": "Name (shown if there is no logo, and read out by screen readers)",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "logo",
-                      "label": "Logo (SVG or PNG)",
-                      "widget": "image",
-                      "required": false
-                    }
-                  ]
+                  "field": {
+                    "name": "item",
+                    "label": "Item",
+                    "widget": "string"
+                  }
                 },
                 {
-                  "name": "backers",
-                  "label": "Supported by (logos)",
+                  "name": "regions",
+                  "label": "Global partners: countries (each has a dot on the globe; x and y are its position, 0 to 200)",
                   "widget": "list",
                   "collapsed": true,
                   "summary": "{{fields.name}}",
                   "fields": [
                     {
                       "name": "name",
-                      "label": "Name (shown if there is no logo, and read out by screen readers)",
+                      "label": "Name",
                       "widget": "string"
                     },
                     {
-                      "name": "logo",
-                      "label": "Logo (SVG or PNG)",
-                      "widget": "image",
-                      "required": false
+                      "name": "x",
+                      "label": "X",
+                      "widget": "number",
+                      "value_type": "int"
+                    },
+                    {
+                      "name": "y",
+                      "label": "Y",
+                      "widget": "number",
+                      "value_type": "int"
                     }
                   ]
                 }

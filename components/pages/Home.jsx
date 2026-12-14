@@ -86,8 +86,8 @@ class Component extends React.Component {
       problems: this.props.content.data.problems.map((p, i) => Object.assign(p, { rule: i < 3 ? '1px solid rgba(22,50,58,0.16)' : '0' })),
       proof: this.props.content.data.proof,
       awards: (() => { const a = this.props.content.data.awards; return a.concat(a); })(),
-      partners: this.props.content.data.partners || [],
-      backers: this.props.content.data.backers || [],
+      partnerTypes: this.props.content.data.partnerTypes || [],
+      regions: (this.props.content.data.regions || []).map((r) => ({ name: r.name, x: Number(r.x) || 100, y: Number(r.y) || 100 })),
       faqs: this.props.content.data.faqs,
       pinH: st.full ? '980px' : '3600px', stages, stageTag: (STAGES[st.stage] || STAGES[0] || {}).tag,
       mosaic: A.mosaic
@@ -395,26 +395,34 @@ class Component extends React.Component {
                 <blockquote style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #102D27")}>{c.trust.customerOrPartnerQuote}</blockquote>
                 <figcaption style={css("margin-top: 20px; font-size: 14px; color: #566E70")}>{c.trust.nameRoleOrganisation}</figcaption>
               </figure>
-              <div>
-                <div style={css("font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #4A6B55")}>{c.trust.partnersAndCustomers}</div>
-                <ul className="sg-logos" style={css("margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px")}>
-                  {(v.partners || []).map((p, $index) => (
-                    <li key={$index} className={p.logo ? 'sg-logo' : 'sg-logo is-empty'}>
-                      {p.logo ? <img src={p.logo} alt={p.name || ''} loading="lazy" /> : (p.name || '[LOGO]')}
-                    </li>
+              <aside className="sg-gp" aria-labelledby="sg-gp-h">
+                <svg className="sg-gp-globe" viewBox="0 0 200 200" aria-hidden="true">
+                  <g fill="none" stroke="currentColor" strokeWidth="0.6">
+                    <circle cx="100" cy="100" r="92" />
+                    <g className="sg-gp-spin">
+                      <ellipse cx="100" cy="100" rx="22" ry="92" />
+                      <ellipse cx="100" cy="100" rx="52" ry="92" />
+                      <ellipse cx="100" cy="100" rx="78" ry="92" />
+                    </g>
+                    <ellipse cx="100" cy="100" rx="92" ry="30" />
+                    <ellipse cx="100" cy="100" rx="92" ry="62" />
+                    <line x1="8" y1="100" x2="192" y2="100" />
+                  </g>
+                  {(v.regions || []).map((r, k) => (
+                    <circle key={k} className="sg-gp-dot" style={{ animationDelay: (k * 0.6) + 's' }} cx={r.x} cy={r.y} r="2.6" />
                   ))}
+                </svg>
+                <div className="sg-gp-label">{c.trust.partnersAndCustomers}</div>
+                <h3 id="sg-gp-h" className="sg-gp-h">{c.trust.globalHeadline}</h3>
+                <p className="sg-gp-p">{c.trust.globalBody}</p>
+                <ul className="sg-gp-types">
+                  {(v.partnerTypes || []).map((t, k) => <li key={k}>{t}</li>)}
                 </ul>
-                {(v.backers || []).length ? (<>
-                  <div style={css("margin-top: 28px; font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #4A6B55")}>{c.trust.supportedBy}</div>
-                  <ul className="sg-logos sg-logos-4" style={css("margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px")}>
-                    {v.backers.map((p, $index) => (
-                      <li key={$index} className={p.logo ? 'sg-logo' : 'sg-logo is-empty'}>
-                        {p.logo ? <img src={p.logo} alt={p.name || ''} loading="lazy" /> : (p.name || '[LOGO]')}
-                      </li>
-                    ))}
-                  </ul>
-                </>) : null}
-              </div>
+                <div className="sg-gp-where">
+                  <span className="sg-gp-where-l">{c.trust.activeIn}</span>
+                  {(v.regions || []).map((r, k) => <span key={k} className="sg-gp-c">{r.name}</span>)}
+                </div>
+              </aside>
             </div>
           </div>
         </section>
