@@ -237,8 +237,8 @@
                 },
                 {
                   "name": "placeholdersReplaceWithVerified",
-                  "label": "Live pilots in India, the US and Spain.",
-                  "widget": "string"
+                  "label": "Figures from Sensegrass deployments and pilots in India, th…",
+                  "widget": "text"
                 }
               ]
             },
@@ -386,8 +386,13 @@
                   "label": "Proof figures",
                   "widget": "list",
                   "collapsed": true,
-                  "summary": "{{fields.k}}",
+                  "summary": "{{fields.t}}",
                   "fields": [
+                    {
+                      "name": "t",
+                      "label": "Title",
+                      "widget": "string"
+                    },
                     {
                       "name": "v",
                       "label": "Value",
@@ -396,7 +401,7 @@
                     {
                       "name": "k",
                       "label": "Label",
-                      "widget": "string"
+                      "widget": "text"
                     }
                   ]
                 },
@@ -1398,8 +1403,8 @@
                 },
                 {
                   "name": "placeholdersReplaceWithVerified",
-                  "label": "Live pilots in India, the US and Spain.",
-                  "widget": "string"
+                  "label": "Figures from Sensegrass deployments and pilots in India, th…",
+                  "widget": "text"
                 }
               ]
             },
@@ -1491,8 +1496,13 @@
                   "label": "Results figures",
                   "widget": "list",
                   "collapsed": true,
-                  "summary": "{{fields.k}}",
+                  "summary": "{{fields.t}}",
                   "fields": [
+                    {
+                      "name": "t",
+                      "label": "Title",
+                      "widget": "string"
+                    },
                     {
                       "name": "v",
                       "label": "Value",
@@ -1501,7 +1511,7 @@
                     {
                       "name": "k",
                       "label": "Label",
-                      "widget": "string"
+                      "widget": "text"
                     }
                   ]
                 },
