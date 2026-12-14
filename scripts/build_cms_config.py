@@ -37,6 +37,7 @@ LIST_LABELS = {
 OVERRIDES = {
     'solutions/data/solutions/status': {'widget': 'select', 'options': ['ESTABLISHED', 'SCALING', 'IN DEVELOPMENT']},
     'home/data/stages': {'min': 5, 'max': 5},
+    'home/data/loopLegs': {'label': 'Closed loop: caption for each step of the moving dot', 'min': 4, 'max': 4, 'summary': '{{fields.from}} → {{fields.to}}'},
     'home/data/partnerTypes': {'label': 'Global partners: kinds of partner (shown as tags)'},
     'home/data/regions': {'label': 'Global partners: countries (each has a dot on the globe; x and y are its position, 0 to 200)', 'summary': '{{fields.name}}'},
     'platform/data/layers': {'min': 1},

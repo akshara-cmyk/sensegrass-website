@@ -76,3 +76,32 @@ h1,h2{text-transform:uppercase;font-weight:300 !important;letter-spacing:0.005em
 .sg-gp-c::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:#C3D9A5;vertical-align:2px}
 @media (prefers-reduced-motion:reduce){.sg-gp-spin,.sg-gp-dot{animation:none}}
 @media (max-width:600px){.sg-gp{padding:28px 22px}.sg-gp-h{font-size:28px}.sg-gp-globe{width:220px;height:220px;right:-60px;top:-50px}}
+
+/* Closed loop: a dot travels the ring, one caption per step (14 s per lap) */
+.lp-ring{position:absolute;left:50%;top:50%;width:280px;height:280px;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none}
+.lp-arm,.lp-tail{position:absolute;inset:0;border-radius:50%;animation:lpTurn 14s infinite}
+.lp-dot{position:absolute;left:50%;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#4A6B55;box-shadow:0 0 0 5px rgba(99,134,109,.18)}
+.lp-tail{background:conic-gradient(from -70deg,rgba(74,107,85,0) 0deg,rgba(74,107,85,.9) 70deg,transparent 70.5deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 2px))}
+@keyframes lpTurn{
+  0%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  20%,25%{transform:rotate(90deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  45%,50%{transform:rotate(180deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  70%,75%{transform:rotate(270deg);animation-timing-function:cubic-bezier(.45,0,.35,1)}
+  95%,100%{transform:rotate(360deg)}
+}
+.lp-mid{position:absolute;left:50%;top:50%;width:190px;transform:translate(-50%,-50%);text-align:center}
+.lp-still{font-family:var(--f-bc),sans-serif;font-size:15px;color:#566E70;display:none}
+.lp-legs{margin:0;padding:0;list-style:none}
+.lp-leg{opacity:0;animation:lpLeg 14s infinite}
+.lp-leg1{animation-delay:3.5s}.lp-leg2{animation-delay:7s}.lp-leg3{animation-delay:10.5s}
+@keyframes lpLeg{0%{opacity:0;transform:translate(-50%,-44%)}4%,21%{opacity:1;transform:translate(-50%,-50%)}25%,100%{opacity:0;transform:translate(-50%,-56%)}}
+.lp-step{display:block;font-family:var(--f-bc),sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#4A6B55}
+.lp-txt{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#2E4A44}
+.lp-node{z-index:2;animation:lpArrive 14s infinite}
+.lp-n1{animation-delay:2.8s}.lp-n2{animation-delay:6.3s}.lp-n3{animation-delay:9.8s}.lp-n0{animation-delay:13.3s}
+@keyframes lpArrive{0%,12%,100%{box-shadow:0 0 0 0 rgba(99,134,109,0)}3%{box-shadow:0 0 0 8px rgba(99,134,109,.28)}}
+@media (prefers-reduced-motion:reduce){
+  .lp-ring,.lp-legs{display:none}
+  .lp-still{display:block}
+  .lp-node{animation:none}
+}

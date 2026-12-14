@@ -214,6 +214,28 @@
         "x": 98,
         "y": 118
       }
+    ],
+    "loopLegs": [
+      {
+        "from": "Sense",
+        "to": "Think",
+        "text": "Satellites, sensors and field data become one live picture of the land."
+      },
+      {
+        "from": "Think",
+        "to": "Act",
+        "text": "AI turns that picture into the next best action: what to do, where and when."
+      },
+      {
+        "from": "Act",
+        "to": "Measure",
+        "text": "Teams act in the field, and every intervention is logged against its baseline."
+      },
+      {
+        "from": "Measure",
+        "to": "Sense",
+        "text": "Measured outcomes flow back in, so each turn of the loop gets sharper."
+      }
     ]
   }
 }

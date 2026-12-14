@@ -500,6 +500,32 @@
                       "value_type": "int"
                     }
                   ]
+                },
+                {
+                  "name": "loopLegs",
+                  "label": "Closed loop: caption for each step of the moving dot",
+                  "widget": "list",
+                  "collapsed": true,
+                  "summary": "{{fields.from}} → {{fields.to}}",
+                  "fields": [
+                    {
+                      "name": "from",
+                      "label": "From",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "to",
+                      "label": "To",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "text",
+                      "label": "Text",
+                      "widget": "text"
+                    }
+                  ],
+                  "min": 4,
+                  "max": 4
                 }
               ]
             }

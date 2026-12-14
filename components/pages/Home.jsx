@@ -331,15 +331,28 @@ class Component extends React.Component {
               </div>
               <div style={css("position: relative; height: 360px")}>
                 <div style={css("position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; transform: translate(-50%, -50%); border-radius: 50%; border: 1px solid rgba(16,45,39,0.35)")}></div>
-                <div style={css("position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; font-family: var(--f-bc), sans-serif; font-size: 15px; color: #566E70")}>
+                {/* A dot travels Sense → Think → Act → Measure; the centre explains each step */}
+                <div className="lp-ring" aria-hidden="true">
+                  <span className="lp-tail"></span>
+                  <span className="lp-arm"><span className="lp-dot"></span></span>
+                </div>
+                <div className="lp-mid lp-still">
                   {c.whyItCompounds.everyOutcome}
                   <br />
                   {c.whyItCompounds.becomesSignal}
                 </div>
-                <span style={css("position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.sense}</span>
-                <span style={css("position: absolute; right: calc(50% - 176px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.think}</span>
-                <span style={css("position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #102D27; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #FAF8F1")}>{c.whyItCompounds.act}</span>
-                <span style={css("position: absolute; left: calc(50% - 196px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.measure}</span>
+                <ol className="lp-legs">
+                  {(this.props.content.data.loopLegs || []).slice(0, 4).map((l, k) => (
+                    <li key={k} className={'lp-mid lp-leg lp-leg' + k}>
+                      <span className="lp-step">{l.from}<span aria-hidden="true"> → </span>{l.to}</span>
+                      <span className="lp-txt">{l.text}</span>
+                    </li>
+                  ))}
+                </ol>
+                <span className="lp-node lp-n0" style={css("position: absolute; left: 50%; top: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.sense}</span>
+                <span className="lp-node lp-n1" style={css("position: absolute; right: calc(50% - 176px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.think}</span>
+                <span className="lp-node lp-n2" style={css("position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 16px; border-radius: 4px; background: #102D27; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #FAF8F1")}>{c.whyItCompounds.act}</span>
+                <span className="lp-node lp-n3" style={css("position: absolute; left: calc(50% - 196px); top: 50%; transform: translateY(-50%); padding: 8px 16px; border-radius: 4px; background: #FAF9F4; border: 1px solid #102D27; font-family: var(--f-bc), sans-serif; font-weight: 500; color: #102D27")}>{c.whyItCompounds.measure}</span>
               </div>
             </div>
           </div>
