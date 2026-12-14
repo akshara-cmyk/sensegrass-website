@@ -2,6 +2,7 @@
 // Generated from the approved design (Website). Text lives in content/home.json.
 import React from 'react';
 import { css, words, wordCount, maskWords } from '@/lib/dc';
+import CountUp from '@/components/CountUp';
 import Footer from './Footer';
 import Landscapes from './Landscapes';
 import Nav from './Nav';
@@ -375,7 +376,7 @@ class Component extends React.Component {
                 <React.Fragment key={$index}>
                   <div style={css("padding: 32px 24px 0 0")}>
                     {m.t ? <div style={css("margin-bottom: 14px; font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #4A6B55")}>{m.t}</div> : null}
-                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 64px; font-weight: 200; line-height: 1; color: #102D27")}>{m.v}</div>
+                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 64px; font-weight: 200; line-height: 1; color: #102D27")}><CountUp value={m.v} /></div>
                     <div style={css("margin-top: 12px; font-size: 14px; line-height: 1.5; color: #566E70")}>{m.k}</div>
                   </div>
                 </React.Fragment>
