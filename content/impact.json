@@ -7,7 +7,7 @@
   "resultsWhatThe": {
     "results": "RESULTS",
     "whatTheEngineHas": "What the engine has delivered so far.",
-    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+    "placeholdersReplaceWithVerified": "Figures from Sensegrass deployments and pilots in India, the US and Spain."
   },
   "caseStudiesAnd": {
     "caseStudiesAndPilots": "CASE STUDIES AND PILOTS",
@@ -29,20 +29,24 @@
   "data": {
     "results": [
       {
-        "v": "[00]",
-        "k": "Farms using YieldSync"
+        "t": "For the climate",
+        "v": "10–15%",
+        "k": "Less nitrogen fertiliser in live deployments, the main source of farm N₂O emissions"
       },
       {
-        "v": "[00]",
-        "k": "Hectares under monitoring"
+        "t": "For the farm budget",
+        "v": "$18",
+        "k": "Saved per acre on fertiliser and water"
       },
       {
-        "v": "[00]%",
-        "k": "Fertiliser savings in field trials"
+        "t": "For the harvest",
+        "v": "22%",
+        "k": "Higher crop yield for participating farmers"
       },
       {
-        "v": "[00]",
-        "k": "Pilots across land and cities"
+        "t": "For the community",
+        "v": "250+",
+        "k": "Farmers, agronomists and field teams supported"
       }
     ],
     "cases": [

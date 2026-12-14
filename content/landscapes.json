@@ -255,5 +255,15 @@
         "n": "05 · Measure"
       }
     ]
+  },
+  "labels": {
+    "day": "Day",
+    "opticalPass": "Optical pass",
+    "radarPass": "Radar pass",
+    "thermalPass": "Thermal pass",
+    "monsoon": "Monsoon",
+    "drySeason": "Dry season",
+    "restoration": "Restoration",
+    "verification": "Verification"
   }
 }

@@ -31,7 +31,9 @@
     "seriesA": "Series A",
     "strategic": "Strategic",
     "message": "Message",
-    "requestTheDeck2": "Request the deck"
+    "requestTheDeck2": "Request the deck",
+    "sending": "Sending…",
+    "sendError": "Your request did not go through. Please check your connection and try again. Your details are still in the form."
   },
   "data": {
     "thesis": [
