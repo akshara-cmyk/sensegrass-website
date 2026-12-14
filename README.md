@@ -19,7 +19,7 @@ The Sensegrass marketing site, built with **Next.js** from the approved designs.
 
 ### In the browser (no code)
 
-1. Go to `https://<your-site>/admin` and sign in.
+1. Go to `https://<your-site>/admin` and choose **Login with GitHub**.
 2. Choose **Pages** (for example *Home page*) or **Site-wide** (navigation, footer, page titles).
 3. Open a section. Each field is labelled with the text it currently shows. Lists such as the FAQ, awards or team can have items added, removed and reordered. Lists that are drawn onto fixed artwork (the five Living Rock stages, the five YieldSync and TerrainSync stages and their callouts) can be edited but always keep five items, and a solution's *Status* is chosen from a list.
 4. Click **Save**, then **Publish**. Netlify rebuilds the site in about a minute.
@@ -51,12 +51,15 @@ Requires Node 18.18 or newer.
 
 1. Push this repository to GitHub.
 2. In Netlify: **Add new site → Import an existing project** and pick the repo. `netlify.toml` already sets the build command (`npm run build`) and publish folder (`out`).
-3. **Site configuration → Identity → Enable Identity.** Under *Registration*, choose **Invite only**.
-4. **Identity → Services → Git Gateway → Enable.** This lets the editor save to the repo.
-5. **Identity → Invite users**: invite everyone who should edit text. They get an email, set a password, and land in `/admin`.
+3. **Create a GitHub OAuth app** (GitHub → Settings → Developer settings → OAuth Apps → New OAuth App, or the same under the organisation that owns the repo):
+   - Homepage URL: the site address, for example `https://sensegrass.com`
+   - Authorization callback URL: `https://api.netlify.com/auth/done`
+   Copy the **Client ID** and generate a **Client secret**.
+4. In Netlify: **Project configuration → Access & security → OAuth → Authentication providers → Install provider → GitHub**, and paste the Client ID and secret.
+5. **Give each editor access.** Editors sign in to `/admin` with their own GitHub account, so each one needs a (free) GitHub account with **Write** access to this repository (GitHub → repo → Settings → Collaborators).
 6. Set the live address once, in `content/seo.json` → `siteUrl` (or in `/admin` → *Site-wide → Page titles and search descriptions*). It is used for social previews, the sitemap and `/robots.txt`. Then run `npm run cms:config` so the editor's *View live* link matches (or run it with `SITE_URL=https://… npm run cms:config`).
 
-**Editor sign-in and Git Gateway.** Netlify has kept Identity, but Git Gateway (the part that lets `/admin` save to GitHub) is reported as deprecated. Confirm its status with Netlify before launch. If it is being switched off, change only the `backend` in `scripts/build_cms_config.py` to Decap's `github` backend (with a GitHub OAuth app) and run `npm run cms:config`; the content and fields stay the same.
+Netlify Identity and Git Gateway are not used. If the repository moves, run `CMS_REPO=<owner>/<repo> npm run cms:config` (or change the default in `scripts/build_cms_config.py`).
 
 **Forms.** The *Book a demo* and *Request the deck* forms use Netlify Forms. Submissions appear under **Forms** in Netlify, where you can add email notifications.
 

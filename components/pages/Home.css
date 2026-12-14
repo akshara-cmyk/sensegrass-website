@@ -55,3 +55,6 @@ h1,h2{text-transform:uppercase;font-weight:300 !important;letter-spacing:0.005em
   .rk-mlist strong{display:block;margin-top:4px;font-family:var(--f-archivo), sans-serif;font-stretch:112%;font-size:20px;font-weight:500}
   .rk-mlist p{margin:6px 0 0;font-size:15px;line-height:1.55;opacity:.86}
 }
+
+/* Intro already seen this session */
+.no-intro .sg-ov{display:none !important}

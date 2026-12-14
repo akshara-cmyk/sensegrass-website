@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import seo from '@/content/seo.json';
 import { fontVars } from './fonts';
 import './globals.css';
@@ -13,19 +12,15 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={fontVars}>
+    <html lang="en" className={fontVars} suppressHydrationWarning>
+      <head>
+        {/* The full-screen SENSE GRASS intro plays once per browser session (first Home visit only). */}
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{var k='sg-intro';if(sessionStorage.getItem(k))document.documentElement.classList.add('no-intro');" +
+          "else if(location.pathname==='/')sessionStorage.setItem(k,'1')}catch(e){}" }} />
+      </head>
       <body>
         {children}
-        {/* Netlify Identity is only needed when an editor opens an invite or password-reset link.
-            It is loaded only then, and sends the editor on to /admin after they sign in. */}
-        <Script id="identity" strategy="afterInteractive">{`
-          if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) {
-            var s = document.createElement('script');
-            s.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
-            s.onload = function () { window.netlifyIdentity.on('login', function () { location.href = '/admin/'; }); };
-            document.head.appendChild(s);
-          }
-        `}</Script>
       </body>
     </html>
   );
