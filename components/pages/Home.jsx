@@ -367,7 +367,7 @@ class Component extends React.Component {
                 </React.Fragment>
               ))}
             </div>
-            <p style={css("margin: 28px 0 0; font-size: 12px; color: #8A5E27")}>{c.proof.placeholdersReplaceWithVerified}</p>
+            {c.proof.placeholdersReplaceWithVerified ? <p style={css("margin: 28px 0 0; font-size: 13px; color: #4E6466")}>{c.proof.placeholdersReplaceWithVerified}</p> : null}
           </div>
         </section>
         {/* 7. TRUST: recognition and partners */}

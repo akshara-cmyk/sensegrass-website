@@ -117,7 +117,7 @@ class Component extends React.Component {
                 </React.Fragment>
               ))}
             </div>
-            <p style={css("margin: 24px 0 0; font-size: 12px; color: #855A22")}>{c.tractionWhereWe.placeholdersReplaceWithVerified}</p>
+            {c.tractionWhereWe.placeholdersReplaceWithVerified ? <p style={css("margin: 24px 0 0; font-size: 13px; color: #4E6466")}>{c.tractionWhereWe.placeholdersReplaceWithVerified}</p> : null}
           </div>
         </section>
         <section style={css("padding: 112px 0; background: #EAE8DE;")}>

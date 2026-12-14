@@ -43,7 +43,7 @@
     "proof": "PROOF",
     "resultsFromTheField": "Results from the field.",
     "seeCaseStudiesAnd": "See case studies and pilots →",
-    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+    "placeholdersReplaceWithVerified": "Live pilots in India, the US and Spain."
   },
   "trust": {
     "recognisedAndTrusted": "RECOGNISED AND TRUSTED",
@@ -93,20 +93,20 @@
     ],
     "proof": [
       {
-        "v": "[00]",
-        "k": "Farms using YieldSync"
+        "v": "~40%",
+        "k": "Less time spent on field reporting with YieldSync"
       },
       {
-        "v": "[00]",
-        "k": "Hectares under monitoring"
+        "v": "120 ha",
+        "k": "Across 8 fields, validated in real deployments"
       },
       {
-        "v": "[00]%",
-        "k": "Fertiliser savings in field trials"
+        "v": "8+",
+        "k": "Commercial clients using YieldSync"
       },
       {
-        "v": "[00]",
-        "k": "Pilots across land and cities"
+        "v": "250+",
+        "k": "Farmers, agronomists and field teams on the platform"
       }
     ],
     "faqs": [

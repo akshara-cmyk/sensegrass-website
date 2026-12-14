@@ -237,7 +237,7 @@
                 },
                 {
                   "name": "placeholdersReplaceWithVerified",
-                  "label": "Placeholders · replace with verified figures before launch",
+                  "label": "Live pilots in India, the US and Spain.",
                   "widget": "string"
                 }
               ]
@@ -1372,7 +1372,7 @@
                 },
                 {
                   "name": "placeholdersReplaceWithVerified",
-                  "label": "Placeholders · replace with verified figures before launch",
+                  "label": "Live pilots in India, the US and Spain.",
                   "widget": "string"
                 }
               ]
