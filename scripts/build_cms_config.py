@@ -37,9 +37,12 @@ LIST_LABELS = {
 OVERRIDES = {
     'solutions/data/solutions/status': {'widget': 'select', 'options': ['ESTABLISHED', 'SCALING', 'IN DEVELOPMENT']},
     'home/data/stages': {'min': 5, 'max': 5},
-    'home/data/partners': {'label': 'Partner and customer logos', 'summary': '{{fields.name}}'},
+    'home/data/partners': {'label': 'Client and partner logos', 'summary': '{{fields.name}}'},
     'home/data/partners/name': {'label': 'Name (shown if there is no logo, and read out by screen readers)'},
     'home/data/partners/logo': {'label': 'Logo (SVG or PNG)', 'widget': 'image', 'required': False},
+    'home/data/backers': {'label': 'Supported by (logos)', 'summary': '{{fields.name}}'},
+    'home/data/backers/name': {'label': 'Name (shown if there is no logo, and read out by screen readers)'},
+    'home/data/backers/logo': {'label': 'Logo (SVG or PNG)', 'widget': 'image', 'required': False},
     'platform/data/layers': {'min': 1},
     'solutions/data/solutions': {'min': 1},
     'landscapes/data/yieldStages': {'min': 5, 'max': 5},

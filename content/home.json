@@ -50,7 +50,8 @@
     "backedByPeopleWho": "Backed by people who look closely.",
     "customerOrPartnerQuote": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the result they saw.]”",
     "nameRoleOrganisation": "[NAME] · [ROLE], [ORGANISATION]",
-    "partnersAndCustomers": "PARTNERS AND CUSTOMERS"
+    "partnersAndCustomers": "CLIENTS AND PARTNERS",
+    "supportedBy": "SUPPORTED BY"
   },
   "faq": {
     "questions": "QUESTIONS",
@@ -179,28 +180,46 @@
     ],
     "partners": [
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "PepsiCo",
+        "logo": "/images/partners/pepsico.webp"
       },
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "Cisco",
+        "logo": "/images/partners/cisco.webp"
       },
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "Corteva Agriscience",
+        "logo": "/images/partners/corteva.webp"
       },
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "Bayer",
+        "logo": "/images/partners/bayer.webp"
       },
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "John Deere",
+        "logo": "/images/partners/john-deere.webp"
       },
       {
-        "name": "[LOGO]",
-        "logo": ""
+        "name": "Kaveri Seeds",
+        "logo": "/images/partners/kaveri-seeds.webp"
+      }
+    ],
+    "backers": [
+      {
+        "name": "Google.org",
+        "logo": "/images/partners/google-org.webp"
+      },
+      {
+        "name": "Techstars",
+        "logo": "/images/partners/techstars.webp"
+      },
+      {
+        "name": "Visa Foundation",
+        "logo": "/images/partners/visa-foundation.webp"
+      },
+      {
+        "name": "IKEA Foundation",
+        "logo": "/images/partners/ikea-foundation.webp"
       }
     ]
   }

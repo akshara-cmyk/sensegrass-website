@@ -87,6 +87,7 @@ class Component extends React.Component {
       proof: this.props.content.data.proof,
       awards: (() => { const a = this.props.content.data.awards; return a.concat(a); })(),
       partners: this.props.content.data.partners || [],
+      backers: this.props.content.data.backers || [],
       faqs: this.props.content.data.faqs,
       pinH: st.full ? '980px' : '3600px', stages, stageTag: (STAGES[st.stage] || STAGES[0] || {}).tag,
       mosaic: A.mosaic
@@ -396,13 +397,23 @@ class Component extends React.Component {
               </figure>
               <div>
                 <div style={css("font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #4A6B55")}>{c.trust.partnersAndCustomers}</div>
-                <div style={css("margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px")}>
+                <ul className="sg-logos" style={css("margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px")}>
                   {(v.partners || []).map((p, $index) => (
-                    <React.Fragment key={$index}>
-                      <div style={css("height: 72px; display: flex; align-items: center; justify-content: center; border-radius: 4px; border: 1px dashed rgba(22,50,58,0.28); font-family: var(--f-bc), sans-serif; font-size: 13px; letter-spacing: 0.12em; color: #566E70")}>{p.logo ? <img src={p.logo} alt={p.name || ''} style={css("max-width: 80%; max-height: 40px; object-fit: contain")} /> : (p.name || '[LOGO]')}</div>
-                    </React.Fragment>
+                    <li key={$index} className={p.logo ? 'sg-logo' : 'sg-logo is-empty'}>
+                      {p.logo ? <img src={p.logo} alt={p.name || ''} loading="lazy" /> : (p.name || '[LOGO]')}
+                    </li>
                   ))}
-                </div>
+                </ul>
+                {(v.backers || []).length ? (<>
+                  <div style={css("margin-top: 28px; font-size: 11.2px; font-weight: 700; letter-spacing: 0.08em; color: #4A6B55")}>{c.trust.supportedBy}</div>
+                  <ul className="sg-logos sg-logos-4" style={css("margin: 16px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px")}>
+                    {v.backers.map((p, $index) => (
+                      <li key={$index} className={p.logo ? 'sg-logo' : 'sg-logo is-empty'}>
+                        {p.logo ? <img src={p.logo} alt={p.name || ''} loading="lazy" /> : (p.name || '[LOGO]')}
+                      </li>
+                    ))}
+                  </ul>
+                </>) : null}
               </div>
             </div>
           </div>

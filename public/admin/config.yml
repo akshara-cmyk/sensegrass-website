@@ -270,7 +270,12 @@
                 },
                 {
                   "name": "partnersAndCustomers",
-                  "label": "PARTNERS AND CUSTOMERS",
+                  "label": "CLIENTS AND PARTNERS",
+                  "widget": "string"
+                },
+                {
+                  "name": "supportedBy",
+                  "label": "SUPPORTED BY",
                   "widget": "string"
                 }
               ]
@@ -452,7 +457,27 @@
                 },
                 {
                   "name": "partners",
-                  "label": "Partner and customer logos",
+                  "label": "Client and partner logos",
+                  "widget": "list",
+                  "collapsed": true,
+                  "summary": "{{fields.name}}",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "label": "Name (shown if there is no logo, and read out by screen readers)",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "logo",
+                      "label": "Logo (SVG or PNG)",
+                      "widget": "image",
+                      "required": false
+                    }
+                  ]
+                },
+                {
+                  "name": "backers",
+                  "label": "Supported by (logos)",
                   "widget": "list",
                   "collapsed": true,
                   "summary": "{{fields.name}}",
