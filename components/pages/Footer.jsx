@@ -11,42 +11,42 @@ class Component extends React.Component { renderVals() { return {}; }
     const v = this.renderVals();
     const c = this.props.content;
     return (
-      <footer style={css("background: #0B211C; color: rgba(250,248,241,0.72); font-family: 'Barlow', system-ui, sans-serif")}>
+      <footer style={css("background: #0B211C; color: rgba(250,248,241,0.72); font-family: var(--f-barlow), system-ui, sans-serif")}>
         <div style={css("max-width: 1296px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 72px) 32px")}>
           <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px")}>
             <div style={css("max-width: 340px")}>
-              <div style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 20px; letter-spacing: 0.2em; color: #FAF8F1")}>
+              <div style={css("font-family: var(--f-bc), sans-serif; font-size: 20px; letter-spacing: 0.2em; color: #FAF8F1")}>
                 <span style={css("font-weight: 600")}>{c.footer.sense}</span>
                 <span style={css("font-weight: 200")}>{c.footer.grass}</span>
               </div>
               <p style={css("margin: 10px 0 0; font-size: 14px; line-height: 1.6")}>{c.footer.theWorldSFirst}</p>
             </div>
-            <div style={css("display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 56px; font-size: 13.5px")}>
+            <div className="sg-foot-grid" style={css("display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 56px; font-size: 13.5px")}>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
-                <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.platform}</span>
-                <a href="/platform" style={css("color: inherit; text-decoration: none")}>{c.footer.howItWorks}</a>
-                <a href="/platform" style={css("color: inherit; text-decoration: none")}>{c.footer.technology}</a>
-                <a href="/platform" style={css("color: inherit; text-decoration: none")}>{c.footer.apis}</a>
+                <span style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.platform}</span>
+                <a href="/platform/" style={css("color: inherit; text-decoration: none")}>{c.footer.howItWorks}</a>
+                <a href="/platform/#technology" style={css("color: inherit; text-decoration: none")}>{c.footer.technology}</a>
+                <a href="/platform/" style={css("color: inherit; text-decoration: none")}>{c.footer.apis}</a>
               </div>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
-                <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.solutions}</span>
-                <a href="/solutions" style={css("color: inherit; text-decoration: none")}>{c.footer.yieldsync}</a>
-                <a href="/solutions" style={css("color: inherit; text-decoration: none")}>{c.footer.terrainsync}</a>
-                <a href="/solutions" style={css("color: inherit; text-decoration: none")}>{c.footer.urbansync}</a>
-                <a href="/solutions" style={css("color: inherit; text-decoration: none")}>{c.footer.ecoForEnterprises}</a>
+                <span style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.solutions}</span>
+                <a href="/solutions/#yieldsync" style={css("color: inherit; text-decoration: none")}>{c.footer.yieldsync}</a>
+                <a href="/solutions/#terrainsync" style={css("color: inherit; text-decoration: none")}>{c.footer.terrainsync}</a>
+                <a href="/solutions/#urbansync" style={css("color: inherit; text-decoration: none")}>{c.footer.urbansync}</a>
+                <a href="/solutions/#eco" style={css("color: inherit; text-decoration: none")}>{c.footer.ecoForEnterprises}</a>
               </div>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
-                <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.company}</span>
-                <a href="/company" style={css("color: inherit; text-decoration: none")}>{c.footer.about}</a>
-                <a href="/impact" style={css("color: inherit; text-decoration: none")}>{c.footer.impact}</a>
-                <a href="/company" style={css("color: inherit; text-decoration: none")}>{c.footer.newsroom}</a>
-                <a href="/company" style={css("color: inherit; text-decoration: none")}>{c.footer.partners}</a>
+                <span style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.company}</span>
+                <a href="/company/" style={css("color: inherit; text-decoration: none")}>{c.footer.about}</a>
+                <a href="/impact/" style={css("color: inherit; text-decoration: none")}>{c.footer.impact}</a>
+                <a href="/company/#newsroom" style={css("color: inherit; text-decoration: none")}>{c.footer.newsroom}</a>
+                <a href="/company/#partners" style={css("color: inherit; text-decoration: none")}>{c.footer.partners}</a>
               </div>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
-                <span style={css("font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.connect}</span>
-                <a href="/demo" style={css("color: inherit; text-decoration: none")}>{c.footer.bookADemo}</a>
-                <a href="/demo" style={css("color: inherit; text-decoration: none")}>{c.footer.runAPilot}</a>
-                <a href="/investors" style={css("color: inherit; text-decoration: none")}>{c.footer.investors}</a>
+                <span style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.connect}</span>
+                <a href="/demo/" style={css("color: inherit; text-decoration: none")}>{c.footer.bookADemo}</a>
+                <a href="/demo/" style={css("color: inherit; text-decoration: none")}>{c.footer.runAPilot}</a>
+                <a href="/investors/" style={css("color: inherit; text-decoration: none")}>{c.footer.investors}</a>
                 <a href="#" style={css("color: inherit; text-decoration: none")}>{c.footer.logIn}</a>
               </div>
             </div>

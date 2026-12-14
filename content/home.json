@@ -14,7 +14,9 @@
     "activeLayer": "ACTIVE LAYER",
     "vegetationAndLand": "Vegetation and land",
     "urbanHeatAndGreen": "Urban heat and green cover",
-    "illustrativeViewOneConnected": "Illustrative view · one connected intelligence platform"
+    "illustrativeViewOneConnected": "Illustrative view · one connected intelligence platform",
+    "agriculture": "Agriculture",
+    "urban": "Urban"
   },
   "theProblem": {
     "theProblemWithClimate": "THE PROBLEM WITH CLIMATE MONITORING",
@@ -41,14 +43,17 @@
     "proof": "PROOF",
     "resultsFromTheField": "Results from the field.",
     "seeCaseStudiesAnd": "See case studies and pilots →",
-    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
+    "placeholdersReplaceWithVerified": "Figures from Sensegrass deployments and pilots in India, the US and Spain."
   },
   "trust": {
     "recognisedAndTrusted": "RECOGNISED AND TRUSTED",
     "backedByPeopleWho": "Backed by people who look closely.",
     "customerOrPartnerQuote": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the result they saw.]”",
     "nameRoleOrganisation": "[NAME] · [ROLE], [ORGANISATION]",
-    "partnersAndCustomers": "PARTNERS AND CUSTOMERS"
+    "partnersAndCustomers": "GLOBAL PARTNERS",
+    "globalHeadline": "Trusted by global leaders in food, farming and climate.",
+    "globalBody": "Multinational food companies, crop-science and seed leaders, farm-machinery makers and global foundations already work with Sensegrass.",
+    "activeIn": "Active in"
   },
   "faq": {
     "questions": "QUESTIONS",
@@ -88,20 +93,24 @@
     ],
     "proof": [
       {
-        "v": "[00]",
-        "k": "Farms using YieldSync"
+        "t": "For the climate",
+        "v": "10–15%",
+        "k": "Less nitrogen fertiliser in live deployments, the main source of farm N₂O emissions"
       },
       {
-        "v": "[00]",
-        "k": "Hectares under monitoring"
+        "t": "For the farm budget",
+        "v": "$18",
+        "k": "Saved per acre on fertiliser and water"
       },
       {
-        "v": "[00]%",
-        "k": "Fertiliser savings in field trials"
+        "t": "For the harvest",
+        "v": "22%",
+        "k": "Higher crop yield for participating farmers"
       },
       {
-        "v": "[00]",
-        "k": "Pilots across land and cities"
+        "t": "For the community",
+        "v": "250+",
+        "k": "Farmers, agronomists and field teams supported"
       }
     ],
     "faqs": [
@@ -174,6 +183,63 @@
       "G20 Innovation League",
       "Nasdaq Top 100 Climate Solutions",
       "MIT Technology Review Innovators Under 35"
+    ],
+    "partnerTypes": [
+      "Global food & beverage",
+      "Crop science",
+      "Seed companies",
+      "Farm machinery",
+      "Technology leaders",
+      "Global foundations"
+    ],
+    "regions": [
+      {
+        "name": "India",
+        "x": 138,
+        "y": 92
+      },
+      {
+        "name": "United States",
+        "x": 52,
+        "y": 78
+      },
+      {
+        "name": "United Kingdom",
+        "x": 96,
+        "y": 62
+      },
+      {
+        "name": "Spain",
+        "x": 92,
+        "y": 76
+      },
+      {
+        "name": "Ghana",
+        "x": 98,
+        "y": 118
+      }
+    ],
+    "loopLegs": [
+      {
+        "from": "Sense",
+        "to": "Think",
+        "text": "Satellites, sensors and field data become one live picture of the land."
+      },
+      {
+        "from": "Think",
+        "to": "Act",
+        "text": "AI turns that picture into the next best action: what to do, where and when."
+      },
+      {
+        "from": "Act",
+        "to": "Measure",
+        "text": "Teams act in the field, and every intervention is logged against its baseline."
+      },
+      {
+        "from": "Measure",
+        "to": "Sense",
+        "text": "Measured outcomes flow back in, so each turn of the loop gets sharper."
+      }
     ]
   }
 }

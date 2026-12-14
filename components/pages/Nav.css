@@ -8,4 +8,10 @@ body{margin:0}
   .sg-navlinks.is-open a{padding:14px 0 !important;border-bottom:1px solid rgba(22,50,58,.08) !important}
   .sg-menu{display:inline-flex}
   .sg-navcta{display:none !important}
+  .sg-navlinks.is-open .sg-menu-cta{display:block;font-weight:600;color:#102D27 !important}
 }
+
+.sg-menu-cta{display:none}
+/* Skip link (SG-025): hidden until focused */
+.sg-skip{position:absolute;left:-9999px;top:8px;z-index:100;padding:8px 12px;background:#102D27;color:#FAF8F1;font-size:14px;text-decoration:none}
+.sg-skip:focus{left:16px}

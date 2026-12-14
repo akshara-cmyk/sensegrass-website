@@ -1,32 +1,26 @@
-import Script from 'next/script';
 import seo from '@/content/seo.json';
+import { fontVars } from './fonts';
 import './globals.css';
 
 export const metadata = {
+  metadataBase: new URL(seo.siteUrl),
   title: seo.pages.home.title,
   description: seo.pages.home.description,
+  openGraph: { type: 'website', siteName: seo.siteName, images: [{ url: seo.shareImage, width: 1200, height: 630, alt: seo.siteName }] },
+  twitter: { card: 'summary_large_image' },
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={fontVars} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@100;200;300;500;600&family=Barlow:wght@300;400;500;600&display=swap" />
+        {/* The full-screen SENSE GRASS intro plays once per browser session (first Home visit only). */}
+        <script dangerouslySetInnerHTML={{ __html:
+          "try{var k='sg-intro';if(sessionStorage.getItem(k))document.documentElement.classList.add('no-intro');" +
+          "else if(location.pathname==='/')sessionStorage.setItem(k,'1')}catch(e){}" }} />
       </head>
       <body>
         {children}
-        {/* Lets editors finish an invite or password reset from the homepage, then sends them to /admin. */}
-        <Script src="https://identity.netlify.com/v1/netlify-identity-widget.js" strategy="lazyOnload" />
-        <Script id="identity-redirect" strategy="lazyOnload">{`
-          if (window.netlifyIdentity) {
-            window.netlifyIdentity.on('init', function (user) {
-              if (!user) window.netlifyIdentity.on('login', function () { document.location.href = '/admin/'; });
-            });
-          }
-        `}</Script>
       </body>
     </html>
   );
