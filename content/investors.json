@@ -6,16 +6,12 @@
   },
   "theThesisFour": {
     "theThesis": "THE THESIS",
-    "fourReasonsThisIs": "Four reasons this is the moment."
+    "fourReasonsThisIs": "Four reasons this is the moment.",
+    "hint": "Hover or tap a point of the triangle"
   },
   "businessModelHow": {
     "businessModel": "BUSINESS MODEL",
     "howSensegrassMakesMoney": "How Sensegrass makes money."
-  },
-  "tractionWhereWe": {
-    "traction": "TRACTION",
-    "whereWeAreToday": "Where we are today.",
-    "placeholdersReplaceWithVerified": "Placeholders · replace with verified figures before launch"
   },
   "requestTheDeck": {
     "requestTheDeck": "REQUEST THE DECK",
@@ -70,24 +66,6 @@
       {
         "k": "HOW IT GROWS",
         "v": "[From one application to ECO across every site an organisation runs]"
-      }
-    ],
-    "traction": [
-      {
-        "v": "[00]",
-        "k": "Paying customers"
-      },
-      {
-        "v": "[00]",
-        "k": "Hectares under monitoring"
-      },
-      {
-        "v": "[00]",
-        "k": "Active pilots"
-      },
-      {
-        "v": "[$0]",
-        "k": "Annual recurring revenue"
       }
     ]
   }

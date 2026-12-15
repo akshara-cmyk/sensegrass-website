@@ -1445,6 +1445,11 @@
                   "name": "fourReasonsThisIs",
                   "label": "Four reasons this is the moment.",
                   "widget": "string"
+                },
+                {
+                  "name": "hint",
+                  "label": "Hover or tap a point of the triangle",
+                  "widget": "string"
                 }
               ]
             },
@@ -1462,29 +1467,6 @@
                 {
                   "name": "howSensegrassMakesMoney",
                   "label": "How Sensegrass makes money.",
-                  "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "tractionWhereWe",
-              "label": "Section · Traction Where We",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
-                {
-                  "name": "traction",
-                  "label": "TRACTION",
-                  "widget": "string"
-                },
-                {
-                  "name": "whereWeAreToday",
-                  "label": "Where we are today.",
-                  "widget": "string"
-                },
-                {
-                  "name": "placeholdersReplaceWithVerified",
-                  "label": "Placeholders · replace with verified figures before launch",
                   "widget": "string"
                 }
               ]
@@ -1622,25 +1604,6 @@
                     {
                       "name": "v",
                       "label": "Value",
-                      "widget": "string"
-                    }
-                  ]
-                },
-                {
-                  "name": "traction",
-                  "label": "Traction figures",
-                  "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.k}}",
-                  "fields": [
-                    {
-                      "name": "v",
-                      "label": "Value",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "k",
-                      "label": "Label",
                       "widget": "string"
                     }
                   ]
