@@ -28,11 +28,7 @@ class Component extends React.Component {
         <a href="#main" className="sg-skip">{c.nav.skipToContent || 'Skip to content'}</a>
         <div style={css("max-width: 1296px; height: 100%; margin: 0 auto; padding: 0 clamp(20px, 4vw, 72px); display: flex; align-items: center; justify-content: space-between; gap: 24px")}>
           <a href="/" style={css("display: flex; align-items: center; gap: 12px; text-decoration: none")}>
-            <svg width="31" height="31" viewBox="0 0 31 31" aria-hidden="true">
-              <circle cx="15.5" cy="15.5" r="15" fill="none" stroke="#102D27" strokeWidth="0.8"></circle>
-              <path d="M10 21c0-6 4.2-9.6 10-9.6-.8 5.8-4.2 9.6-10 9.6z" fill="none" stroke="#102D27" strokeWidth="1"></path>
-              <path d="M10 21l6-5" stroke="#102D27" strokeWidth="1" strokeLinecap="round"></path>
-            </svg>
+            <img src="/images/logo-mark.svg" alt="" width="36" height="36" style={css("display: block; width: 36px; height: 36px")} />
             <span style={css("display: flex; flex-direction: column; gap: 1px")}>
               <span style={css("font-family: var(--f-bc), sans-serif; font-size: 19px; letter-spacing: 0.2em; color: #16323A")}>
                 <span style={css("font-weight: 600")}>{c.nav.sense}</span>

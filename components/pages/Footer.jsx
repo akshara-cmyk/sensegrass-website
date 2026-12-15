@@ -15,9 +15,9 @@ class Component extends React.Component { renderVals() { return {}; }
         <div style={css("max-width: 1296px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 72px) 32px")}>
           <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px")}>
             <div style={css("max-width: 340px")}>
-              <div style={css("font-family: var(--f-bc), sans-serif; font-size: 20px; letter-spacing: 0.2em; color: #FAF8F1")}>
-                <span style={css("font-weight: 600")}>{c.footer.sense}</span>
-                <span style={css("font-weight: 200")}>{c.footer.grass}</span>
+              <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 20px; letter-spacing: 0.2em; color: #FAF8F1")}>
+                <img src="/images/logo-mark.svg" alt="" width="34" height="34" style={css("display: block; width: 34px; height: 34px")} />
+                <span><span style={css("font-weight: 600")}>{c.footer.sense}</span><span style={css("font-weight: 200")}>{c.footer.grass}</span></span>
               </div>
               <p style={css("margin: 10px 0 0; font-size: 14px; line-height: 1.6")}>{c.footer.theWorldSFirst}</p>
             </div>
