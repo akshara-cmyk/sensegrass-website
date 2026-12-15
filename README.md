@@ -76,7 +76,7 @@ Netlify Identity and Git Gateway are not used. If the repository moves, run `CMS
 
 ## Before launch
 
-- Replace the placeholders in square brackets, such as `[00]` figures, `[NAME]`, `[LOGO]` and `[ANSWER …]`. They are all editable in `/admin`; partner logos are under *Home page → Lists → Partner and customer logos* (upload a logo per partner).
+- Replace the placeholders in square brackets, such as `[00]` figures, `[NAME]`, `[ROLE]`, `[CUSTOMER OR PARTNER QUOTE …]` and `[ANSWER …]`. They are all editable in `/admin`. The Global Partners panel on the home page shows kinds of partner and countries, not logos; edit them under *Home page → Lists (cards, stages, FAQs…) → Global partners*.
 - Some links still point to `#` (for example *Log in*, *All news* and *Open roles*) until those pages exist.
 - Confirm `siteUrl` in `content/seo.json` (currently `https://sensegrass.com`).
 - Send one real test entry through each form on a Netlify deploy preview and check it appears under **Forms**, with an email notification switched on.

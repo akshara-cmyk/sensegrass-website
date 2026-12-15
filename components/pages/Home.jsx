@@ -243,9 +243,13 @@ class Component extends React.Component {
                         <div className="gx-tile rk-bare" style={css(`--t: ${z.t}; --dx: ${z.dx}; --dy: ${z.dy}; position: absolute; left: ${z.x}; top: ${z.y}; width: 12.5%; height: 14.286%; background-size: 800% 700%; background-position: ${z.bx} ${z.by}`)}></div>
                       </React.Fragment>
                     ))}
-                    <img className="rk-full" src="/images/rock-bare.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
-                    <img className="rk-moss" src="/images/rock-moss.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
-                    <img className="rk-trees" src="/images/rock-forest.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    <picture>
+                      {/* Same media as the .rk-bare rule in Home.css, so the photo and the tiles share one file. */}
+                      <source media="(max-width: 900px), (max-resolution: 1.5dppx)" srcSet="/images/sm/rock-bare.webp" />
+                      <img className="rk-full" src="/images/rock-bare.webp" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    </picture>
+                    <img className="rk-moss" src="/images/rock-moss.webp" srcSet="/images/sm/rock-moss.webp 560w, /images/rock-moss.webp 1100w" sizes="(max-width: 900px) 40vw, 506px" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
+                    <img className="rk-trees" src="/images/rock-forest.webp" srcSet="/images/sm/rock-forest.webp 560w, /images/rock-forest.webp 1100w" sizes="(max-width: 900px) 40vw, 506px" width="1100" height="880" alt="" style={css("position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover")} />
                   </div>
                   <svg viewBox="0 0 1100 880" aria-hidden="true" style={css("position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible")}>
                     <defs>

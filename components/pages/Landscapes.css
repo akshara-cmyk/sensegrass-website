@@ -36,3 +36,8 @@ a{color:#ECEAE0}a:hover{color:#C3D9A5}
   .ls-cap-r{bottom:calc(12% + 18px) !important;right:auto !important;left:7% !important}
 }
 @media (max-width:900px){.rk g[data-k^="co"]{display:none}}
+
+/* SG-014: scene images are set with --bg; phones get the 960 px copy in sm/ (npm run images:small) */
+.surf,.tz,.tz-road,.bgi{background-image:var(--bg)}
+.bgi{background-size:cover;background-position:center}
+@media (max-width:600px){.surf,.tz,.tz-road,.bgi{background-image:var(--bg-sm,var(--bg))}}

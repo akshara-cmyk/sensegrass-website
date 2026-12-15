@@ -246,18 +246,18 @@ class Component extends React.Component {
             <div ref={v.sceneRef} role="img" aria-label="Animation: a wheat field seen from a drone through one season. A tractor ploughs it, another sows it, the crop grows, a satellite scan flags a weak zone, a sprayer treats only that zone, and a combine harvests it." style={css("position: relative; width: 100%; aspect-ratio: 1280 / 720")}>
               <div style={css("position: absolute; left: 6.25%; top: 25%; width: 87.5%; height: 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%)")}>
                 <div style={css("position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%)")}>
-                  <div className="surf" data-k="stubble" style={css("background-image: url(/images/farm/stubble.webp); opacity: 1")}></div>
-                  <div className="surf" data-k="ploughed" style={css("background-image: url(/images/farm/ploughed.webp)")}></div>
-                  <div className="surf" data-k="sown" style={css("background-image: url(/images/farm/sown.webp)")}></div>
-                  <div className="surf" data-k="sprout" style={css("background-image: url(/images/farm/sprout.webp)")}></div>
-                  <div className="surf" data-k="green" style={css("background-image: url(/images/farm/green.webp)")}></div>
-                  <div className="surf" data-k="weak" style={css("background-image: url(/images/farm/sprout.webp); -webkit-mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%); mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%)")}></div>
+                  <div className="surf" data-k="stubble" style={css("--bg: url(/images/farm/stubble.webp); --bg-sm: url(/images/farm/sm/stubble.webp); opacity: 1")}></div>
+                  <div className="surf" data-k="ploughed" style={css("--bg: url(/images/farm/ploughed.webp); --bg-sm: url(/images/farm/sm/ploughed.webp)")}></div>
+                  <div className="surf" data-k="sown" style={css("--bg: url(/images/farm/sown.webp); --bg-sm: url(/images/farm/sm/sown.webp)")}></div>
+                  <div className="surf" data-k="sprout" style={css("--bg: url(/images/farm/sprout.webp); --bg-sm: url(/images/farm/sm/sprout.webp)")}></div>
+                  <div className="surf" data-k="green" style={css("--bg: url(/images/farm/green.webp); --bg-sm: url(/images/farm/sm/green.webp)")}></div>
+                  <div className="surf" data-k="weak" style={css("--bg: url(/images/farm/sprout.webp); --bg-sm: url(/images/farm/sm/sprout.webp); -webkit-mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%); mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%)")}></div>
                   <div className="surf" data-k="ndvi" style={css("filter: url(#ys-ndvi)")}>
-                    <div style={css("position: absolute; inset: 0; background: url(/images/farm/green.webp) center / cover")}></div>
-                    <div style={css("position: absolute; inset: 0; background: url(/images/farm/sprout.webp) center / cover; -webkit-mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%); mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%)")}></div>
+                    <div className="bgi" style={css("position: absolute; inset: 0; --bg: url(/images/farm/green.webp); --bg-sm: url(/images/farm/sm/green.webp)")}></div>
+                    <div className="bgi" style={css("position: absolute; inset: 0; --bg: url(/images/farm/sprout.webp); --bg-sm: url(/images/farm/sm/sprout.webp); -webkit-mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%); mask-image: radial-gradient(12% 26% at 64% 46%, #000 35%, transparent 100%), radial-gradient(7% 15% at 56% 62%, #000 30%, transparent 100%)")}></div>
                   </div>
-                  <div className="surf" data-k="golden" style={css("background-image: url(/images/farm/golden.webp)")}></div>
-                  <div className="surf" data-k="stubble2" style={css("background-image: url(/images/farm/stubble.webp)")}></div>
+                  <div className="surf" data-k="golden" style={css("--bg: url(/images/farm/golden.webp); --bg-sm: url(/images/farm/sm/golden.webp)")}></div>
+                  <div className="surf" data-k="stubble2" style={css("--bg: url(/images/farm/stubble.webp); --bg-sm: url(/images/farm/sm/stubble.webp)")}></div>
                   <div data-k="scan" style={css("position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(236,234,224,0.9); opacity: 0")}>
                     <span className="m" style={css("position: absolute; right: 7%; top: 6px; font-size: 10px; color: #ECEAE0")}>{c.header.satellitePassCropVigour}</span>
                   </div>
@@ -266,14 +266,14 @@ class Component extends React.Component {
                   <div className="mach" data-k="m-plough" style={css("width: 41%")}>
                     <span className="dust"></span>
                     <span className="dust d2"></span>
-                    <img src="/images/farm/plough.webp" width="900" height="269" alt="" />
+                    <img src="/images/farm/plough.webp" srcSet="/images/farm/sm/plough.webp 480w, /images/farm/plough.webp 900w" sizes="(max-width: 900px) 35vw, 470px" width="900" height="269" alt="" />
                   </div>
                   <div className="mach" data-k="m-drill" style={css("width: 40%")}>
                     <span className="dust" style={css("left: 100%; transform: translate(-20%,-50%)")}></span>
-                    <img src="/images/farm/drill.webp" width="900" height="399" alt="" />
+                    <img src="/images/farm/drill.webp" srcSet="/images/farm/sm/drill.webp 480w, /images/farm/drill.webp 900w" sizes="(max-width: 900px) 35vw, 470px" width="900" height="399" alt="" />
                   </div>
                   <div className="mach" data-k="m-sprayer" style={css("width: 16.5%")}>
-                    <img src="/images/farm/sprayer.webp" width="472" height="900" alt="" />
+                    <img src="/images/farm/sprayer.webp" srcSet="/images/farm/sm/sprayer.webp 200w, /images/farm/sprayer.webp 472w" sizes="(max-width: 900px) 14vw, 190px" width="472" height="900" alt="" />
                   </div>
                   <div className="m" style={css("position: absolute; left: 7%; bottom: 12%; z-index: 2; font-size: 10.5px; color: rgba(250,248,241,0.92); text-shadow: 0 1px 3px rgba(0,0,0,0.85)")}>
                     {c.header.droneViewWheatField}{" "}
@@ -282,7 +282,7 @@ class Component extends React.Component {
                   <div className="m ls-cap-r" style={css("position: absolute; right: 7%; bottom: 12%; z-index: 2; font-size: 10.5px; color: rgba(250,248,241,0.8); text-shadow: 0 1px 3px rgba(0,0,0,0.85)")}>{c.header.illustrativeImagery}</div>
                   <div className="mach" data-k="m-combine" style={css("width: 37%")}>
                     <span className="dust" style={css("opacity: 0.6")}></span>
-                    <img src="/images/farm/combine.webp" width="900" height="539" alt="" />
+                    <img src="/images/farm/combine.webp" srcSet="/images/farm/sm/combine.webp 480w, /images/farm/combine.webp 900w" sizes="(max-width: 900px) 35vw, 470px" width="900" height="539" alt="" />
                   </div>
                 </div>
               </div>
@@ -352,48 +352,48 @@ class Component extends React.Component {
               <div style={css("position: absolute; left: 6.25%; top: 29.17%; width: 87.5%; height: 50%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%)")}>
                 <div style={css("position: absolute; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 91%, transparent 100%)")}>
                   <div style={css("position: absolute; inset: 0")}>
-                    <div className="tz" style={css("background-image: url(/images/forest/forest.webp); opacity: 1")}></div>
-                    <div className="tz-road g-road" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                    <div className="tz g-clear" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                    <div className="tz g-burn" style={css("background-image: url(/images/forest/burnt.webp)")}></div>
-                    <div className="tz g-sap" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                    <div className="tz g-sapb" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                    <div className="tz g-reg" style={css("background-image: url(/images/forest/forest.webp)")}></div>
-                    <div className="tz g-regb" style={css("background-image: url(/images/forest/forest.webp)")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp); opacity: 1")}></div>
+                    <div className="tz-road g-road" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                    <div className="tz g-clear" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                    <div className="tz g-burn" style={css("--bg: url(/images/forest/burnt.webp); --bg-sm: url(/images/forest/sm/burnt.webp)")}></div>
+                    <div className="tz g-sap" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                    <div className="tz g-sapb" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                    <div className="tz g-reg" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
+                    <div className="tz g-regb" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
                   </div>
                   <div data-k="ov-ndvi" style={css("position: absolute; inset: 0; opacity: 0; filter: url(#ys-ndvi)")}>
-                    <div className="tz" style={css("background-image: url(/images/forest/forest.webp); opacity: 1")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp); opacity: 1")}></div>
                   </div>
                   <div data-k="before" style={css("position: absolute; inset: 0; opacity: 0")}>
-                    <div className="tz" style={css("background-image: url(/images/forest/forest.webp); opacity: 1")}></div>
-                    <div className="tz-road" style={css("background-image: url(/images/forest/cleared.webp); opacity: 1; transform: rotate(-27.3deg)")}></div>
-                    <div className="tz" style={css("background-image: url(/images/forest/cleared.webp); opacity: 1; -webkit-mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%); mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%)")}></div>
-                    <div className="tz" style={css("background-image: url(/images/forest/burnt.webp); opacity: 1; -webkit-mask-image: radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%); mask-image: radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%)")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp); opacity: 1")}></div>
+                    <div className="tz-road" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp); opacity: 1; transform: rotate(-27.3deg)")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp); opacity: 1; -webkit-mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%); mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%)")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/burnt.webp); --bg-sm: url(/images/forest/sm/burnt.webp); opacity: 1; -webkit-mask-image: radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%); mask-image: radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%)")}></div>
                   </div>
                   <div data-k="gain" style={css("position: absolute; inset: 0; opacity: 0")}>
                     <div className="tz" style={css("opacity: 1; background: #1E6B3C; -webkit-mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%), radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%); mask-image: radial-gradient(11% 30% at 62% 48%, #000 55%, transparent 100%), radial-gradient(7% 16% at 55% 62%, #000 50%, transparent 100%), radial-gradient(6% 15% at 72% 32%, #000 50%, transparent 100%)")}></div>
                   </div>
-                  <div data-k="clouds" style={css("position: absolute; top: -10%; left: -20%; width: 140%; height: 120%; opacity: 0; background: url(/images/forest/clouds.webp) center / cover")}></div>
+                  <div className="bgi" data-k="clouds" style={css("position: absolute; top: -10%; left: -20%; width: 140%; height: 120%; opacity: 0; --bg: url(/images/forest/clouds.webp); --bg-sm: url(/images/forest/sm/clouds.webp)")}></div>
                   <div data-k="ov-sar" style={css("position: absolute; inset: 0; opacity: 0; filter: url(#ts-sar)")}>
-                    <div className="tz" style={css("background-image: url(/images/forest/forest.webp); opacity: 1")}></div>
-                    <div className="tz-road g-road" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                    <div className="tz g-clear" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                    <div className="tz g-burn" style={css("background-image: url(/images/forest/burnt.webp)")}></div>
-                    <div className="tz g-sap" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                    <div className="tz g-sapb" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                    <div className="tz g-reg" style={css("background-image: url(/images/forest/forest.webp)")}></div>
-                    <div className="tz g-regb" style={css("background-image: url(/images/forest/forest.webp)")}></div>
+                    <div className="tz" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp); opacity: 1")}></div>
+                    <div className="tz-road g-road" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                    <div className="tz g-clear" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                    <div className="tz g-burn" style={css("--bg: url(/images/forest/burnt.webp); --bg-sm: url(/images/forest/sm/burnt.webp)")}></div>
+                    <div className="tz g-sap" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                    <div className="tz g-sapb" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                    <div className="tz g-reg" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
+                    <div className="tz g-regb" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
                   </div>
                   <div data-k="ov-heat" style={css("position: absolute; inset: 0; opacity: 0")}>
                     <div style={css("position: absolute; inset: 0; filter: url(#ts-heat)")}>
-                      <div className="tz" style={css("background-image: url(/images/forest/forest.webp); opacity: 1")}></div>
-                      <div className="tz-road g-road" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                      <div className="tz g-clear" style={css("background-image: url(/images/forest/cleared.webp)")}></div>
-                      <div className="tz g-burn" style={css("background-image: url(/images/forest/burnt.webp)")}></div>
-                      <div className="tz g-sap" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                      <div className="tz g-sapb" style={css("background-image: url(/images/forest/saplings.webp)")}></div>
-                      <div className="tz g-reg" style={css("background-image: url(/images/forest/forest.webp)")}></div>
-                      <div className="tz g-regb" style={css("background-image: url(/images/forest/forest.webp)")}></div>
+                      <div className="tz" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp); opacity: 1")}></div>
+                      <div className="tz-road g-road" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                      <div className="tz g-clear" style={css("--bg: url(/images/forest/cleared.webp); --bg-sm: url(/images/forest/sm/cleared.webp)")}></div>
+                      <div className="tz g-burn" style={css("--bg: url(/images/forest/burnt.webp); --bg-sm: url(/images/forest/sm/burnt.webp)")}></div>
+                      <div className="tz g-sap" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                      <div className="tz g-sapb" style={css("--bg: url(/images/forest/saplings.webp); --bg-sm: url(/images/forest/sm/saplings.webp)")}></div>
+                      <div className="tz g-reg" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
+                      <div className="tz g-regb" style={css("--bg: url(/images/forest/forest.webp); --bg-sm: url(/images/forest/sm/forest.webp)")}></div>
                     </div>
                     <div data-k="hot" style={css("position: absolute; left: 72%; top: 32%; width: 9%; height: 26%; transform: translate(-50%, -50%); border-radius: 50%; opacity: 0; background: radial-gradient(closest-side, rgba(255,250,215,1), rgba(255,170,70,0.9) 35%, rgba(230,80,40,0.55) 65%, rgba(230,80,40,0) 100%)")}></div>
                   </div>
