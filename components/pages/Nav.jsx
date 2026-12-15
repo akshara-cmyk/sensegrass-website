@@ -16,7 +16,7 @@ class Component extends React.Component {
   renderVals() {
     const a = this.props.active ?? 'home';
     const L = this.props.content.data.links;
-    return { links: L.map(({ page: k, label }) => ({ label, href: '/' + k + '/', current: k === a ? 'page' : undefined,
+    return { links: L.map(({ page: k, label }) => ({ label, href: k === 'impact' ? '/#proof' : '/' + k + '/', current: k === a ? 'page' : undefined,
       color: k === a ? '#102D27' : '#566E70', line: k === a ? '#102D27' : 'transparent' })) };
   }
 

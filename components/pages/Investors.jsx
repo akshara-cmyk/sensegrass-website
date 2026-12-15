@@ -28,13 +28,13 @@ class Component extends React.Component {
   componentDidUpdate() { if (this._upd) this._upd(); }
   componentWillUnmount() { this.sgStop(); }
 
-  constructor(p) { super(p); this.state = { sent: false, sending: false, error: false }; this._submit = makeSubmit(this); }
+  constructor(p) { super(p); this.state = { th: 3, sent: false, sending: false, error: false }; this._submit = makeSubmit(this); }
   _rv() {
     return {
       sent: this.state.sent, notSent: !this.state.sent, submit: this._submit, sending: this.state.sending, error: this.state.error,
-      thesis: this.props.content.data.thesis,
-      model: this.props.content.data.model,
-      traction: this.props.content.data.traction
+      th: (this.props.content.data.thesis || [])[this.state.th] || {},
+      points: (this.props.content.data.thesis || []).slice(0, 4).map((x, k) => ({ k, pos: ['top', 'left', 'right', 'mid'][k], label: String(x.n || '').replace(/^\d+\s*·\s*/, ''), on: k === this.state.th, pick: () => this.setState({ th: k }) })),
+      model: this.props.content.data.model
     };
   }
   renderVals() { return Object.assign(this._rv(), { rootRef: (n) => { this._root = n; } }); }
@@ -68,16 +68,31 @@ class Component extends React.Component {
               {c.theThesisFour.theThesis}
             </div>
             <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.theThesisFour.fourReasonsThisIs}</h2>
-            <div style={css("margin-top: 40px; border-top: 1px solid rgba(22,50,58,0.16)")}>
-              {(v.thesis || []).map((r, $index) => (
-                <React.Fragment key={$index}>
-                  <div className="sg-g3" style={css("display: grid; grid-template-columns: 160px minmax(0, 4fr) minmax(0, 7fr); gap: 24px; padding: 24px 0; border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-                    <span style={css("font-family: var(--f-bc), sans-serif; font-size: 14px; color: #4A6B55")}>{r.n}</span>
-                    <h3 style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 21px; font-weight: 500; color: #102D27")}>{r.t}</h3>
-                    <p style={css("margin: 0; font-size: 15px; line-height: 1.6; color: #566E70")}>{r.d}</p>
-                  </div>
-                </React.Fragment>
-              ))}
+            {/* Thesis triangle: Problem, Category and Engine at the corners, the Moat in the middle.
+                Hover, focus or tap a point to read it; the Moat shows by default. */}
+            <div className="iv-th">
+              <div key={"th" + v.th.n} className="iv-read" aria-live="polite">
+                <div className="iv-rn">{v.th.n}</div>
+                <h3 className="iv-rt">{v.th.t}</h3>
+                <p className="iv-rd">{v.th.d}</p>
+                <div className="iv-hint">{c.theThesisFour.hint}</div>
+              </div>
+              <div className="iv-tri">
+                <svg viewBox="0 0 600 520" className="iv-svg" aria-hidden="true">
+                  <polygon points="300,40 40,480 560,480" className="iv-edge" />
+                  <line x1="300" y1="40" x2="300" y2="333" className="iv-spoke" />
+                  <line x1="40" y1="480" x2="300" y2="333" className="iv-spoke" />
+                  <line x1="560" y1="480" x2="300" y2="333" className="iv-spoke" />
+                  <circle cx="300" cy="333" r="70" className="iv-halo" />
+                </svg>
+                {v.points.map((p) => (
+                  <button key={p.k} type="button" className={'iv-pt iv-' + p.pos + (p.on ? ' is-on' : '')}
+                    onMouseEnter={p.pick} onFocus={p.pick} onClick={p.pick} aria-pressed={p.on}>
+                    <span className="iv-dot" aria-hidden="true"></span>
+                    <span className="iv-pl">{p.label}</span>
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         </section>
@@ -98,26 +113,6 @@ class Component extends React.Component {
                 </React.Fragment>
               ))}
             </div>
-          </div>
-        </section>
-        <section style={css("padding: 112px 0;")}>
-          <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
-              <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
-              {c.tractionWhereWe.traction}
-            </div>
-            <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.tractionWhereWe.whereWeAreToday}</h2>
-            <div className="sg-g4" style={css("margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(22,50,58,0.16)")}>
-              {(v.traction || []).map((m, $index) => (
-                <React.Fragment key={$index}>
-                  <div style={css("padding: 32px 24px 0 0")}>
-                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 60px; font-weight: 300; line-height: 1; color: #102D27")}>{m.v}</div>
-                    <div style={css("margin-top: 12px; font-size: 14px; line-height: 1.5; color: #566E70")}>{m.k}</div>
-                  </div>
-                </React.Fragment>
-              ))}
-            </div>
-            {c.tractionWhereWe.placeholdersReplaceWithVerified ? <p style={css("margin: 24px 0 0; font-size: 13px; color: #4E6466")}>{c.tractionWhereWe.placeholdersReplaceWithVerified}</p> : null}
           </div>
         </section>
         <section style={css("padding: 112px 0; background: #EAE8DE;")}>
@@ -164,7 +159,7 @@ class Component extends React.Component {
                     <textarea name="message" className="sg-field" rows="4" style={css("height: 110px; padding: 10px 12px")}></textarea>
                   </label>
                   {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{c.requestTheDeck.sendError}</p> : null}
-                  <button type="submit" disabled={v.sending} aria-disabled={v.sending} style={css("grid-column: 1 / -1; justify-self: start; height: 44px; padding: 0 28px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{v.sending ? c.requestTheDeck.sending : c.requestTheDeck.requestTheDeck2}</button>
+                  <button type="submit" className="iv-glow" disabled={v.sending} aria-disabled={v.sending} style={css("grid-column: 1 / -1; justify-self: start; height: 44px; padding: 0 28px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{v.sending ? c.requestTheDeck.sending : c.requestTheDeck.requestTheDeck2}</button>
                 </form>
               </>) : null}
             </div>

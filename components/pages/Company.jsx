@@ -23,9 +23,16 @@ class Component extends React.Component {
     document.addEventListener('scroll', this._sc, true); window.addEventListener('resize', this._sc); upd();
   }
   sgStop() { if (this._sc) { document.removeEventListener('scroll', this._sc, true); window.removeEventListener('resize', this._sc); } }
-  componentDidMount() { this.sgInit(); }
+  componentDidMount() {
+    this.sgInit();
+    const tl = this._root && this._root.querySelector('.cp-tl');
+    if (!tl) return;
+    if (!('IntersectionObserver' in window) || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) { tl.classList.add('is-on'); return; }
+    this._tio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { tl.classList.add('is-on'); this._tio.disconnect(); } }, { rootMargin: '0px 0px -25% 0px' });
+    this._tio.observe(tl);
+  }
   componentDidUpdate() { if (this._upd) this._upd(); }
-  componentWillUnmount() { this.sgStop(); }
+  componentWillUnmount() { this.sgStop(); if (this._tio) this._tio.disconnect(); }
 
   _rv() {
     return {
@@ -80,18 +87,18 @@ class Component extends React.Component {
               {c.ourEvolutionProven.ourEvolution}
             </div>
             <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.ourEvolutionProven.provenInTheField}</h2>
-            <div className="sg-g3" style={css("margin-top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px")}>
-              {(v.chapters || []).map((c, $index) => (
-                <React.Fragment key={$index}>
-                  <div style={css("position: relative; padding-top: 28px; border-top: 1px solid #102D27")}>
-                    <div style={css(`position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: ${c.dot}`)}></div>
-                    <div style={css("font-size: 13px; color: #4A6B55")}>{c.n}</div>
-                    <h3 style={css("margin: 6px 0 0; font-family: var(--f-bc), sans-serif; font-size: 24px; font-weight: 500; color: #102D27")}>{c.t}</h3>
-                    <p style={css("margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #566E70")}>{c.d}</p>
-                  </div>
-                </React.Fragment>
+            {/* Timeline: a line travels dot to dot; each chapter pops up as the line reaches it */}
+            <ol className="cp-tl sg-g3">
+              {(v.chapters || []).map((c, k) => (
+                <li key={k} className={'cp-ch cp-ch' + k}>
+                  <span className="cp-line" aria-hidden="true"><span className="cp-fill"></span></span>
+                  <span className="cp-dot" aria-hidden="true"></span>
+                  <div className="cp-n">{c.n}</div>
+                  <h3 className="cp-t">{c.t}</h3>
+                  <p className="cp-d">{c.d}</p>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </section>
         <section style={css("padding: 112px 0;")}>
@@ -105,7 +112,9 @@ class Component extends React.Component {
               {(v.team || []).map((m, $index) => (
                 <React.Fragment key={$index}>
                   <div>
-                    <div style={css("aspect-ratio: 1 / 1; border-radius: 4px; background: #E2E0D6; border: 1px dashed rgba(22,50,58,0.25); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #566E70")}>{c.teamThePeople.photo}</div>
+                    {m.photo
+                      ? <img src={m.photo} alt={m.name} width="480" height="480" loading="lazy" className="cp-photo" />
+                      : <div className="cp-photo cp-initials" aria-hidden="true">{String(m.name || '').split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>}
                     <h3 style={css("margin: 14px 0 0; font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{m.name}</h3>
                     <p style={css("margin: 4px 0 0; font-size: 14px; color: #566E70")}>{m.role}</p>
                   </div>
@@ -114,7 +123,7 @@ class Component extends React.Component {
             </div>
           </div>
         </section>
-        <section id="partners" style={css("padding: 112px 0; background: #183C50; color: #FAF8F1;")}>
+        <section id="partners" style={css("padding: 112px 0; background: #102D27; color: #FAF8F1;")}>
           <div className="sg-wrap">
             <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
               <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>

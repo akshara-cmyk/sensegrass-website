@@ -6,7 +6,7 @@ import os
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 PAGES = [('home', 'Home page'), ('landscapes', 'Home · YieldSync / TerrainSync tabs'), ('platform', 'Platform'),
-         ('solutions', 'Solutions'), ('impact', 'Impact'), ('company', 'Company'), ('investors', 'Investors'),
+         ('solutions', 'Solutions'), ('company', 'Company'), ('investors', 'Investors'),
          ('demo', 'Book a demo')]
 SITE_FILES = [('nav', 'Navigation bar'), ('footer', 'Footer'), ('seo', 'Page titles and search descriptions')]
 
@@ -37,6 +37,8 @@ LIST_LABELS = {
 OVERRIDES = {
     'solutions/data/solutions/status': {'widget': 'select', 'options': ['ESTABLISHED', 'SCALING', 'IN DEVELOPMENT']},
     'home/data/stages': {'min': 5, 'max': 5},
+    'company/data/team/photo': {'label': 'Photo (square works best)', 'widget': 'image', 'required': False},
+    'company/data/chapters': {'min': 3, 'max': 3},
     'home/data/loopLegs': {'label': 'Closed loop: caption for each step of the moving dot', 'min': 4, 'max': 4, 'summary': '{{fields.from}} → {{fields.to}}'},
     'home/data/partnerTypes': {'label': 'Global partners: kinds of partner (shown as tags)'},
     'home/data/regions': {'label': 'Global partners: countries (each has a dot on the globe; x and y are its position, 0 to 200)', 'summary': '{{fields.name}}'},

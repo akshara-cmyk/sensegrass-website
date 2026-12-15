@@ -364,8 +364,8 @@ class Component extends React.Component {
         </section>
         {/* 5. WHO IT'S FOR: YieldSync and TerrainSync, animated tabs */}
         <Landscapes  content={this.props.content && this.props.content.landscapes} />
-        {/* 6. PROOF: results from the field (from v2 homepage) */}
-        <section style={css("padding: 112px 0")}>
+        {/* 6. PROOF: results from the field. The "Impact" menu item links here (/#proof). */}
+        <section id="proof" style={css("padding: 112px 0; scroll-margin-top: 24px")}>
           <div className="sg-wrap">
             <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
               <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
@@ -373,7 +373,6 @@ class Component extends React.Component {
             </div>
             <div style={css("display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; margin-top: 20px")}>
               <h2 className="sg-h2" style={css("margin: 0; max-width: 640px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.proof.resultsFromTheField}</h2>
-              <a href="/impact/" style={css("font-size: 14px; font-weight: 600; color: #102D27; text-decoration: none")}>{c.proof.seeCaseStudiesAnd}</a>
             </div>
             <div className="g4" style={css("margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(22,50,58,0.16)")}>
               {(v.proof || []).map((m, $index) => (

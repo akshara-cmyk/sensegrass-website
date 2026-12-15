@@ -24,7 +24,18 @@ class Component extends React.Component {
     document.addEventListener('scroll', this._sc, true); window.addEventListener('resize', this._sc); upd();
   }
   sgStop() { if (this._sc) { document.removeEventListener('scroll', this._sc, true); window.removeEventListener('resize', this._sc); } }
-  componentDidMount() { this.sgInit(); }
+  componentDidMount() {
+    this.sgInit();
+    // /demo/?product=yieldsync (from the Solutions page) preselects the industry and records the product
+    const p = new URLSearchParams(window.location.search).get('product');
+    const map = { yieldsync: 0, terrainsync: 1, urbansync: 7, eco: 8 };
+    if (p && this._root) {
+      const sel = this._root.querySelector('select[name="industry"]');
+      if (sel && map[p] !== undefined && sel.options[map[p]]) sel.selectedIndex = map[p];
+      const hid = this._root.querySelector('input[name="product"]');
+      if (hid) hid.value = p;
+    }
+  }
   componentDidUpdate() { if (this._upd) this._upd(); }
   componentWillUnmount() { this.sgStop(); }
 
@@ -69,7 +80,7 @@ class Component extends React.Component {
                 </div>
               </>) : null}
               {v.notSent ? (<>
-                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
+                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><input type="hidden" name="product" defaultValue="" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.name}
                     <input name="name" className="sg-field" type="text" required />

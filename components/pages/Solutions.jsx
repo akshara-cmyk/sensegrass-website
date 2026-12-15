@@ -4,6 +4,7 @@ import React from 'react';
 import { css, words, wordCount, maskWords } from '@/lib/dc';
 import Footer from './Footer';
 import Nav from './Nav';
+import SolutionScene from '@/components/SolutionScene';
 import './Solutions.css';
 
 class Component extends React.Component {
@@ -14,8 +15,8 @@ class Component extends React.Component {
       const vh = window.innerHeight || 900, full = vh > 1600;
       root.querySelectorAll('[data-sgp]').forEach((el) => {
         const r = el.getBoundingClientRect(), m = el.getAttribute('data-sgp');
-        let p = m === 'read' ? (vh * 0.9 - r.top) / (r.height + vh * 0.4) : m === 'float' ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
-        if (full) p = m === 'float' ? 0.5 : 1;
+        let p = m === 'pin' ? -r.top / Math.max(1, r.height - vh) : m === 'read' ? (vh * 0.9 - r.top) / (r.height + vh * 0.4) : m === 'float' ? (vh - r.top) / (vh + r.height) : (vh - r.top) / (vh * 0.85);
+        if (full && m !== 'pin') p = m === 'float' ? 0.5 : 1;
         el.style.setProperty('--p', Math.max(0, Math.min(1, p)).toFixed(3));
       });
     };
@@ -32,9 +33,19 @@ class Component extends React.Component {
       if (k >= 0) this.setState({ s: k });
     };
     this._hash(); window.addEventListener('hashchange', this._hash);
+    this.watchCaps();
   }
-  componentDidUpdate() { if (this._upd) this._upd(); }
-  componentWillUnmount() { this.sgStop(); window.removeEventListener('hashchange', this._hash); }
+  componentDidUpdate() { if (this._upd) this._upd(); this.watchCaps(); }
+  watchCaps() {
+    const el = this._root && this._root.querySelector('.sv-caps');
+    if (!el || el === this._capsEl) return;
+    this._capsEl = el;
+    if (this._cio) this._cio.disconnect();
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-on'); return; }
+    this._cio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-on'); this._cio.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+    this._cio.observe(el);
+  }
+  componentWillUnmount() { this.sgStop(); window.removeEventListener('hashchange', this._hash); if (this._cio) this._cio.disconnect(); }
 
   constructor(p) { super(p); this.state = { s: 0 }; }
   _rv() {
@@ -43,10 +54,12 @@ class Component extends React.Component {
     const BADGE = { ESTABLISHED: ['#102D27', '#FAF8F1'], SCALING: ['rgba(99,134,109,0.18)', '#2F5A3E'], 'IN DEVELOPMENT': ['rgba(22,50,58,0.08)', '#4E6466'] };
     const badge = BADGE[String(c.status || '').trim().toUpperCase()] || BADGE['IN DEVELOPMENT'];
     return {
-      tabs: S.map((x, k) => ({ name: x.name, land: x.land, on: k === i ? 'true' : 'false', pick: () => this.setState({ s: k }), line: k === i ? '#102D27' : 'transparent', fg: k === i ? '#102D27' : '#566E70' })),
+      tabs: S.map((x, k) => ({ name: x.name, land: x.land, on: k === i ? 'true' : 'false', pick: () => { this.setState({ s: k }); const bar = this._root && this._root.querySelector('.sv'); if (bar && bar.getBoundingClientRect().top < 0) bar.scrollIntoView(); }, line: k === i ? '#102D27' : 'transparent', fg: k === i ? '#102D27' : '#566E70' })),
       status: c.status, badgeBg: badge[0], badgeFg: badge[1], headline: c.headline, problem: c.problem, solution: c.solution, caps: c.caps, who: c.who, cta: c.cta,
-      workflow: (c.wf || []).map((t, k) => ({ n: '0' + (k + 1), t })),
-      industries: this.props.content.data.industries
+      workflow: (c.wf || []).slice(0, 4).map((t, k) => ({ n: '0' + (k + 1), t })),
+      key: String(c.name || '').toLowerCase().replace(/[^a-z0-9]/g, ''), name: c.name, land: c.land,
+      capList: String(c.caps || '').split('\n').map((x) => x.trim()).filter(Boolean),
+      whoList: String(c.who || '').split('\n').map((x) => x.trim()).filter(Boolean)
     };
   }
   renderVals() { return Object.assign(this._rv(), { rootRef: (n) => { this._root = n; } }); }
@@ -73,75 +86,89 @@ class Component extends React.Component {
             <p style={css("margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: rgba(250,248,241,0.8)")}>{c.hero.yieldsyncProvedTheEngine}</p>
           </div>
         </section>
-        <section style={css("padding: 112px 0;")}>
-          <div className="sg-wrap">
-            <div role="group" aria-label="Solutions" style={css("display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-              {(v.tabs || []).map((t, $index) => (
-                <React.Fragment key={$index}>
-                  <button type="button" aria-pressed={t.on} onClick={t.pick} style={css(`display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px 28px 14px 0; margin-right: 28px; border: none; border-bottom: 2px solid ${t.line}; margin-bottom: -1px; background: transparent; cursor: pointer; font-family: inherit; text-align: left`)}>
-                    <span style={css(`font-family: var(--f-bc), sans-serif; font-size: 22px; font-weight: 500; color: ${t.fg}`)}>{t.name}</span>
-                    <span style={css("font-size: 12.5px; color: #566E70")}>{t.land}</span>
-                  </button>
-                </React.Fragment>
-              ))}
+        <section className="sv">
+          <div className="sv-tabs-bar">
+            <div className="sg-wrap">
+              <div role="group" aria-label="Solutions" style={css("display: flex; flex-wrap: wrap; gap: 0; border-bottom: 1px solid rgba(22,50,58,0.16)")}>
+                {(v.tabs || []).map((t, $index) => (
+                  <React.Fragment key={$index}>
+                    <button type="button" aria-pressed={t.on} onClick={t.pick} style={css(`display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 64px; padding: 12px 28px 14px 0; margin-right: 28px; border: none; border-bottom: 2px solid ${t.line}; margin-bottom: -1px; background: transparent; cursor: pointer; font-family: inherit; text-align: left`)}>
+                      <span style={css(`font-family: var(--f-bc), sans-serif; font-size: 22px; font-weight: 500; color: ${t.fg}`)}>{t.name}</span>
+                      <span style={css("font-size: 12.5px; color: #566E70")}>{t.land}</span>
+                    </button>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-            <div className="sg-g2" style={css("margin-top: 48px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start")}>
-              <div>
-                <span style={css(`display: inline-block; padding: 4px 8px; border-radius: 3px; font-family: var(--f-bc), sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; background: ${v.badgeBg}; color: ${v.badgeFg}`)}>{v.status}</span>
-                <h2 className="sg-h2" style={css("margin: 16px 0 0; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 44px; line-height: 1.08; color: #102D27")}>{v.headline}</h2>
-                <div style={css("margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px")}>
-                  <div style={css("border-top: 1px solid rgba(22,50,58,0.16); padding-top: 16px")}>
-                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #4A6B55")}>{c.theProblemWhat.theProblem}</div>
-                    <p style={css("margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: #16323A")}>{v.problem}</p>
+          </div>
+          {/* Scroll story: problem state cross-fades to the Sensegrass state, like the Living Rock */}
+          <div key={'story' + v.key} className="sv-pin" data-sgp="pin">
+            <div className="sv-stage">
+              <div className="sv-scene sv-before"><SolutionScene kind={v.key} fixed={false} /></div>
+              <div className="sv-scene sv-after"><SolutionScene kind={v.key} fixed={true} /></div>
+              <span className="sv-scan" aria-hidden="true"></span>
+              <div className="sv-shade" aria-hidden="true"></div>
+              <div className="sg-wrap sv-copy">
+                <div className="sv-meta">
+                  <span className={'sv-badge' + (/ESTABLISHED/i.test(v.status || '') ? ' is-live' : '')}>{v.status}</span>
+                  <span className="sv-land">{v.name} · {v.land}</span>
+                </div>
+                <h2 className="sv-h">{v.headline}</h2>
+                <div className="sv-cards">
+                  <div className="sv-card sv-c1">
+                    <div className="sv-label">{c.theProblemWhat.theProblem}</div>
+                    <p>{v.problem}</p>
                   </div>
-                  <div style={css("border-top: 1px solid rgba(22,50,58,0.16); padding-top: 16px")}>
-                    <div style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #4A6B55")}>{c.theProblemWhat.whatSensegrassDoes}</div>
-                    <p style={css("margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: #16323A")}>{v.solution}</p>
+                  <div className="sv-card sv-c2">
+                    <div className="sv-label">{c.theProblemWhat.whatSensegrassDoes}</div>
+                    <p>{v.solution}</p>
                   </div>
                 </div>
-                <div style={css("margin-top: 32px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #4A6B55")}>{c.theProblemWhat.exampleWorkflow}</div>
-                <ol style={css("margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; border-top: 1px solid rgba(22,50,58,0.16)")}>
-                  {(v.workflow || []).map((w, $index) => (
-                    <React.Fragment key={$index}>
-                      <li style={css("display: grid; grid-template-columns: 40px 1fr; padding: 14px 0; border-bottom: 1px solid rgba(22,50,58,0.16); font-size: 15px; color: #16323A")}>
-                        <span style={css("font-family: var(--f-bc), sans-serif; color: #4A6B55")}>{w.n}</span>
-                        {w.t}
-                      </li>
-                    </React.Fragment>
+              </div>
+            </div>
+          </div>
+          <div className="sg-wrap">
+            {/* Workflow as a signal pipeline: a pulse travels the wave and lights each step */}
+            <div className="sv-sec">
+              <div className="sv-label sv-dark">{c.theProblemWhat.exampleWorkflow}</div>
+              <div key={'wf' + v.key} className="sv-wave">
+                <svg viewBox="0 0 1000 160" preserveAspectRatio="none" className="sv-wave-svg" aria-hidden="true">
+                  <path id={'sv-path-' + v.key} d="M40 80 C 142 10, 245 10, 347 80 S 551 150, 653 80 S 858 10, 960 80" fill="none" stroke="rgba(16,45,39,0.18)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                  <path d="M40 80 C 142 10, 245 10, 347 80 S 551 150, 653 80 S 858 10, 960 80" className="sv-wave-trail" fill="none" stroke="#63866D" strokeWidth="2" vectorEffect="non-scaling-stroke" pathLength="1" />
+                  <path d="M40 80 C 142 10, 245 10, 347 80 S 551 150, 653 80 S 858 10, 960 80" className="sv-wave-pulse" fill="none" stroke="#102D27" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke" pathLength="1" />
+                </svg>
+                <ol className="sv-steps">
+                  {(v.workflow || []).map((w, k) => (
+                    <li key={k} className={'sv-step sv-s' + k}>
+                      <span className="sv-node" aria-hidden="true"></span>
+                      <span className="sv-sn">{w.n}</span>
+                      <span className="sv-st">{w.t}</span>
+                    </li>
                   ))}
                 </ol>
               </div>
-              <aside style={css("padding: 32px; border-radius: 4px; background: #102D27; color: #FAF8F1")}>
-                <div style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.theProblemWhat.keyCapabilities}</div>
-                <div style={css("margin-top: 12px; font-size: 15px; line-height: 2; white-space: pre-line")}>{v.caps}</div>
-                <div style={css("margin-top: 24px; padding-top: 20px; border-top: 1px solid rgba(250,248,241,0.16); font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.theProblemWhat.whoItIsFor}</div>
-                <p style={css("margin: 8px 0 0; font-size: 15px; line-height: 1.6; color: rgba(250,248,241,0.82)")}>{v.who}</p>
-                <a href="/demo/" style={css("display: inline-flex; align-items: center; margin-top: 28px; height: 44px; padding: 0 24px; border-radius: 4px; background: #B7C8A7; color: #102D27; font-size: 14px; font-weight: 500; text-decoration: none")}>
+            </div>
+            {/* Key capabilities as icon tiles, then who it is for */}
+            <div className="sv-sec sv-two">
+              <ol key={'cap' + v.key} className="sv-caps">
+                {v.capList.map((t, k) => (
+                  <li key={k} style={{ transitionDelay: (k * 110) + 'ms' }}>
+                    <span className="sv-cn">{'0' + (k + 1)}</span>
+                    <span className="sv-ct">{t}</span>
+                  </li>
+                ))}
+              </ol>
+              <aside className="sv-who">
+                <div className="sv-label">{c.theProblemWhat.whoItIsFor}</div>
+                <ul>
+                  {v.whoList.map((t, k) => <li key={k}>{t}</li>)}
+                </ul>
+                <a href={'/demo/?product=' + v.key} className="sv-cta">
                   <span className="sg-roll">
                     <span>{v.cta}</span>
                   </span>
                 </a>
               </aside>
-            </div>
-          </div>
-        </section>
-        <section style={css("padding: 112px 0; background: #EAE8DE;")}>
-          <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
-              <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
-              {c.bySectorWherever.bySector}
-            </div>
-            <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.bySectorWherever.whereverLandBuildingsAnd}</h2>
-            <div className="sg-g4" style={css("margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(22,50,58,0.16); border-left: 1px solid rgba(22,50,58,0.16)")}>
-              {(v.industries || []).map((i, $index) => (
-                <React.Fragment key={$index}>
-                  <div style={css("display: flex; flex-direction: column; gap: 10px; min-height: 170px; padding: 24px; border-right: 1px solid rgba(22,50,58,0.16); border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-                    <span style={css("font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{i.t}</span>
-                    <span style={css("font-size: 14px; line-height: 1.55; color: #566E70")}>{i.d}</span>
-                    <span style={css("margin-top: auto; font-size: 12px; font-weight: 600; color: #4A6B55")}>{i.p}</span>
-                  </div>
-                </React.Fragment>
-              ))}
             </div>
           </div>
         </section>
