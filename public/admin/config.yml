@@ -1041,31 +1041,8 @@
                   "widget": "string"
                 },
                 {
-                  "name": "keyCapabilities",
-                  "label": "KEY CAPABILITIES",
-                  "widget": "string"
-                },
-                {
                   "name": "whoItIsFor",
                   "label": "WHO IT IS FOR",
-                  "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "bySectorWherever",
-              "label": "Section · By Sector Wherever",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
-                {
-                  "name": "bySector",
-                  "label": "BY SECTOR",
-                  "widget": "string"
-                },
-                {
-                  "name": "whereverLandBuildingsAnd",
-                  "label": "Wherever land, buildings and people meet.",
                   "widget": "string"
                 }
               ]
@@ -1099,30 +1076,6 @@
               "widget": "object",
               "collapsed": true,
               "fields": [
-                {
-                  "name": "industries",
-                  "label": "Industries",
-                  "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.t}}",
-                  "fields": [
-                    {
-                      "name": "t",
-                      "label": "Title",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "d",
-                      "label": "Description",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "p",
-                      "label": "Product / label",
-                      "widget": "string"
-                    }
-                  ]
-                },
                 {
                   "name": "solutions",
                   "label": "Solutions",

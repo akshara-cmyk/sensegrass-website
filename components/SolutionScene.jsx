@@ -96,27 +96,3 @@ export default function SolutionScene({ kind, fixed }) {
   if (kind === 'urbansync') return <City fixed={fixed} />;
   return <Sites fixed={fixed} />;
 }
-
-// Small line icons for capabilities, picked by keywords in the capability's name.
-const ICONS = [
-  [/growth|crop|vegetation|green cover/i, 'M12 21v-8m0 0c0-4 3-7 7-7 0 4-3 7-7 7zm0 2c0-3-2-6-6-6 0 3 2 6 6 6z'],
-  [/salinity|soil|erosion|bare/i, 'M3 18h18M5 14h14M8 10h8M12 3v4'],
-  [/fertili|input|intervention|prescri/i, 'M9 3h6M10 3v5l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3'],
-  [/flood|water|drainage/i, 'M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2S19 15 21 15M3 20c2 0 2-2 4.5-2S10 20 12 20s2.5-2 4.5-2S19 20 21 20M12 3l3 5a3 3 0 1 1-6 0z'],
-  [/carbon|air/i, 'M4 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M5 17h6'],
-  [/heat/i, 'M12 3v10m0 0a3 3 0 1 0 .01 0zM12 7h2m-2 3h2'],
-  [/indoor|building|campus/i, 'M4 21V7l8-4 8 4v14M9 21v-6h6v6'],
-  [/gap|analysis/i, 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16l-4.5-4.5'],
-  [/roi|return/i, 'M4 20V10m6 10V4m6 16v-8m6 8H2'],
-  [/dashboard|multi-site/i, 'M3 3h8v8H3zm10 0h8v5h-8zM13 11h8v10h-8zM3 13h8v8H3z'],
-  [/report|api/i, 'M8 8l-4 4 4 4m8-8l4 4-4 4M14 5l-4 14'],
-  [/ai|agronomist/i, 'M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'],
-];
-export function CapIcon({ name }) {
-  const hit = ICONS.find(([re]) => re.test(name)) || ICONS[ICONS.length - 1];
-  return (
-    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={hit[1]} />
-    </svg>
-  );
-}

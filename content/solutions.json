@@ -8,12 +8,7 @@
     "theProblem": "THE PROBLEM",
     "whatSensegrassDoes": "WHAT SENSEGRASS DOES",
     "exampleWorkflow": "EXAMPLE WORKFLOW",
-    "keyCapabilities": "KEY CAPABILITIES",
     "whoItIsFor": "WHO IT IS FOR"
-  },
-  "bySectorWherever": {
-    "bySector": "BY SECTOR",
-    "whereverLandBuildingsAnd": "Wherever land, buildings and people meet."
   },
   "notSureWhich": {
     "notSureWhichFits": "Not sure which fits? Tell us about the places you manage.",
@@ -21,48 +16,6 @@
     "seeThePlatform": "See the platform"
   },
   "data": {
-    "industries": [
-      {
-        "t": "Agriculture",
-        "d": "Turn crop, soil and water signals into input decisions.",
-        "p": "YieldSync"
-      },
-      {
-        "t": "Land restoration and carbon",
-        "d": "Prioritise restoration and estimate carbon potential.",
-        "p": "TerrainSync"
-      },
-      {
-        "t": "Real estate",
-        "d": "Bring heat and green-cover context into portfolio decisions.",
-        "p": "UrbanSync · ECO"
-      },
-      {
-        "t": "Education",
-        "d": "Understand the environment around schools and campuses.",
-        "p": "UrbanSync · ECO"
-      },
-      {
-        "t": "Healthcare facilities",
-        "d": "See heat and air conditions around sensitive sites.",
-        "p": "UrbanSync · ECO"
-      },
-      {
-        "t": "Industrial operations",
-        "d": "Place operational sites in a clear environmental context.",
-        "p": "ECO"
-      },
-      {
-        "t": "Infrastructure",
-        "d": "Connect drainage, heat and land layers to the assets teams manage.",
-        "p": "TerrainSync · UrbanSync"
-      },
-      {
-        "t": "Urban development",
-        "d": "Weigh heat, drainage and green cover where cities change.",
-        "p": "UrbanSync"
-      }
-    ],
     "solutions": [
       {
         "name": "YieldSync",

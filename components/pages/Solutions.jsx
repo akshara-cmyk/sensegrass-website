@@ -4,7 +4,7 @@ import React from 'react';
 import { css, words, wordCount, maskWords } from '@/lib/dc';
 import Footer from './Footer';
 import Nav from './Nav';
-import SolutionScene, { CapIcon } from '@/components/SolutionScene';
+import SolutionScene from '@/components/SolutionScene';
 import './Solutions.css';
 
 class Component extends React.Component {
@@ -33,9 +33,19 @@ class Component extends React.Component {
       if (k >= 0) this.setState({ s: k });
     };
     this._hash(); window.addEventListener('hashchange', this._hash);
+    this.watchCaps();
   }
-  componentDidUpdate() { if (this._upd) this._upd(); }
-  componentWillUnmount() { this.sgStop(); window.removeEventListener('hashchange', this._hash); }
+  componentDidUpdate() { if (this._upd) this._upd(); this.watchCaps(); }
+  watchCaps() {
+    const el = this._root && this._root.querySelector('.sv-caps');
+    if (!el || el === this._capsEl) return;
+    this._capsEl = el;
+    if (this._cio) this._cio.disconnect();
+    if (!('IntersectionObserver' in window)) { el.classList.add('is-on'); return; }
+    this._cio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add('is-on'); this._cio.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
+    this._cio.observe(el);
+  }
+  componentWillUnmount() { this.sgStop(); window.removeEventListener('hashchange', this._hash); if (this._cio) this._cio.disconnect(); }
 
   constructor(p) { super(p); this.state = { s: 0 }; }
   _rv() {
@@ -49,8 +59,7 @@ class Component extends React.Component {
       workflow: (c.wf || []).slice(0, 4).map((t, k) => ({ n: '0' + (k + 1), t })),
       key: String(c.name || '').toLowerCase().replace(/[^a-z0-9]/g, ''), name: c.name, land: c.land,
       capList: String(c.caps || '').split('\n').map((x) => x.trim()).filter(Boolean),
-      whoList: String(c.who || '').split('\n').map((x) => x.trim()).filter(Boolean),
-      industries: this.props.content.data.industries
+      whoList: String(c.who || '').split('\n').map((x) => x.trim()).filter(Boolean)
     };
   }
   renderVals() { return Object.assign(this._rv(), { rootRef: (n) => { this._root = n; } }); }
@@ -141,17 +150,14 @@ class Component extends React.Component {
             </div>
             {/* Key capabilities as icon tiles, then who it is for */}
             <div className="sv-sec sv-two">
-              <div>
-                <div className="sv-label sv-dark">{c.theProblemWhat.keyCapabilities}</div>
-                <ul key={'cap' + v.key} className="sv-caps">
-                  {v.capList.map((t, k) => (
-                    <li key={k} style={{ animationDelay: (k * 80) + 'ms' }}>
-                      <span className="sv-ci"><CapIcon name={t} /></span>
-                      <span>{t}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              <ol key={'cap' + v.key} className="sv-caps">
+                {v.capList.map((t, k) => (
+                  <li key={k} style={{ transitionDelay: (k * 110) + 'ms' }}>
+                    <span className="sv-cn">{'0' + (k + 1)}</span>
+                    <span className="sv-ct">{t}</span>
+                  </li>
+                ))}
+              </ol>
               <aside className="sv-who">
                 <div className="sv-label">{c.theProblemWhat.whoItIsFor}</div>
                 <ul>
@@ -163,26 +169,6 @@ class Component extends React.Component {
                   </span>
                 </a>
               </aside>
-            </div>
-          </div>
-        </section>
-        <section style={css("padding: 112px 0; background: #EAE8DE;")}>
-          <div className="sg-wrap">
-            <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #4A6B55")}>
-              <span style={css("width: 24px; height: 1px; background: #63866D")}></span>
-              {c.bySectorWherever.bySector}
-            </div>
-            <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.bySectorWherever.whereverLandBuildingsAnd}</h2>
-            <div className="sg-g4" style={css("margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid rgba(22,50,58,0.16); border-left: 1px solid rgba(22,50,58,0.16)")}>
-              {(v.industries || []).map((i, $index) => (
-                <React.Fragment key={$index}>
-                  <div style={css("display: flex; flex-direction: column; gap: 10px; min-height: 170px; padding: 24px; border-right: 1px solid rgba(22,50,58,0.16); border-bottom: 1px solid rgba(22,50,58,0.16)")}>
-                    <span style={css("font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; color: #102D27")}>{i.t}</span>
-                    <span style={css("font-size: 14px; line-height: 1.55; color: #566E70")}>{i.d}</span>
-                    <span style={css("margin-top: auto; font-size: 12px; font-weight: 600; color: #4A6B55")}>{i.p}</span>
-                  </div>
-                </React.Fragment>
-              ))}
             </div>
           </div>
         </section>
