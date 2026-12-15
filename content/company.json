@@ -55,19 +55,23 @@
     "team": [
       {
         "name": "Lalit Gautam",
-        "role": "Founder · [title]"
+        "role": "Founder & CEO",
+        "photo": "/images/team/lalit-gautam.webp"
       },
       {
-        "name": "[Name]",
-        "role": "[Role]"
+        "name": "Akshara Pareek",
+        "role": "Co-founder & CBO",
+        "photo": ""
       },
       {
-        "name": "[Name]",
-        "role": "[Role]"
+        "name": "Ayashi Das Majumder",
+        "role": "Co-founder, COO & GeoAI Lead",
+        "photo": "/images/team/ayashi-das-majumder.webp"
       },
       {
-        "name": "[Name]",
-        "role": "[Role]"
+        "name": "Hem Raj Pandey",
+        "role": "VP Data Science & GIS",
+        "photo": "/images/team/hem-raj-pandey.webp"
       }
     ],
     "partners": [
