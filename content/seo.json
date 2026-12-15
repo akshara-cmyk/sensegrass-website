@@ -4,8 +4,8 @@
   "shareImage": "/images/og.jpg",
   "pages": {
     "home": {
-      "title": "Sensegrass | Advancing Agriculture, Environmental Intelligence and Urban Resilience through GeoAI",
-      "description": "Sensegrass develops intelligent geospatial solutions using satellite Earth Observation, Artificial Intelligence (AI) and advanced analytics. Through its specialised platforms, YieldSync, TerrainSync and UrbanSync, Sensegrass transforms complex geospatial and environmental data into actionable insights for agricultural productivity, ecosystem monitoring and climate-resilient urban planning. By advancing data-driven decision-making across interconnected land systems, Sensegrass supports a more sustainable and resilient future."
+      "title": "Sensegrass | Advancing Agriculture and Cities through GeoAI",
+      "description": "Sensegrass uses satellite Earth Observation and AI to turn geospatial data into insights for agriculture, ecosystem monitoring and climate-resilient cities."
     },
     "platform": {
       "title": "Platform — Sensegrass",
