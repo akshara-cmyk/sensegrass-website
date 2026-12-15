@@ -887,117 +887,15 @@
                   "name": "senseThinkActIn",
                   "label": "Sense. Think. Act. In five stages.",
                   "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "architectureFromRaw",
-              "label": "Section · Architecture From Raw",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
+                },
                 {
-                  "name": "architecture",
-                  "label": "ARCHITECTURE",
+                  "name": "intro",
+                  "label": "Each stage, and the part of the platform that runs it.",
                   "widget": "string"
                 },
                 {
-                  "name": "fromRawSignalTo",
-                  "label": "From raw signal to a tracked intervention.",
-                  "widget": "string"
-                },
-                {
-                  "name": "securityAndGovernance",
-                  "label": "SECURITY AND GOVERNANCE",
-                  "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "senseInThe",
-              "label": "Section · Sense In The",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
-                {
-                  "name": "senseInTheField",
-                  "label": "SENSE, IN THE FIELD TODAY",
-                  "widget": "string"
-                },
-                {
-                  "name": "detectorsAlreadyRunningOn",
-                  "label": "Detectors already running on farmland.",
-                  "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "technologyTheIntelligence",
-              "label": "Section · Technology The Intelligence",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
-                {
-                  "name": "technology",
-                  "label": "TECHNOLOGY",
-                  "widget": "string"
-                },
-                {
-                  "name": "theIntelligenceBehindThe",
-                  "label": "The intelligence behind the engine.",
-                  "widget": "string"
-                }
-              ]
-            },
-            {
-              "name": "whyItCompounds",
-              "label": "Section · Why It Compounds",
-              "widget": "object",
-              "collapsed": true,
-              "fields": [
-                {
-                  "name": "whyItCompounds",
-                  "label": "WHY IT COMPOUNDS",
-                  "widget": "string"
-                },
-                {
-                  "name": "aClosedLoopThat",
-                  "label": "A closed loop that learns.",
-                  "widget": "string"
-                },
-                {
-                  "name": "everyInterventionIsMeasured",
-                  "label": "Every intervention is measured against its baseline, and th…",
-                  "widget": "text"
-                },
-                {
-                  "name": "everyOutcome",
-                  "label": "every outcome",
-                  "widget": "string"
-                },
-                {
-                  "name": "becomesSignal",
-                  "label": "becomes signal",
-                  "widget": "string"
-                },
-                {
-                  "name": "sense",
-                  "label": "Sense",
-                  "widget": "string"
-                },
-                {
-                  "name": "think",
-                  "label": "Think",
-                  "widget": "string"
-                },
-                {
-                  "name": "act",
-                  "label": "Act",
-                  "widget": "string"
-                },
-                {
-                  "name": "measure",
-                  "label": "Measure",
+                  "name": "architectureLayer",
+                  "label": "Architecture layer",
                   "widget": "string"
                 }
               ]
@@ -1032,79 +930,22 @@
               "collapsed": true,
               "fields": [
                 {
-                  "name": "groups",
-                  "label": "Sense / Think / Act groups",
-                  "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.name}}",
-                  "fields": [
-                    {
-                      "name": "name",
-                      "label": "Name",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "d",
-                      "label": "Description",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "cols",
-                      "label": "Columns (advanced)",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "stages",
-                      "label": "Stages",
-                      "widget": "list",
-                      "collapsed": true,
-                      "summary": "{{fields.t}}",
-                      "fields": [
-                        {
-                          "name": "n",
-                          "label": "Number / small label",
-                          "widget": "string"
-                        },
-                        {
-                          "name": "t",
-                          "label": "Title",
-                          "widget": "string"
-                        },
-                        {
-                          "name": "d",
-                          "label": "Description",
-                          "widget": "text"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "name": "tools",
-                  "label": "Detectors",
+                  "name": "flow",
+                  "label": "Flow",
                   "widget": "list",
                   "collapsed": true,
                   "summary": "{{fields.t}}",
                   "fields": [
                     {
-                      "name": "t",
-                      "label": "Title",
+                      "name": "group",
+                      "label": "Group",
                       "widget": "string"
                     },
                     {
-                      "name": "d",
-                      "label": "Description",
-                      "widget": "text"
-                    }
-                  ]
-                },
-                {
-                  "name": "tech",
-                  "label": "Technology",
-                  "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.t}}",
-                  "fields": [
+                      "name": "groupD",
+                      "label": "Group D",
+                      "widget": "string"
+                    },
                     {
                       "name": "n",
                       "label": "Number / small label",
@@ -1118,34 +959,33 @@
                     {
                       "name": "d",
                       "label": "Description",
-                      "widget": "string"
+                      "widget": "text"
+                    },
+                    {
+                      "name": "layers",
+                      "label": "Layers",
+                      "widget": "list",
+                      "collapsed": true,
+                      "summary": "{{fields.t}}",
+                      "fields": [
+                        {
+                          "name": "t",
+                          "label": "Title",
+                          "widget": "string"
+                        },
+                        {
+                          "name": "d",
+                          "label": "Description",
+                          "widget": "text"
+                        },
+                        {
+                          "name": "items",
+                          "label": "Items (one per line)",
+                          "widget": "text"
+                        }
+                      ]
                     }
                   ]
-                },
-                {
-                  "name": "layers",
-                  "label": "Architecture layers",
-                  "widget": "list",
-                  "collapsed": true,
-                  "summary": "{{fields.t}}",
-                  "fields": [
-                    {
-                      "name": "t",
-                      "label": "Title",
-                      "widget": "string"
-                    },
-                    {
-                      "name": "d",
-                      "label": "Description",
-                      "widget": "text"
-                    },
-                    {
-                      "name": "items",
-                      "label": "Items (one per line)",
-                      "widget": "text"
-                    }
-                  ],
-                  "min": 1
                 }
               ]
             }

@@ -25,7 +25,7 @@ class Component extends React.Component { renderVals() { return {}; }
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
                 <span style={css("font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.2em; color: #B7C8A7")}>{c.footer.platform}</span>
                 <a href="/platform/" style={css("color: inherit; text-decoration: none")}>{c.footer.howItWorks}</a>
-                <a href="/platform/#technology" style={css("color: inherit; text-decoration: none")}>{c.footer.technology}</a>
+                <a href="/platform/#how-it-works" style={css("color: inherit; text-decoration: none")}>{c.footer.technology}</a>
                 <a href="/platform/" style={css("color: inherit; text-decoration: none")}>{c.footer.apis}</a>
               </div>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
