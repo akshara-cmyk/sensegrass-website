@@ -80,3 +80,14 @@ Netlify Identity and Git Gateway are not used. If the repository moves, run `CMS
 - Some links still point to `#` (for example *Log in*, *All news* and *Open roles*) until those pages exist.
 - Confirm `siteUrl` in `content/seo.json` (currently `https://sensegrass.com`).
 - Send one real test entry through each form on a Netlify deploy preview and check it appears under **Forms**, with an email notification switched on.
+
+## Running with Docker
+
+```bash
+docker build -t sensegrass-website .
+docker run --rm -p 8080:80 sensegrass-website
+# then open http://localhost:8080
+```
+
+The image builds the static site and serves it with nginx. No `.env` is needed.
+Note: the contact/demo/investor forms use Netlify Forms and the `/admin` editor uses Netlify sign-in, so those two only work when the site is hosted on Netlify.
