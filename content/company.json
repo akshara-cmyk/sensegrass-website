@@ -59,14 +59,14 @@
         "photo": "/images/team/lalit-gautam.webp"
       },
       {
-        "name": "Akshara Pareek",
-        "role": "Co-founder & CBO",
-        "photo": ""
-      },
-      {
         "name": "Ayashi Das Majumder",
         "role": "Co-founder, COO & GeoAI Lead",
         "photo": "/images/team/ayashi-das-majumder.webp"
+      },
+      {
+        "name": "Akshara Pareek",
+        "role": "Co-founder & CBO",
+        "photo": "/images/team/akshara-pareek.webp"
       },
       {
         "name": "Hem Raj Pandey",
