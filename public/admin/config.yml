@@ -49,8 +49,8 @@
               "collapsed": true,
               "fields": [
                 {
-                  "name": "aiPoweredEnvironmentalIntelligen",
-                  "label": "AI-POWERED ENVIRONMENTAL INTELLIGENCE",
+                  "name": "aiPlanetaryIntelligence",
+                  "label": "AI PLANETARY INTELLIGENCE",
                   "widget": "string"
                 },
                 {
@@ -1870,11 +1870,6 @@
                 {
                   "name": "grass",
                   "label": "GRASS",
-                  "widget": "string"
-                },
-                {
-                  "name": "environmentalIntelligence",
-                  "label": "Environmental intelligence",
                   "widget": "string"
                 },
                 {

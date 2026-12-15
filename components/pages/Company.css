@@ -51,3 +51,9 @@ h1,h2{text-transform:uppercase;font-weight:300 !important;letter-spacing:0.005em
 .cp-photo{display:block;width:100%;aspect-ratio:1/1;height:auto;border-radius:4px;object-fit:cover;filter:grayscale(.25);transition:filter .3s}
 .cp-photo:hover{filter:none}
 .cp-initials{display:flex;align-items:center;justify-content:center;background:#102D27;color:#C3D9A5;font-family:var(--f-bc),sans-serif;font-size:56px;font-weight:300;letter-spacing:.08em}
+
+/* Team: three per row, the last row centred (3 on top, 2 below) */
+.cp-team{margin-top:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:40px 28px}
+.cp-member{flex:0 0 calc((100% - 56px)/3);max-width:280px}
+@media (max-width:900px){.cp-team{gap:32px 16px}.cp-member{flex-basis:calc((100% - 16px)/2)}}
+@media (max-width:520px){.cp-member{flex-basis:100%;max-width:360px}}

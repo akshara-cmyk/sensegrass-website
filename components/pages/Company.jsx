@@ -108,10 +108,10 @@ class Component extends React.Component {
               {c.teamThePeople.team}
             </div>
             <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 48px; line-height: 1.08; color: #102D27")}>{c.teamThePeople.thePeopleBuildingIt}</h2>
-            <div className="sg-g4" style={css("margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px")}>
+            <div className="cp-team">
               {(v.team || []).map((m, $index) => (
                 <React.Fragment key={$index}>
-                  <div>
+                  <div className="cp-member">
                     {m.photo
                       ? <img src={m.photo} alt={m.name} width="480" height="480" loading="lazy" className="cp-photo" />
                       : <div className="cp-photo cp-initials" aria-hidden="true">{String(m.name || '').split(' ').map((w) => w[0]).slice(0, 2).join('')}</div>}
