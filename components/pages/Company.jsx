@@ -123,7 +123,7 @@ class Component extends React.Component {
             </div>
           </div>
         </section>
-        <section id="partners" style={css("padding: 112px 0; background: #183C50; color: #FAF8F1;")}>
+        <section id="partners" style={css("padding: 112px 0; background: #102D27; color: #FAF8F1;")}>
           <div className="sg-wrap">
             <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
               <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>

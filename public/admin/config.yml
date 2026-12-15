@@ -1960,11 +1960,6 @@
                   "widget": "string"
                 },
                 {
-                  "name": "apis",
-                  "label": "APIs",
-                  "widget": "string"
-                },
-                {
                   "name": "solutions",
                   "label": "SOLUTIONS",
                   "widget": "string"
