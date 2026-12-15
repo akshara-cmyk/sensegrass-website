@@ -143,7 +143,7 @@ class Component extends React.Component {
             <div className="sg-intro" style={css("max-width: 640px")}>
               <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
                 <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
-                {c.hero.aiPoweredEnvironmentalIntelligen}
+                {c.hero.aiPlanetaryIntelligence}
               </div>
               <h1 className="sg-h1" style={css("margin: 22px 0 0; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 72px; line-height: 1.03; letter-spacing: 0.005em; color: #FAF8F1")}>
                 <span style={css("font-weight: 200")}>{maskWords(c.hero.understandTheEnvironment, 0)}</span>

@@ -38,7 +38,6 @@ class Component extends React.Component {
                 <span style={css("font-weight: 600")}>{c.nav.sense}</span>
                 <span style={css("font-weight: 200")}>{c.nav.grass}</span>
               </span>
-              <span style={css("font-size: 9.9px; color: #566E70")}>{c.nav.environmentalIntelligence}</span>
             </span>
           </a>
           <nav id="sg-menu-links" aria-label="Primary" className={"sg-navlinks" + (this.state.open ? " is-open" : "")} style={css("display: flex; flex-wrap: wrap; gap: 34px; font-family: var(--f-bc), sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase")}>
