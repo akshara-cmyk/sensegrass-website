@@ -16,7 +16,7 @@ export default function RootLayout({ children }) {
       <head>
         {/* The full-screen SENSE GRASS intro plays once per browser session (first Home visit only). */}
         <script dangerouslySetInnerHTML={{ __html:
-          "try{var k='sg-intro';if(sessionStorage.getItem(k))document.documentElement.classList.add('no-intro');" +
+          "try{var k='sg-intro';if(sessionStorage.getItem(k)||location.hash)document.documentElement.classList.add('no-intro');" +
           "else if(location.pathname==='/')sessionStorage.setItem(k,'1')}catch(e){}" }} />
       </head>
       <body>

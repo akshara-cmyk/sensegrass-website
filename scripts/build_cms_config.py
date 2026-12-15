@@ -6,7 +6,7 @@ import os
 SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 PAGES = [('home', 'Home page'), ('landscapes', 'Home · YieldSync / TerrainSync tabs'), ('platform', 'Platform'),
-         ('solutions', 'Solutions'), ('impact', 'Impact'), ('company', 'Company'), ('investors', 'Investors'),
+         ('solutions', 'Solutions'), ('company', 'Company'), ('investors', 'Investors'),
          ('demo', 'Book a demo')]
 SITE_FILES = [('nav', 'Navigation bar'), ('footer', 'Footer'), ('seo', 'Page titles and search descriptions')]
 

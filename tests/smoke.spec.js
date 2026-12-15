@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-const PAGES = ['/', '/platform/', '/solutions/', '/impact/', '/company/', '/investors/', '/demo/'];
+const PAGES = ['/', '/platform/', '/solutions/', '/company/', '/investors/', '/demo/'];
 
 for (const p of PAGES) {
   test('loads ' + p + ' without errors or sideways scrolling', async ({ page }) => {

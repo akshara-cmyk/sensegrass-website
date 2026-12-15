@@ -10,3 +10,14 @@
   from = "/admin"
   to = "/admin/index.html"
   status = 200
+
+# The Impact page was folded into the Home page's "Results from the field" section
+[[redirects]]
+  from = "/impact/*"
+  to = "/#proof"
+  status = 301
+
+[[redirects]]
+  from = "/impact"
+  to = "/#proof"
+  status = 301
