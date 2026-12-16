@@ -409,9 +409,20 @@ class Component extends React.Component {
           </div>
           <div className="sg-wrap">
             <div className="g2" style={css("margin-top: 56px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: start")}>
-              <figure style={css("margin: 0; padding: 32px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}>
-                <blockquote style={css("margin: 0; font-family: var(--f-bc), sans-serif; font-size: 28px; font-weight: 300; line-height: 1.25; color: #102D27")}>{c.trust.customerOrPartnerQuote}</blockquote>
-                <figcaption style={css("margin-top: 20px; font-size: 14px; color: #566E70")}>{c.trust.nameRoleOrganisation}</figcaption>
+              <figure className={"sg-bq" + ((c.trust.quotes || []).length > 1 ? "" : " is-one")} style={{ '--n': (c.trust.quotes || []).length || 1 }}>
+                <div className="sg-bq-label m">{c.trust.beliefLabel}</div>
+                <svg className="sg-bq-mark" viewBox="0 0 120 96" aria-hidden="true"><path d="M0 96V58C0 26 16 6 46 0l6 12C34 18 26 30 25 46h23v50H0zm66 0V58C66 26 82 6 112 0l6 12c-18 6-26 18-27 34h23v50H66z" fill="currentColor"/></svg>
+                <div className="sg-bq-stack">
+                  {(c.trust.quotes || []).map((q, i) => (
+                    <div key={i} className="sg-bq-q" style={{ '--i': i }} aria-hidden={i ? 'true' : undefined}>
+                      <blockquote className="sg-bq-text">{q.q}</blockquote>
+                      <figcaption className="sg-bq-by"><span className="sg-bq-line" aria-hidden="true"></span>{q.by}</figcaption>
+                    </div>
+                  ))}
+                </div>
+                {(c.trust.quotes || []).length > 1 ? <div className="sg-bq-dots" aria-hidden="true">
+                  {(c.trust.quotes || []).map((q, i) => <span key={i} style={{ '--i': i }}></span>)}
+                </div> : null}
               </figure>
               <aside className="sg-gp" aria-labelledby="sg-gp-h">
                 <svg className="sg-gp-globe" viewBox="0 0 200 200" aria-hidden="true">

@@ -239,48 +239,62 @@
             },
             {
               "name": "trust",
-              "label": "Section · Trust",
+              "label": "Trust",
               "widget": "object",
               "collapsed": true,
               "fields": [
                 {
                   "name": "recognisedAndTrusted",
-                  "label": "RECOGNISED AND TRUSTED",
+                  "label": "Recognised And Trusted",
                   "widget": "string"
                 },
                 {
                   "name": "backedByPeopleWho",
-                  "label": "Backed by people who look closely.",
+                  "label": "Backed By People Who",
                   "widget": "string"
                 },
                 {
-                  "name": "customerOrPartnerQuote",
-                  "label": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the r…",
-                  "widget": "text"
+                  "name": "beliefLabel",
+                  "label": "Belief Label",
+                  "widget": "string"
                 },
                 {
-                  "name": "nameRoleOrganisation",
-                  "label": "[NAME] · [ROLE], [ORGANISATION]",
-                  "widget": "string"
+                  "name": "quotes",
+                  "label": "Quotes",
+                  "widget": "list",
+                  "collapsed": true,
+                  "summary": "{{fields.q}}",
+                  "fields": [
+                    {
+                      "name": "q",
+                      "label": "Question",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "by",
+                      "label": "By",
+                      "widget": "string"
+                    }
+                  ]
                 },
                 {
                   "name": "partnersAndCustomers",
-                  "label": "GLOBAL PARTNERS",
+                  "label": "Partners And Customers",
                   "widget": "string"
                 },
                 {
                   "name": "globalHeadline",
-                  "label": "Trusted by global leaders in food, farming and climate.",
+                  "label": "Global Headline",
                   "widget": "string"
                 },
                 {
                   "name": "globalBody",
-                  "label": "Multinational food companies, crop-science and seed leaders…",
+                  "label": "Global Body",
                   "widget": "text"
                 },
                 {
                   "name": "activeIn",
-                  "label": "Active in",
+                  "label": "Active In",
                   "widget": "string"
                 }
               ]

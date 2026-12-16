@@ -47,8 +47,13 @@
   "trust": {
     "recognisedAndTrusted": "RECOGNISED AND TRUSTED",
     "backedByPeopleWho": "Backed by people who look closely.",
-    "customerOrPartnerQuote": "“[CUSTOMER OR PARTNER QUOTE — one or two sentences on the result they saw.]”",
-    "nameRoleOrganisation": "[NAME] · [ROLE], [ORGANISATION]",
+    "beliefLabel": "WORDS WE WORK BY",
+    "quotes": [
+      {
+        "q": "The greatest threat to our planet is the belief that someone else will save it.",
+        "by": "Robert Swan, polar explorer"
+      }
+    ],
     "partnersAndCustomers": "GLOBAL PARTNERS",
     "globalHeadline": "Trusted by global leaders in food, farming and climate.",
     "globalBody": "Multinational food companies, crop-science and seed leaders, farm-machinery makers and global foundations already work with Sensegrass.",
@@ -127,7 +132,7 @@
       },
       {
         "q": "Do I need to install hardware?",
-        "a": "[ANSWER — e.g. which parts work from satellite data alone and when field sensors are added.]"
+        "a": "No. YieldSync, TerrainSync and UrbanSync run entirely on satellite and geospatial data, so there is nothing to install. If you also want live in-field readings, Sensegrass soil sensors are available separately and come with their own dashboard, SenseSoil."
       },
       {
         "q": "How do you prove the impact?",
@@ -135,7 +140,7 @@
       },
       {
         "q": "How do we get started?",
-        "a": "[ANSWER — e.g. a demo, then a scoped pilot on one site, typical timeline and cost.]"
+        "a": "Sign up to explore the platform, or book a demo and we will walk you through it using your own sites. When you are ready, our pilot program lets you test Sensegrass on a defined area before rolling it out more widely."
       }
     ],
     "stages": [

@@ -168,7 +168,11 @@ class Component extends React.Component {
       }));
     } else {
       const CO = this.props.content.data.yieldCallouts.slice(0, 5);
-      CO.forEach((pair, i) => pair.forEach((x, j) => {
+      // Each caption is 26% of the stage wide. If a pair would share the same edge and overlap, move the second one to the other edge.
+      const span = (x) => { const ax = 80 + x.fx * 1120; return x.left ? [(ax - 14) / 12.8, (ax - 14) / 12.8 + 26] : [100 - (1280 - ax - 14) / 12.8 - 26, 100 - (1280 - ax - 14) / 12.8]; };
+      CO.forEach((pair, i) => pair.forEach((x0, j) => {
+        let x = x0;
+        if (j === 1 && pair[0] && !!pair[0].top === !!x0.top) { const a = span(pair[0]), b = span(x0); if (a[0] < b[1] && b[0] < a[1]) x = { ...x0, top: !x0.top }; }
         const ax = Math.round(80 + x.fx * 1120), ay = Math.round(180 + x.fy * 360), ey = x.top ? 150 : 572, ab = j ? 'b' : 'a';
         const pos = (x.left ? 'left: ' + ((ax - 14) / 12.8).toFixed(2) + '%' : 'right: ' + ((1280 - ax - 14) / 12.8).toFixed(2) + '%') + '; ' + (x.top ? 'bottom: ' + ((720 - 142) / 7.2).toFixed(2) + '%' : 'top: ' + (582 / 7.2).toFixed(2) + '%');
         callouts.push({ i, k: 'co' + i + ab, kt: 'ct' + i + ab, ax, ay, ey, d: 'M' + ax + ' ' + ay + ' V' + ey, pos, align: x.left ? 'left' : 'right', tag: x.tag, t: x.t, b: x.b });
