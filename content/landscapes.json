@@ -163,7 +163,7 @@
         {
           "fx": 0.64,
           "fy": 0.46,
-          "top": true,
+          "top": false,
           "left": false,
           "tag": "Think · alert",
           "t": "Weak zone flagged early",
