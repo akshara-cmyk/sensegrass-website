@@ -91,3 +91,15 @@ docker run --rm -p 8080:80 sensegrass-website
 
 The image builds the static site and serves it with nginx. No `.env` is needed.
 Note: the contact/demo/investor forms use Netlify Forms and the `/admin` editor uses Netlify sign-in, so those two only work when the site is hosted on Netlify.
+
+## Blog posts from the admin panel
+
+Posts written and published in the Sensegrass admin panel (adminfarmos) appear on `/blog/` automatically. Before each build, `scripts/sync_admin_blogs.mjs` reads them from the admin panel's database and turns them into blog pages; posts in `content/blog/` (the `/admin` editor) are shown alongside them.
+
+Setup, once:
+1. Give the build the database address as **`MONGODB_URI`** (server-side only, never a `NEXT_PUBLIC_` name):
+   - Netlify: Site configuration > Environment variables.
+   - Docker: `docker build --secret id=mongodb_uri,env=MONGODB_URI -t sensegrass-website .`
+2. Make the site rebuild after a post is published: run a build (Netlify: "Trigger deploy"), call the build hook from the admin panel, or add the build hook URL as the GitHub secret `BUILD_HOOK_URL` so `.github/workflows/rebuild-blog.yml` rebuilds every morning.
+
+A post appears once it is published and live in the admin panel and its publish date has passed. Images that cannot be loaded from the admin panel's storage are left out, and a site photo is used as the cover. To test without the database: `ADMIN_BLOGS_FILE=export.json npm run blog:sync`.

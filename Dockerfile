@@ -1,10 +1,11 @@
+# syntax=docker/dockerfile:1
 # Sensegrass website: a static Next.js site served by nginx.
 #
 #   docker build -t sensegrass-website .
 #   docker run --rm -p 8080:80 sensegrass-website
 #   open http://localhost:8080
 #
-# No environment variables or .env file are needed.
+# Optional: MONGODB_URI as a build secret (see below) to include blog posts from the admin panel.
 
 # 1) Build the static site into /app/out
 FROM node:20-alpine AS build
@@ -12,7 +13,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npm run build
+# Blog posts from the admin panel are fetched during the build. Pass the database address as a build secret:
+#   docker build --secret id=mongodb_uri,env=MONGODB_URI -t sensegrass-website .
+# Without it the site builds with the posts stored in the repo only.
+RUN --mount=type=secret,id=mongodb_uri npm run build
 
 # 2) Serve it with nginx
 FROM nginx:1.27-alpine
