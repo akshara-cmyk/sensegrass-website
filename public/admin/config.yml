@@ -52,6 +52,30 @@
           "default": "Sensegrass"
         },
         {
+          "name": "authorAbout",
+          "label": "About the author (optional, shown at the end of the article)",
+          "widget": "text",
+          "required": false
+        },
+        {
+          "name": "authorLink",
+          "label": "Author's LinkedIn or website (optional)",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "authorImage",
+          "label": "Author's photo (optional, square)",
+          "widget": "image",
+          "required": false
+        },
+        {
+          "name": "category",
+          "label": "Category (optional, e.g. Soil, Water Quality)",
+          "widget": "string",
+          "required": false
+        },
+        {
           "name": "summary",
           "label": "Short summary (shown on the blog list and in Google)",
           "widget": "text",
@@ -70,6 +94,13 @@
           "required": false
         },
         {
+          "name": "externalUrl",
+          "label": "Link to an article on another website (optional)",
+          "widget": "string",
+          "required": false,
+          "hint": "Fill this in only for articles published elsewhere, such as LinkedIn. The blog card then opens that link and no page is made here."
+        },
+        {
           "name": "hidden",
           "label": "Hide from the website",
           "widget": "boolean",
@@ -80,7 +111,8 @@
         {
           "name": "body",
           "label": "Article",
-          "widget": "markdown"
+          "widget": "markdown",
+          "required": false
         }
       ]
     },
@@ -2000,6 +2032,11 @@
                 {
                   "name": "ctaButton",
                   "label": "Book a demo",
+                  "widget": "string"
+                },
+                {
+                  "name": "aboutAuthor",
+                  "label": "About the author",
                   "widget": "string"
                 }
               ]

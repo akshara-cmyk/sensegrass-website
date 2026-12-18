@@ -4,7 +4,7 @@ import blog from '@/content/blog.json';
 import nav from '@/content/nav.json';
 import footer from '@/content/footer.json';
 import seo from '@/content/seo.json';
-import { publishedPosts, getPost } from '@/lib/blog';
+import { localPosts, getPost } from '@/lib/blog';
 
 export const dynamicParams = false;
 
@@ -13,7 +13,7 @@ export const dynamicParams = false;
 const PLACEHOLDER = 'coming-soon';
 
 export function generateStaticParams() {
-  const posts = publishedPosts().map((p) => ({ slug: p.slug }));
+  const posts = localPosts().map((p) => ({ slug: p.slug }));
   return posts.length ? posts : [{ slug: PLACEHOLDER }];
 }
 
