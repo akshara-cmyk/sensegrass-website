@@ -26,6 +26,10 @@
     "demo": {
       "title": "Book a demo — Sensegrass",
       "description": "See Sensegrass run on your own land or sites."
+    },
+    "blog": {
+      "title": "Blog | Sensegrass",
+      "description": "Ideas and stories on agriculture, climate, land and GeoAI from the Sensegrass team and guest authors."
     }
   }
 }

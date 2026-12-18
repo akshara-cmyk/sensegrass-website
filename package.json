@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/build_redirects.mjs",
     "build": "next build",
     "start": "next start",
     "cms:config": "python3 scripts/build_cms_config.py",
@@ -12,6 +13,8 @@
     "test": "playwright test"
   },
   "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.12",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0"

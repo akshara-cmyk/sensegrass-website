@@ -1,0 +1,17 @@
+{
+  "listing": {
+    "eyebrow": "BLOG",
+    "title": "Notes from the field.",
+    "intro": "Ideas and stories from the intersection of agriculture, climate, land and GeoAI, written by the Sensegrass team and guest authors.",
+    "readMore": "Read article",
+    "empty": "New articles are on the way. In the meantime, book a demo to see Sensegrass at work.",
+    "emptyButton": "Book a demo"
+  },
+  "post": {
+    "back": "All articles",
+    "minRead": "min read",
+    "by": "By",
+    "ctaTitle": "See what Sensegrass can do for your land.",
+    "ctaButton": "Book a demo"
+  }
+}

@@ -13,6 +13,78 @@
   "site_url": "https://sensegrass.com",
   "collections": [
     {
+      "name": "blog",
+      "label": "Blog posts",
+      "label_singular": "Blog post",
+      "folder": "content/blog",
+      "extension": "md",
+      "format": "frontmatter",
+      "create": true,
+      "slug": "{{slug}}",
+      "identifier_field": "title",
+      "summary": "{{title}} · {{date}}",
+      "sortable_fields": [
+        "date",
+        "title"
+      ],
+      "media_folder": "/public/images/blog",
+      "public_folder": "/images/blog",
+      "preview_path": "blog/{{slug}}/",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "widget": "string"
+        },
+        {
+          "name": "date",
+          "label": "Publish date",
+          "widget": "datetime",
+          "date_format": "DD MMM YYYY",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "picker_utc": true
+        },
+        {
+          "name": "author",
+          "label": "Author",
+          "widget": "string",
+          "default": "Sensegrass"
+        },
+        {
+          "name": "summary",
+          "label": "Short summary (shown on the blog list and in Google)",
+          "widget": "text",
+          "hint": "One or two sentences, about 150 characters."
+        },
+        {
+          "name": "cover",
+          "label": "Cover image (optional, landscape works best)",
+          "widget": "image",
+          "required": false
+        },
+        {
+          "name": "coverAlt",
+          "label": "Cover image description (for screen readers)",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "hidden",
+          "label": "Hide from the website",
+          "widget": "boolean",
+          "default": false,
+          "required": false,
+          "hint": "Ticked posts stay saved here but do not appear on the site."
+        },
+        {
+          "name": "body",
+          "label": "Article",
+          "widget": "markdown"
+        }
+      ]
+    },
+    {
       "name": "pages",
       "label": "Pages",
       "editor": {
@@ -1855,6 +1927,84 @@
               ]
             }
           ]
+        },
+        {
+          "name": "blog",
+          "label": "Blog · page text",
+          "file": "content/blog.json",
+          "fields": [
+            {
+              "name": "listing",
+              "label": "Section · Listing",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "eyebrow",
+                  "label": "BLOG",
+                  "widget": "string"
+                },
+                {
+                  "name": "title",
+                  "label": "Notes from the field.",
+                  "widget": "string"
+                },
+                {
+                  "name": "intro",
+                  "label": "Ideas and stories from the intersection of agriculture, cli…",
+                  "widget": "text"
+                },
+                {
+                  "name": "readMore",
+                  "label": "Read article",
+                  "widget": "string"
+                },
+                {
+                  "name": "empty",
+                  "label": "New articles are on the way. In the meantime, book a demo t…",
+                  "widget": "text"
+                },
+                {
+                  "name": "emptyButton",
+                  "label": "Book a demo",
+                  "widget": "string"
+                }
+              ]
+            },
+            {
+              "name": "post",
+              "label": "Section · Post",
+              "widget": "object",
+              "collapsed": true,
+              "fields": [
+                {
+                  "name": "back",
+                  "label": "All articles",
+                  "widget": "string"
+                },
+                {
+                  "name": "minRead",
+                  "label": "min read",
+                  "widget": "string"
+                },
+                {
+                  "name": "by",
+                  "label": "By",
+                  "widget": "string"
+                },
+                {
+                  "name": "ctaTitle",
+                  "label": "See what Sensegrass can do for your land.",
+                  "widget": "string"
+                },
+                {
+                  "name": "ctaButton",
+                  "label": "Book a demo",
+                  "widget": "string"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
@@ -2011,6 +2161,11 @@
                 {
                   "name": "newsroom",
                   "label": "Newsroom",
+                  "widget": "string"
+                },
+                {
+                  "name": "blog",
+                  "label": "Blog",
                   "widget": "string"
                 },
                 {
@@ -2175,6 +2330,24 @@
                 {
                   "name": "demo",
                   "label": "Demo",
+                  "widget": "object",
+                  "collapsed": true,
+                  "fields": [
+                    {
+                      "name": "title",
+                      "label": "Browser tab title",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "description",
+                      "label": "Search engine description",
+                      "widget": "text"
+                    }
+                  ]
+                },
+                {
+                  "name": "blog",
+                  "label": "Blog",
                   "widget": "object",
                   "collapsed": true,
                   "fields": [

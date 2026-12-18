@@ -7,7 +7,7 @@ SITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
 PAGES = [('home', 'Home page'), ('landscapes', 'Home · YieldSync / TerrainSync tabs'), ('platform', 'Platform'),
          ('solutions', 'Solutions'), ('company', 'Company'), ('investors', 'Investors'),
-         ('demo', 'Book a demo')]
+         ('demo', 'Book a demo'), ('blog', 'Blog · page text')]
 SITE_FILES = [('nav', 'Navigation bar'), ('footer', 'Footer'), ('seo', 'Page titles and search descriptions')]
 
 KEY_LABELS = {
@@ -121,6 +121,29 @@ def page_fields(data):
     return fields
 
 
+# Blog posts: one Markdown file per post in content/blog. The file name is the post's web address
+# (sensegrass.com/blog/<file-name>/), so it is fixed once a post is created.
+BLOG = {
+    'name': 'blog', 'label': 'Blog posts', 'label_singular': 'Blog post',
+    'folder': 'content/blog', 'extension': 'md', 'format': 'frontmatter', 'create': True,
+    'slug': '{{slug}}', 'identifier_field': 'title', 'summary': '{{title}} · {{date}}',
+    'sortable_fields': ['date', 'title'],
+    'media_folder': '/public/images/blog', 'public_folder': '/images/blog',
+    'preview_path': 'blog/{{slug}}/',
+    'fields': [
+        {'name': 'title', 'label': 'Title', 'widget': 'string'},
+        {'name': 'date', 'label': 'Publish date', 'widget': 'datetime', 'date_format': 'DD MMM YYYY', 'time_format': False, 'format': 'YYYY-MM-DD', 'picker_utc': True},
+        {'name': 'author', 'label': 'Author', 'widget': 'string', 'default': 'Sensegrass'},
+        {'name': 'summary', 'label': 'Short summary (shown on the blog list and in Google)', 'widget': 'text', 'hint': 'One or two sentences, about 150 characters.'},
+        {'name': 'cover', 'label': 'Cover image (optional, landscape works best)', 'widget': 'image', 'required': False},
+        {'name': 'coverAlt', 'label': 'Cover image description (for screen readers)', 'widget': 'string', 'required': False},
+        {'name': 'hidden', 'label': 'Hide from the website', 'widget': 'boolean', 'default': False, 'required': False,
+         'hint': 'Ticked posts stay saved here but do not appear on the site.'},
+        {'name': 'body', 'label': 'Article', 'widget': 'markdown'},
+    ],
+}
+
+
 def build():
     files = []
     for key, label in PAGES:
@@ -154,6 +177,7 @@ def build():
         'public_folder': '/images/uploads',
         'site_url': site_url,
         'collections': [
+            BLOG,
             {'name': 'pages', 'label': 'Pages', 'editor': {'preview': False}, 'files': files},
             {'name': 'site', 'label': 'Site-wide', 'editor': {'preview': False}, 'files': site},
         ],

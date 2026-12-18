@@ -39,6 +39,7 @@ class Component extends React.Component { renderVals() { return {}; }
                 <a href="/company/" style={css("color: inherit; text-decoration: none")}>{c.footer.about}</a>
                 <a href="/#proof" style={css("color: inherit; text-decoration: none")}>{c.footer.impact}</a>
                 <a href="/company/#newsroom" style={css("color: inherit; text-decoration: none")}>{c.footer.newsroom}</a>
+                {c.footer.blog ? <a href="/blog/" style={css("color: inherit; text-decoration: none")}>{c.footer.blog}</a> : null}
                 <a href="/company/#partners" style={css("color: inherit; text-decoration: none")}>{c.footer.partners}</a>
               </div>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>
