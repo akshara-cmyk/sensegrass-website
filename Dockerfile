@@ -32,7 +32,7 @@ RUN apk add --no-cache nginx && mkdir -p /run/nginx && rm -f /etc/nginx/http.d/d
 COPY nginx.conf /etc/nginx/http.d/sensegrass.conf
 COPY --from=build /app/out /usr/share/nginx/html
 COPY --from=api /srv/api/node_modules /srv/api/node_modules
-COPY server/api.mjs server/package.json server/start.sh /srv/api/
+COPY server/api.mjs server/blogs.mjs server/package.json server/start.sh /srv/api/
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://127.0.0.1/api/health >/dev/null || exit 1
 CMD ["/srv/api/start.sh"]

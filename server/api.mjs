@@ -3,10 +3,14 @@
 // keeps seeing them exactly as before:
 //   POST /api/consult-form     -> collection "consultforms"     (Book a demo, Request the deck)
 //   POST /api/subscribe-email  -> collection "subscribeemails"  (newsletter sign-up, if a form uses it)
+//   GET  /api/blogs            -> blog posts published in the admin panel (newest first), like version 1
+//   GET  /api/blogs/<address>  -> one of those posts, ready to show
 //   GET  /api/health           -> {"ok":true}
 //
 // Settings (environment variables): MONGODB_URI (required, server-side only), PORT (default 3001).
 import http from 'node:http';
+import { marked } from 'marked';
+import { convert, isLive, LIVE_QUERY } from './blogs.mjs';
 
 const EMAIL = /^\S+@\S+\.\S+$/;
 const SUBJECTS = ['investment', 'collaboration', 'pilotTesting', 'solution', 'other'];
@@ -45,7 +49,7 @@ export function toConsultation(body) {
 }
 
 function reply(res, status, data) {
-  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': res.getHeader('Cache-Control') || 'no-store' });
   res.end(JSON.stringify(data));
 }
 
@@ -73,10 +77,43 @@ function limited(ip) {
   return list.length > 10;
 }
 
+// Live blog: posts are read from the admin panel's database when someone opens the blog (as version 1 did),
+// kept for one minute so a busy page does not query the database on every visit.
+const BLOG_TTL = 60 * 1000;
+function blogReader(getDb) {
+  let cache = null;
+  return async () => {
+    if (cache && Date.now() - cache.t < BLOG_TTL) return cache.posts;
+    const db = await getDb();
+    const rows = await db.collection('blogsubmissions').find(LIVE_QUERY).sort({ publishAt: -1 }).limit(200).toArray();
+    const posts = [];
+    for (const r of rows) if (isLive(r)) { const p = await convert(r); if (p) posts.push(p); }
+    posts.sort((a, b) => (a.publishAt < b.publishAt ? 1 : -1));
+    cache = { t: Date.now(), posts };
+    return posts;
+  };
+}
+const listItem = ({ body, _missingImages, ...p }) => ({ ...p, minutes: Math.max(1, Math.round(String(body || '').split(/\s+/).filter(Boolean).length / 220)) });
+
 export function createHandler(getDb) {
+  const readBlogs = blogReader(getDb);
   return async (req, res) => {
     const url = new URL(req.url, 'http://x');
     if (req.method === 'GET' && url.pathname === '/api/health') return reply(res, 200, { ok: true });
+    if (req.method === 'GET' && /^\/api\/blogs\/?$|^\/api\/blogs\/[a-z0-9-]+\/?$/.test(url.pathname)) {
+      let posts;
+      try { posts = await readBlogs(); } catch (e) {
+        console.error('Blog read failed:', String(e.message).replace(/mongodb(\+srv)?:\/\/\S+/g, '<hidden>'));
+        return reply(res, 503, { success: false, error: 'Blog temporarily unavailable' });
+      }
+      const slug = url.pathname.replace(/^\/api\/blogs\/?/, '').replace(/\/$/, '');
+      res.setHeader('Cache-Control', 'public, max-age=60');
+      if (!slug) return reply(res, 200, { success: true, data: posts.map(listItem) });
+      const post = posts.find((p) => p.slug === slug);
+      if (!post) return reply(res, 404, { success: false, error: 'Not found' });
+      const { body, _missingImages, ...rest } = post;
+      return reply(res, 200, { success: true, data: { ...rest, minutes: listItem(post).minutes, html: marked.parse(body || '', { gfm: true }) } });
+    }
     if (req.method !== 'POST' || !['/api/consult-form', '/api/subscribe-email'].includes(url.pathname)) return reply(res, 404, { success: false, error: 'Not found' });
     const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');
     if (limited(ip)) return reply(res, 429, { success: false, error: 'Too many requests. Please try again in a minute.' });

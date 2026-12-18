@@ -7,8 +7,8 @@ authorLink: "https://www.linkedin.com/in/aritra-majumdar-26765882/"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "Artificial intelligence has, in the span of a few short years, revolutionized the way we perceive and utilize our environmental and agricultural resources."
-cover: "/images/farm/sprout.webp"
-coverAlt: "Aerial view of young crops sprouting in rows"
+cover: "/images/blog/sensegrass-blog-november-2025/cover.webp"
+coverAlt: "A farmer's hands holding traditional millet and rice seeds"
 externalUrl: ""
 hidden: false
 ---

@@ -7,8 +7,8 @@ authorLink: "https://linkedin.com/in/ayashi-das-majumder-753634152"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "As the year comes to a close, we take this moment to reflect on the journey so far. It has been a year shaped by lessons in alignment and purpose."
-cover: "/images/rock-forest.webp"
-coverAlt: "A rock covered in moss and young trees"
+cover: "/images/blog/sensegrass-blog-december-2025/cover.webp"
+coverAlt: "Farmland, forest and a river at dusk, linked by a glowing network"
 externalUrl: ""
 hidden: false
 ---

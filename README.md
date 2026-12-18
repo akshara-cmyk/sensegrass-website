@@ -44,13 +44,13 @@ docker build --secret id=mongodb_uri,env=MONGODB_URI -t sensegrass-website .
 docker run -d -p 80:80 -e MONGODB_URI="$MONGODB_URI" --restart unless-stopped sensegrass-website
 ```
 
-The image contains the static site (nginx) and the form receiver (`server/api.mjs`, a small Node program). nginx serves the pages and passes `/api/*` to the form receiver.
+The image contains the static site (nginx) and a small Node server (`server/api.mjs`) for the forms and the live blog. nginx serves the pages and passes `/api/*` to it.
 
 **`MONGODB_URI`** is the address of the Sensegrass database (the same one the admin panel uses), including its password. Keep it in the hosting's secret settings; never commit it, and never give it a `NEXT_PUBLIC_` name (that would publish it in the browser). It is used twice:
-- at **build** time (the `--secret`), to fetch the blog posts published in the admin panel;
-- at **run** time (the `-e`), so the form receiver can save form entries.
+- at **build** time (the `--secret`), to build pages for the blog posts published so far;
+- at **run** time (the `-e`), so the server can save form entries and show newly published blog posts live.
 
-Without it the site still runs: the blog shows only the posts in `content/blog/`, and the forms answer *temporarily unavailable*.
+Without it the site still runs: the blog shows only the posts built into it, and the forms answer *temporarily unavailable*.
 
 ## Forms
 
@@ -63,13 +63,17 @@ Without it the site still runs: the blog shows only the posts in `content/blog/`
 
 ## Blog posts
 
-Posts are written and published in the **Sensegrass admin panel (adminfarmos)**, as before. Before each build, `scripts/sync_admin_blogs.mjs` reads the posts that are published and live there (and whose publish date has passed) from the database and turns them into pages at `/blog/<post-address>/`. Posts imported from the previous website are Markdown files in `content/blog/`; a post from the admin panel with the same address replaces the file.
+Posts are written and published in the **Sensegrass admin panel (adminfarmos)**, as before, and appear on the website straight away, the same way version 1 worked: the site's server reads them from the admin panel's database when someone opens the blog (`GET /api/blogs`, cached for one minute).
 
-A new post appears after the next build. To make that automatic, rebuild after publishing, or add the hosting's build hook as the GitHub secret `BUILD_HOOK_URL` so `.github/workflows/rebuild-blog.yml` triggers a rebuild every morning (06:00 IST).
+- The blog list (`/blog/`) shows the posts built into the page and adds any newer ones from the admin panel when it loads.
+- A post's address is `/blog/<post-address>/`. Posts that already existed when the site was built have their own page (good for search engines); a post published later is served by `/blog/live/`, which loads it from the admin panel (nginx falls back to it for any `/blog/<name>/` without a built page).
+- A post shows once it is published and live in the admin panel and its publish date has passed.
+- During the build, `scripts/sync_admin_blogs.mjs` also builds pages for the posts published so far, so after each deploy every post has a full page. No scheduled rebuild is needed.
+- Posts imported from the previous website are Markdown files in `content/blog/`; their cover images are in `public/images/blog/`.
+- Images that cannot be loaded from the admin panel's storage are left out, and a site photo is used as the cover.
+- Old addresses from version 1 (`/blogs`, `/blogs/blogpost/<name>`, `/blogs/blogpost/<name>/<id>`) redirect to `/blog/<name>/`.
 
-Images that cannot be loaded from the admin panel's storage are left out, and a site photo is used as the cover. To test without the database: `ADMIN_BLOGS_FILE=export.json npm run blog:sync`.
-
-Old addresses from version 1 (`/blogs`, `/blogs/blogpost/<name>`, `/blogs/blogpost/<name>/<id>`) redirect to the new blog (nginx in Docker; `public/_redirects` is generated for Netlify too).
+To test without the database: `ADMIN_BLOGS_FILE=export.json npm run blog:sync`.
 
 ## How it is built
 
@@ -78,7 +82,7 @@ Old addresses from version 1 (`/blogs`, `/blogs/blogpost/<name>`, `/blogs/blogpo
 - `lib/dc.js`: small helpers (inline-style parsing, word-by-word and masked-headline text effects).
 - `public/images/`: all imagery (Living Rock layers, farm and forest scenes, blog images).
 - `lib/forms.js`: the shared submit handler for both forms. It shows the thank-you message only when the form receiver saved the entry; otherwise the form stays filled in and shows an error (or the receiver's own message, such as the 24-hour limit).
-- `server/`: the form receiver (`api.mjs`), its start script for Docker (`start.sh`) and its one dependency.
+- `server/`: the site's small server (`api.mjs`: forms and live blog; `blogs.mjs`: turns admin-panel posts into website posts, shared with the build), its Docker start script (`start.sh`) and its dependencies.
 - `lib/blog.js`, `components/pages/Blog.jsx`, `app/blog/`: the blog. `scripts/sync_admin_blogs.mjs` fetches admin-panel posts; `scripts/build_redirects.mjs` writes the old-address redirects.
 - `app/fonts.js` and `app/fonts/`: the five typefaces, self-hosted, with size-matched fallbacks so text does not jump while they load.
 - `app/icon.svg`, `app/apple-icon.png`, `public/favicon.ico`: the Sensegrass mark for browser tabs and phone home screens. `public/images/og.jpg` is the image shown when a page is shared.

@@ -13,6 +13,8 @@
     "by": "By",
     "ctaTitle": "See what Sensegrass can do for your land.",
     "ctaButton": "Book a demo",
-    "aboutAuthor": "About the author"
+    "aboutAuthor": "About the author",
+    "loading": "Loading the article…",
+    "notFound": "This article could not be found. It may have been moved or unpublished."
   }
 }

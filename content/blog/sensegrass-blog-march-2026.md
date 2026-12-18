@@ -7,8 +7,8 @@ authorLink: "https://linkedin.com/in/ayashi-das-majumder-753634152"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "When two patches of land sit side by side, they are often treated as if they behave the same. In reality, they rarely do."
-cover: "/images/farm/ploughed.webp"
-coverAlt: "Aerial view of freshly ploughed soil"
+cover: "/images/blog/sensegrass-blog-march-2026/cover.webp"
+coverAlt: "A soil core sample showing soil layers, beside a tablet with data"
 externalUrl: ""
 hidden: false
 ---

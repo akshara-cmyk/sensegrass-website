@@ -7,8 +7,8 @@ authorLink: "https://www.linkedin.com/in/shrilekha-mukherjee-jsr25041996/"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "The Indian consciousness lies beyond the boundary of the material body. This is now starkly visible with respect to emergence of AI."
-cover: "/images/farm/golden.webp"
-coverAlt: "Aerial view of a golden field ready for harvest"
+cover: "/images/blog/sensegrass-blog-february-2026/cover.webp"
+coverAlt: "Sunrise over young crop fields with a sunflower"
 externalUrl: ""
 hidden: false
 ---

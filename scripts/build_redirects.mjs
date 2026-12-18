@@ -25,7 +25,9 @@ for (const slug of adminSlugs) {
   if (files.includes(slug + '.md')) continue;
   lines.push(`/blogs/blogpost/${slug}  /blog/${slug}/  301`, `/blogs/blogpost/${slug}/*  /blog/${slug}/  301`);
 }
-lines.push('', '# Any other old blog address goes to the blog list', '/blogs/blogpost/*  /blog/  301', '/blogs/*  /blog/  301', '/blogs  /blog/  301', '');
+lines.push('', '# Any other old post address: its new address, served live if it was published after the build',
+  '/blogs/blogpost/:name/*  /blog/:name/  301', '/blogs/blogpost/:name  /blog/:name/  301', '/blogs/*  /blog/  301', '/blogs  /blog/  301',
+  '', '# Posts published in the admin panel after the build', '/blog/*  /blog/live/index.html  200', '');
 
 fs.writeFileSync(path.join(root, 'public', '_redirects'), lines.join('\n'));
 console.log(`_redirects: ${files.length} blog posts mapped`);

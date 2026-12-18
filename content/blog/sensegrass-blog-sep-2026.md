@@ -7,8 +7,8 @@ authorLink: "https://www.linkedin.com/in/hayden-harpel-049875370/"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "After experiencing the hottest June-July period on record in Western Europe, the effects of extreme heat are becoming increasingly difficult to ignore-especially in the…"
-cover: "/images/farm/stubble.webp"
-coverAlt: "Aerial view of a dry field after harvest"
+cover: "/images/blog/sensegrass-blog-sep-2026/cover.webp"
+coverAlt: "A parched olive grove and cracked soil under a hazy summer sun"
 externalUrl: ""
 hidden: false
 ---

@@ -7,8 +7,8 @@ authorLink: "https://www.linkedin.com/in/saurabhdixit93"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "Digital agriculture has made rapid progress in delivering data-driven insights to farms."
-cover: "/images/solutions/farm-problem.webp"
-coverAlt: "Aerial view of a crop field with weak, patchy zones"
+cover: "/images/blog/sensegrass-blog-january-2026/cover.webp"
+coverAlt: "A farmer in a winter wheat field checking a crop health map on a phone"
 externalUrl: ""
 hidden: false
 ---

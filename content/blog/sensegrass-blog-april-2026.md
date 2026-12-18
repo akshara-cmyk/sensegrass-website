@@ -7,8 +7,8 @@ authorLink: "https://www.linkedin.com/in/saurabhdixit93"
 authorImage: ""
 category: "Digital Agriculture"
 summary: "Nobody writes about Saimari. It sits in Banda district, deep in Bundelkhand, a region that only shows up in the news when things go wrong, drought, flood, sometimes both in the…"
-cover: "/images/solutions/farm-solution.webp"
-coverAlt: "Aerial view of an evenly green crop field"
+cover: "/images/blog/sensegrass-blog-april-2026/cover.webp"
+coverAlt: "Satellite view of a village surrounded by green and dry farm plots"
 externalUrl: ""
 hidden: false
 ---

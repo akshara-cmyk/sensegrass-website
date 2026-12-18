@@ -85,3 +85,23 @@ test('says "temporarily unavailable" when the database cannot be reached', async
     assert.equal((await fetch(base + '/api/health')).status, 200);
   } finally { server.close(); }
 });
+
+test('live blog: lists published posts newest first and serves one post with its text', async () => {
+  const rows = [
+    { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'older-post', publishAt: new Date('2026-01-01'), data: { blogTitle: 'Older', introParagraph: 'Intro text.', section1: { heading: 'Part one', paragraph: 'Body text.' }, authorDetails: { name: 'A. Writer', email: 'secret@example.com' } } },
+    { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'new-post', publishAt: new Date('2026-12-01'), data: { blogTitle: 'Newest', introParagraph: 'Fresh.' } },
+    { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'future-post', publishAt: new Date(Date.now() + 864e5 * 30), data: { blogTitle: 'Later' } },
+  ];
+  const db = { collection: () => ({ find: () => ({ sort: () => ({ limit: () => ({ toArray: async () => rows }) }) }) }) };
+  const { server, base } = await serve(async () => db);
+  try {
+    const list = await (await fetch(base + '/api/blogs')).json();
+    assert.deepEqual(list.data.map((p) => p.slug), ['new-post', 'older-post']);
+    assert.ok(!('body' in list.data[0]));
+    const one = await (await fetch(base + '/api/blogs/older-post')).json();
+    assert.match(one.data.html, /<h2>Part one<\/h2>/);
+    assert.equal(one.data.author, 'A. Writer');
+    assert.ok(!JSON.stringify(one).includes('secret@example.com'));
+    assert.equal((await fetch(base + '/api/blogs/future-post')).status, 404);
+  } finally { server.close(); }
+});
