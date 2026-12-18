@@ -15,7 +15,9 @@ for (const f of files) {
   const slug = f.replace(/\.md$/, '');
   const data = matter(fs.readFileSync(path.join(dir, f), 'utf8')).data;
   const hidden = data.hidden === true || !!data.externalUrl;
-  lines.push(hidden ? `/blogs/blogpost/${slug}  /blog/  302` : `/blogs/blogpost/${slug}  /blog/${slug}/  301`);
+  // Posts written in the old admin panel had an extra id at the end: /blogs/blogpost/<name>/<id>
+  const to = hidden ? '/blog/  302' : `/blog/${slug}/  301`;
+  lines.push(`/blogs/blogpost/${slug}  ${to}`, `/blogs/blogpost/${slug}/*  ${to}`);
 }
 lines.push('', '# Any other old blog address goes to the blog list', '/blogs/blogpost/*  /blog/  301', '/blogs/*  /blog/  301', '/blogs  /blog/  301', '');
 
