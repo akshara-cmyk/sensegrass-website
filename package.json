@@ -7,11 +7,12 @@
     "prebuild": "node scripts/sync_admin_blogs.mjs && node scripts/build_redirects.mjs",
     "build": "next build",
     "start": "next start",
-    "cms:config": "python3 scripts/build_cms_config.py",
     "images:small": "node scripts/make_small_images.mjs",
     "lint": "eslint .",
     "test": "playwright test",
-    "blog:sync": "node scripts/sync_admin_blogs.mjs"
+    "blog:sync": "node scripts/sync_admin_blogs.mjs",
+    "api": "node server/api.mjs",
+    "test:api": "node --test tests/api.test.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

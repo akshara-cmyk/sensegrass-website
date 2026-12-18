@@ -19,11 +19,12 @@ for (const p of PAGES) {
 
 for (const [p, name] of [['/demo/', 'demo'], ['/investors/', 'investor-deck']]) {
   test(name + ' form keeps values and shows an error when sending fails', async ({ page }) => {
-    await page.route('**/', (route) => (route.request().method() === 'POST' ? route.fulfill({ status: 500, body: 'fail' }) : route.continue()));
+    await page.route('**/api/consult-form', (route) => route.fulfill({ status: 500, body: '{}' }));
     await page.goto(p);
     const form = page.locator(`form[name="${name}"]`);
     await form.locator('input[name="name"]').fill('Test Person');
     await form.locator('input[type="email"]').fill('test@example.com');
+    await form.locator('input[name="organisation"], input[name="firm"]').fill('Test Org');
     await form.locator('button[type="submit"]').click();
     await expect(form.getByRole('alert')).toBeVisible();
     await expect(form.locator('input[name="name"]')).toHaveValue('Test Person');
@@ -32,16 +33,18 @@ for (const [p, name] of [['/demo/', 'demo'], ['/investors/', 'investor-deck']]) 
 
   test(name + ' form shows thank-you only on success, and sends once', async ({ page }) => {
     let posts = 0;
-    await page.route('**/', async (route) => {
-      if (route.request().method() !== 'POST') return route.continue();
+    let sent = null;
+    await page.route('**/api/consult-form', async (route) => {
       posts += 1;
+      sent = route.request().postDataJSON();
       await new Promise((r) => setTimeout(r, 600));
-      return route.fulfill({ status: 200, body: 'ok' });
+      return route.fulfill({ status: 201, contentType: 'application/json', body: '{"success":true}' });
     });
     await page.goto(p);
     const form = page.locator(`form[name="${name}"]`);
     await form.locator('input[name="name"]').fill('Test Person');
     await form.locator('input[type="email"]').fill('test@example.com');
+    await form.locator('input[name="organisation"], input[name="firm"]').fill('Test Org');
     const btn = form.locator('button[type="submit"]');
     await btn.click();
     await btn.click({ force: true }).catch(() => {});
@@ -49,5 +52,18 @@ for (const [p, name] of [['/demo/', 'demo'], ['/investors/', 'investor-deck']]) 
     await expect(page.locator('main [role="status"]')).toBeVisible();
     await expect(page.locator('main [role="status"]')).toBeFocused();
     expect(posts).toBe(1);
+    expect(sent.form).toBe(name);
+    expect(sent.email).toBe('test@example.com');
+  });
+
+  test(name + ' form shows the server\'s message when the same email already sent one today', async ({ page }) => {
+    await page.route('**/api/consult-form', (route) => route.fulfill({ status: 429, contentType: 'application/json', body: JSON.stringify({ success: false, error: 'Please wait 24 hours before submitting again.' }) }));
+    await page.goto(p);
+    const form = page.locator(`form[name="${name}"]`);
+    await form.locator('input[name="name"]').fill('Test Person');
+    await form.locator('input[type="email"]').fill('test@example.com');
+    await form.locator('input[name="organisation"], input[name="firm"]').fill('Test Org');
+    await form.locator('button[type="submit"]').click();
+    await expect(form.getByRole('alert')).toContainText('24 hours');
   });
 }

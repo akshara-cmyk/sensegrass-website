@@ -133,7 +133,7 @@ class Component extends React.Component {
                 </div>
               </>) : null}
               {v.notSent ? (<>
-                <form name="investor-deck" method="POST" data-netlify="true" netlify-honeypot="company-website" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="investor-deck" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
+                <form name="investor-deck" method="POST" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 32px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><p hidden><label>Leave empty <input name="company-website" /></label></p>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.requestTheDeck.name}
                     <input name="name" className="sg-field" type="text" required />
@@ -144,7 +144,7 @@ class Component extends React.Component {
                   </label>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.requestTheDeck.firm}
-                    <input name="firm" className="sg-field" type="text" />
+                    <input name="firm" className="sg-field" type="text" required />
                   </label>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.requestTheDeck.stageOfInterest}
@@ -158,7 +158,7 @@ class Component extends React.Component {
                     {c.requestTheDeck.message}
                     <textarea name="message" className="sg-field" rows="4" style={css("height: 110px; padding: 10px 12px")}></textarea>
                   </label>
-                  {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{c.requestTheDeck.sendError}</p> : null}
+                  {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{this.state.errorText || c.requestTheDeck.sendError}</p> : null}
                   <button type="submit" className="iv-glow" disabled={v.sending} aria-disabled={v.sending} style={css("grid-column: 1 / -1; justify-self: start; height: 44px; padding: 0 28px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{v.sending ? c.requestTheDeck.sending : c.requestTheDeck.requestTheDeck2}</button>
                 </form>
               </>) : null}

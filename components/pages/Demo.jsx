@@ -26,12 +26,14 @@ class Component extends React.Component {
   sgStop() { if (this._sc) { document.removeEventListener('scroll', this._sc, true); window.removeEventListener('resize', this._sc); } }
   componentDidMount() {
     this.sgInit();
-    // /demo/?product=yieldsync (from the Solutions page) preselects the industry and records the product
+    // /demo/?product=yieldsync (from the Solutions page) preselects the industry and solution and records the product
     const p = new URLSearchParams(window.location.search).get('product');
     const map = { yieldsync: 0, terrainsync: 1, urbansync: 7, eco: 8 };
     if (p && this._root) {
       const sel = this._root.querySelector('select[name="industry"]');
       if (sel && map[p] !== undefined && sel.options[map[p]]) sel.selectedIndex = map[p];
+      const sol = this._root.querySelector('select[name="solution"]'), solMap = { yieldsync: 0, terrainsync: 1, urbansync: 2, eco: 3 };
+      if (sol && solMap[p] !== undefined && sol.options[solMap[p]]) sol.selectedIndex = solMap[p];
       const hid = this._root.querySelector('input[name="product"]');
       if (hid) hid.value = p;
     }
@@ -80,7 +82,7 @@ class Component extends React.Component {
                 </div>
               </>) : null}
               {v.notSent ? (<>
-                <form name="demo" method="POST" data-netlify="true" netlify-honeypot="company-website" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="form-name" value="demo" /><input type="hidden" name="product" defaultValue="" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
+                <form name="demo" method="POST" className="sg-form" onSubmit={v.submit} style={css("display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 36px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12)")}><input type="hidden" name="product" defaultValue="" /><p hidden><label>Leave empty <input name="company-website" /></label></p>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.name}
                     <input name="name" className="sg-field" type="text" required />
@@ -91,7 +93,7 @@ class Component extends React.Component {
                   </label>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.organisation}
-                    <input name="organisation" className="sg-field" type="text" />
+                    <input name="organisation" className="sg-field" type="text" required />
                   </label>
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.industry}
@@ -120,16 +122,16 @@ class Component extends React.Component {
                   <label style={css("display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.iWouldLikeTo}
                     <select name="intent" className="sg-field">
-                      <option>{c.form.seeADemo}</option>
-                      <option>{c.form.runAPilot}</option>
-                      <option>{c.form.partnerWithSensegrass}</option>
+                      <option value="demo">{c.form.seeADemo}</option>
+                      <option value="pilot">{c.form.runAPilot}</option>
+                      <option value="partner">{c.form.partnerWithSensegrass}</option>
                     </select>
                   </label>
                   <label style={css("grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600")}>
                     {c.form.message}
                     <textarea name="message" className="sg-field" rows="5" style={css("height: 130px; padding: 10px 12px")}></textarea>
                   </label>
-                  {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{c.form.sendError}</p> : null}
+                  {v.error ? <p role="alert" style={css("grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 4px; background: #FBEAEA; color: #8A1414; font-size: 14px; line-height: 1.5")}>{this.state.errorText || c.form.sendError}</p> : null}
                   <button type="submit" disabled={v.sending} aria-disabled={v.sending} style={css("grid-column: 1 / -1; justify-self: start; height: 46px; padding: 0 32px; border: none; border-radius: 4px; background: #102D27; color: #FAF8F1; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer")}>{v.sending ? c.form.sending : c.form.bookADemo}</button>
                 </form>
               </>) : null}
