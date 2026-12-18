@@ -29,7 +29,8 @@
     "allNews": "All news →",
     "read": "Read →",
     "careersHelpBuildThe": "Careers: help build the action layer for climate.",
-    "openRoles": "Open roles →"
+    "openRoles": "Open roles →",
+    "allNewsUrl": "/blog/"
   },
   "data": {
     "chapters": [
@@ -96,15 +97,18 @@
     "news": [
       {
         "d": "8 October 2024",
-        "t": "Sensegrass joins the Fall 2024 Milestone Makers cohort"
+        "t": "Sensegrass joins the Fall 2024 Milestone Makers cohort",
+        "url": "https://nasdaqcenter.org/2024/10/08/milestone-makers-fall-2024-c1/"
       },
       {
         "d": "29 September 2024",
-        "t": "Recognised by Nasdaq among the Top 100 Climate Change Solutions"
+        "t": "Recognised by Nasdaq among the Top 100 Climate Change Solutions",
+        "url": ""
       },
       {
         "d": "15 August 2024",
-        "t": "Lalit Gautam named an MIT Technology Review Innovator Under 35"
+        "t": "Lalit Gautam named an MIT Technology Review Innovator Under 35",
+        "url": "https://innovatorsunder35.com/the-list/lalit-gautam"
       }
     ]
   }

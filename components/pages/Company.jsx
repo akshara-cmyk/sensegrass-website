@@ -152,16 +152,25 @@ class Component extends React.Component {
                 </div>
                 <h2 className="sg-h2" style={css("margin: 20px 0 0; max-width: 760px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 40px; line-height: 1.08; color: #102D27")}>{c.newsroomlatestFromSensegrass.latestFromSensegrass}</h2>
               </div>
-              <a href="#" style={css("font-size: 14px; font-weight: 600; color: #102D27; text-decoration: none")}>{c.newsroomlatestFromSensegrass.allNews}</a>
+              <a href={c.newsroomlatestFromSensegrass.allNewsUrl || '/blog/'} style={css("font-size: 14px; font-weight: 600; color: #102D27; text-decoration: none")}>{c.newsroomlatestFromSensegrass.allNews}</a>
             </div>
             <div className="sg-g3" style={css("margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px")}>
               {(v.news || []).map((n, $index) => (
                 <React.Fragment key={$index}>
-                  <a href="#" style={css("display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12); text-decoration: none; min-height: 170px")}>
-                    <span style={css("font-size: 12.5px; color: #4A6B55")}>{n.d}</span>
-                    <span style={css("font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #102D27")}>{n.t}</span>
-                    <span style={css("margin-top: auto; font-size: 13px; font-weight: 600; color: #102D27")}>{c.newsroomlatestFromSensegrass.read}</span>
-                  </a>
+                  {(() => {
+                    const ext = /^https?:\/\//.test(n.url || '');
+                    const inner = (
+                      <>
+                        <span style={css("font-size: 12.5px; color: #4A6B55")}>{n.d}</span>
+                        <span style={css("font-family: var(--f-bc), sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #102D27")}>{n.t}</span>
+                        {n.url ? <span style={css("margin-top: auto; font-size: 13px; font-weight: 600; color: #102D27")}>{c.newsroomlatestFromSensegrass.read}</span> : null}
+                      </>
+                    );
+                    const box = "display: flex; flex-direction: column; gap: 12px; padding: 24px; border-radius: 4px; background: #FAF9F4; border: 1px solid rgba(22,50,58,0.12); text-decoration: none; min-height: 170px";
+                    return n.url
+                      ? <a className="sg-news" href={n.url} {...(ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} style={css(box)}>{inner}</a>
+                      : <div className="sg-news" style={css(box)}>{inner}</div>;
+                  })()}
                 </React.Fragment>
               ))}
             </div>
