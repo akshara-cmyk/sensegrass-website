@@ -5,5 +5,4 @@ test-results
 playwright-report
 .git
 .github
-.env*
 *.log

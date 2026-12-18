@@ -39,18 +39,24 @@ Requires Node 18.18 or newer.
 
 ## Hosting (Docker on AWS)
 
-```bash
-docker build --secret id=mongodb_uri,env=MONGODB_URI -t sensegrass-website .
-docker run -d -p 80:80 -e MONGODB_URI="$MONGODB_URI" --restart unless-stopped sensegrass-website
-```
+The database is **not** inside the container. The site connects to the existing Sensegrass database (the same one version 1 and the admin panel use), and the connection is set up in the code, as in version 1: the code reads the database address from a `.env` file in the project folder.
 
-The image contains the static site (nginx) and a small Node server (`server/api.mjs`) for the forms and the live blog. nginx serves the pages and passes `/api/*` to it.
+1. In the project folder on the server, create a file named `.env` (it is ignored by git, so it is never committed) with one line:
+   ```
+   MONGODB_URI=mongodb+srv://user:password@cluster.example.net/database
+   ```
+   Version 1's `.env` works as it is: its `NEXT_PUBLIC_MONGODB_URI` line is accepted too.
+2. Build and run:
+   ```bash
+   docker build -t sensegrass-website .
+   docker run -d -p 80:80 --restart unless-stopped sensegrass-website
+   ```
 
-**`MONGODB_URI`** is the address of the Sensegrass database (the same one the admin panel uses), including its password. Keep it in the hosting's secret settings; never commit it, and never give it a `NEXT_PUBLIC_` name (that would publish it in the browser). It is used twice:
-- at **build** time (the `--secret`), to build pages for the blog posts published so far;
-- at **run** time (the `-e`), so the server can save form entries and show newly published blog posts live.
+The image contains the static site (nginx) and a small Node server (`server/api.mjs`) for the forms and the live blog. nginx serves the pages and passes `/api/*` to it. The address is used only on the server: during the build to create pages for the posts published so far, and while running to save form entries and show new posts. It never reaches the browser (in the new code it is read by `server/dburl.mjs` only).
 
-Without it the site still runs: the blog shows only the posts built into it, and the forms answer *temporarily unavailable*.
+With the `.env` file the address ends up inside the image, as with version 1. To keep it out of the image instead, leave out the `.env` file and pass it from the hosting's secret settings: `docker build --secret id=mongodb_uri,env=MONGODB_URI …` and `docker run -e MONGODB_URI=… …`. An address given this way takes priority over the `.env` file.
+
+Without an address the site still runs: the blog shows only the posts built into it, and the forms answer *temporarily unavailable*.
 
 ## Forms
 

@@ -7,10 +7,11 @@
 //   GET  /api/blogs/<address>  -> one of those posts, ready to show
 //   GET  /api/health           -> {"ok":true}
 //
-// Settings (environment variables): MONGODB_URI (required, server-side only), PORT (default 3001).
+// Settings: the database address, from MONGODB_URI or a .env file in the project (see dburl.mjs); PORT (default 3001).
 import http from 'node:http';
 import { marked } from 'marked';
 import { convert, isLive, LIVE_QUERY } from './blogs.mjs';
+import { databaseUrl } from './dburl.mjs';
 
 const EMAIL = /^\S+@\S+\.\S+$/;
 const SUBJECTS = ['investment', 'collaboration', 'pilotTesting', 'solution', 'other'];
@@ -155,8 +156,8 @@ export function createHandler(getDb) {
 
 // Started directly (not imported by tests): connect to the database and listen.
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const uri = process.env.MONGODB_URI;
-  if (!uri) console.warn('MONGODB_URI is not set: forms will answer "temporarily unavailable".');
+  const uri = databaseUrl();
+  if (!uri) console.warn('No database address found (MONGODB_URI or .env): forms will answer "temporarily unavailable".');
   let clientPromise = null;
   const getDb = async () => {
     if (!uri) throw new Error('MONGODB_URI is not set');

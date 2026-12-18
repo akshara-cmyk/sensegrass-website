@@ -14,14 +14,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { convert, isLive } from '../server/blogs.mjs';
+import { databaseUrl } from '../server/dburl.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(root, 'content', 'blog-admin');
 
 function secret() {
-  if (process.env.MONGODB_URI) return process.env.MONGODB_URI.trim();
-  for (const f of ['/run/secrets/mongodb_uri']) if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8').trim();
-  return '';
+  return databaseUrl([root]);
 }
 
 async function load() {
