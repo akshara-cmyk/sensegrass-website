@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-november-2025/cover.webp"
 coverAlt: "A farmer's hands holding traditional millet and rice seeds"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 Artificial intelligence has, in the span of a few short years, revolutionized the way we perceive and utilize our environmental and agricultural resources. Quite naturally, AI is viewed as a disruptive influence that replaces traditional methods of production. South Asia, on the other hand, possesses a rich legacy of traditional production, whether it be localized expertise in crop production or the medicinal procedures of ayurveda and unani. Historically, new technologies have tended to replace traditional knowledge in the name of higher yield per acre, better nutrition and economies of scale. However, the AI experience may be different.
 

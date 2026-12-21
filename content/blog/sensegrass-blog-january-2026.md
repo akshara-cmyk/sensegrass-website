@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-january-2026/cover.webp"
 coverAlt: "A farmer in a winter wheat field checking a crop health map on a phone"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 Digital agriculture has made rapid progress in delivering data-driven insights to farms. Yet real impact begins only after deployment, at the moment information is interpreted and acted upon. At Sensegrass, we view field engagement as essential to closing this gap. In December 2025, Saurabh Dixit from Sensegrass visited farms across the region to better understand how farmers navigate uncertainty in daily decision-making. These conversations offered a grounded perspective on where intelligence succeeds, where it falls short and how outreach and digital training must evolve alongside deployed platforms like YieldSync.
 

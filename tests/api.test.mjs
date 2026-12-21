@@ -88,7 +88,7 @@ test('says "temporarily unavailable" when the database cannot be reached', async
 
 test('live blog: lists published posts newest first and serves one post with its text', async () => {
   const rows = [
-    { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'older-post', publishAt: new Date('2026-01-01'), data: { blogTitle: 'Older', introParagraph: 'Intro text.', section1: { heading: 'Part one', paragraph: 'Body text.' }, authorDetails: { name: 'A. Writer', email: 'secret@example.com' } } },
+    { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'older-post', publishAt: new Date('2026-01-01'), data: { blogTitle: 'Older', introParagraph: 'Intro text.', section1: { heading: 'Part one', paragraph: 'Body text.', imageUrl: 'https://farmos-prod.s3.ap-south-1.amazonaws.com/blogs/chart.png', imageCaption: 'Figure 1' }, authorDetails: { name: 'A. Writer', email: 'secret@example.com' } } },
     { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'new-post', publishAt: new Date('2026-12-01'), data: { blogTitle: 'Newest', introParagraph: 'Fresh.' } },
     { isPublished: true, isLiveInWeb: true, alreadyInWeb: false, blogSlug: 'future-post', publishAt: new Date(Date.now() + 864e5 * 30), data: { blogTitle: 'Later' } },
   ];
@@ -99,8 +99,12 @@ test('live blog: lists published posts newest first and serves one post with its
     assert.deepEqual(list.data.map((p) => p.slug), ['new-post', 'older-post']);
     assert.ok(!('body' in list.data[0]));
     const one = await (await fetch(base + '/api/blogs/older-post')).json();
-    assert.match(one.data.html, /<h2>Part one<\/h2>/);
+    assert.equal(one.data.layout, 'sections');
+    assert.equal(one.data.sections[0].heading, 'Part one');
+    assert.deepEqual(one.data.sections[0].blocks, [{ p: 'Body text.' }]);
     assert.equal(one.data.author, 'A. Writer');
+    assert.equal(one.data.sections[0].media.src, 'https://farmos-prod.s3.ap-south-1.amazonaws.com/blogs/chart.png', 'images are kept as the admin panel saved them');
+    assert.equal(one.data.sections[0].caption.text, 'Figure 1');
     assert.ok(!JSON.stringify(one).includes('secret@example.com'));
     assert.equal((await fetch(base + '/api/blogs/future-post')).status, 404);
   } finally { server.close(); }

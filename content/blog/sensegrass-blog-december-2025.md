@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-december-2025/cover.webp"
 coverAlt: "Farmland, forest and a river at dusk, linked by a glowing network"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 As the year comes to a close, we take this moment to reflect on the journey so far. It has been a year shaped by lessons in alignment and purpose. We entered uncharted territory with curiosity, uncovering new knowledge that expanded our perspective. Circumstances, chances and choices propelled us forward, yet it is striking how alignment determines what we learn, what we overlook and whether we evolve or repeat the same loop. Circumstance and chance shift beyond our grasp, but choice remains the lever we hold and when aligned, it becomes the force that powers the vision. Alignment is the lens through which complexity turns into clarity.
 

@@ -9,8 +9,7 @@
 //
 // Settings: the database address, from MONGODB_URI or a .env file in the project (see dburl.mjs); PORT (default 3001).
 import http from 'node:http';
-import { marked } from 'marked';
-import { convert, isLive, LIVE_QUERY } from './blogs.mjs';
+import { convert, isLive, listItem, LIVE_QUERY } from './blogs.mjs';
 import { databaseUrl } from './dburl.mjs';
 
 const EMAIL = /^\S+@\S+\.\S+$/;
@@ -88,13 +87,12 @@ function blogReader(getDb) {
     const db = await getDb();
     const rows = await db.collection('blogsubmissions').find(LIVE_QUERY).sort({ publishAt: -1 }).limit(200).toArray();
     const posts = [];
-    for (const r of rows) if (isLive(r)) { const p = await convert(r); if (p) posts.push(p); }
+    for (const r of rows) if (isLive(r)) { const p = convert(r); if (p) posts.push(p); }
     posts.sort((a, b) => (a.publishAt < b.publishAt ? 1 : -1));
     cache = { t: Date.now(), posts };
     return posts;
   };
 }
-const listItem = ({ body, _missingImages, ...p }) => ({ ...p, minutes: Math.max(1, Math.round(String(body || '').split(/\s+/).filter(Boolean).length / 220)) });
 
 export function createHandler(getDb) {
   const readBlogs = blogReader(getDb);
@@ -112,8 +110,7 @@ export function createHandler(getDb) {
       if (!slug) return reply(res, 200, { success: true, data: posts.map(listItem) });
       const post = posts.find((p) => p.slug === slug);
       if (!post) return reply(res, 404, { success: false, error: 'Not found' });
-      const { body, _missingImages, ...rest } = post;
-      return reply(res, 200, { success: true, data: { ...rest, minutes: listItem(post).minutes, html: marked.parse(body || '', { gfm: true }) } });
+      return reply(res, 200, { success: true, data: { ...post, minutes: listItem(post).minutes } });
     }
     if (req.method !== 'POST' || !['/api/consult-form', '/api/subscribe-email'].includes(url.pathname)) return reply(res, 404, { success: false, error: 'Not found' });
     const ip = String(req.headers['x-real-ip'] || req.socket.remoteAddress || '');

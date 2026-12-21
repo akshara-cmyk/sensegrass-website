@@ -2,9 +2,8 @@
   "name": "sensegrass-form-api",
   "private": true,
   "type": "module",
-  "description": "Saves website form entries in the Sensegrass database (see api.mjs).",
+  "description": "Saves website form entries and serves the live blog from the Sensegrass database (see api.mjs).",
   "dependencies": {
-    "mongodb": "^6.22.0",
-    "marked": "^15.0.12"
+    "mongodb": "^6.22.0"
   }
 }

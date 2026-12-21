@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-sep-2026/cover.webp"
 coverAlt: "A parched olive grove and cracked soil under a hazy summer sun"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 After experiencing the hottest June-July period on record in Western Europe, the effects of extreme heat are becoming increasingly difficult to ignore-especially in the agriculture industry. Rising temperatures and prolonged periods of drought can place crops under severe levels of stress, leading to reduced growth, lower yields and increasing pressure on limited supplies. These consequences extend far beyond farmers, placing pressure on the entire agricultural supply chain. As these conditions become more frequent around the world, the agricultural industry must therefore confront a critical question: can it adapt quickly enough?
 

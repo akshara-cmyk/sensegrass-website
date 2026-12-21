@@ -15,6 +15,9 @@
     "ctaButton": "Book a demo",
     "aboutAuthor": "About the author",
     "loading": "Loading the article…",
-    "notFound": "This article could not be found. It may have been moved or unpublished."
+    "notFound": "This article could not be found. It may have been moved or unpublished.",
+    "references": "References",
+    "linkedIn": "LinkedIn profile",
+    "website": "Website"
   }
 }

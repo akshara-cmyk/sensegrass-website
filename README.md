@@ -81,6 +81,13 @@ Posts are written and published in the **Sensegrass admin panel (adminfarmos)**,
 
 To test without the database: `ADMIN_BLOGS_FILE=export.json npm run blog:sync`.
 
+
+**Article layout (as in version 1).** Posts from the admin panel are shown with version 1's template: the introduction, then up to five sections of text beside the section's picture (graphs, maps, photos) with its caption, alternating sides (the third section's picture runs full width under its text), then References (the post's links), the closing note, and *About the author* with photo, LinkedIn and their note. The 2025 articles that were built into version 1's code use the same layout (`content/blog-v1/`). Code: `server/blogs.mjs` (admin post → layout, shared by the build and the live server) and `components/pages/BlogParts.jsx`.
+
+**Pictures.** Pictures uploaded in the admin panel stay in its storage (AWS S3, bucket `farmos-prod`) and are linked as they are. If the storage does not answer, the page leaves the picture out (the text closes up, the author's initials replace the photo) and shows it again as soon as the storage works; nothing is removed from the post.
+
+**Saved copy.** `content/blog-db/blogsubmissions.json` is a copy of the published admin-panel posts (authors' emails removed). The build uses it when the database cannot be reached, so the articles always keep their layout. Posts published later appear through the live server.
+
 ## How it is built
 
 - `app/`: one route per page. Each route loads its content JSON and renders the page component.

@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-february-2026/cover.webp"
 coverAlt: "Sunrise over young crop fields with a sunflower"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 The Indian consciousness lies beyond the boundary of the material body. This is now starkly visible with respect to emergence of AI. Life is often imagined as something that flows through and surrounds matter, so that even ordinary material objects can acquire a sense of presence and meaning. A machine that can learn, respond, and make decisions without biological life unsettles modern categories, yet within the Indian imagination it does not feel entirely unfamiliar. It echoes older reflections on chaitanya—awareness beyond the body—and invites questions about life. A similar pattern can been seen in the use of solar energy.
 

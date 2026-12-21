@@ -9,8 +9,10 @@
 //                         (Docker: pass it as a build secret named mongodb_uri.)
 //   ADMIN_BLOGS_FILE      optional: read posts from an exported JSON file instead of the database (for testing)
 //
-// Without either setting the step is skipped and the site builds with the posts in content/blog only.
-// If the database cannot be reached the build carries on with the posts fetched last time (if any).
+// Without a database address, or if the database cannot be reached, the build uses the saved copy of the admin
+// panel's posts in content/blog-db/blogsubmissions.json (authors' emails removed), so the articles keep their
+// full layout either way. Posts published after that copy was made still appear on the live site through
+// the site's server (GET /api/blogs).
 import fs from 'node:fs';
 import path from 'node:path';
 import { convert, isLive } from '../server/blogs.mjs';
@@ -18,6 +20,8 @@ import { databaseUrl } from '../server/dburl.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const OUT = path.join(root, 'content', 'blog-admin');
+const SAVED = path.join(root, 'content', 'blog-db', 'blogsubmissions.json');
+const saved = () => (fs.existsSync(SAVED) ? JSON.parse(fs.readFileSync(SAVED, 'utf8')) : []);
 
 function secret() {
   return databaseUrl([root]);
@@ -28,7 +32,7 @@ async function load() {
     return JSON.parse(fs.readFileSync(process.env.ADMIN_BLOGS_FILE, 'utf8').replace(/^\uFEFF/, ''));
   }
   const uri = secret();
-  if (!uri) return null;
+  if (!uri) { console.log('admin blog sync: no database address set, using the saved copy of the admin panel\'s posts'); return saved(); }
   const { MongoClient } = await import('mongodb');
   const client = new MongoClient(uri, { serverSelectionTimeoutMS: 15000 });
   try {
@@ -44,20 +48,21 @@ let posts;
 try {
   posts = await load();
 } catch (e) {
-  console.warn('admin blog sync: could not read the admin panel\'s database (' + String(e.message || e).replace(/mongodb(\+srv)?:\/\/\S+/g, '<hidden>') + '). Using the posts fetched last time.');
-  process.exit(0);
+  console.warn('admin blog sync: could not read the admin panel\'s database (' + String(e.message || e).replace(/mongodb(\+srv)?:\/\/\S+/g, '<hidden>') + '). Using the saved copy of its posts.');
+  posts = saved();
 }
-if (!posts) { console.log('admin blog sync: skipped (no MONGODB_URI set)'); process.exit(0); }
+// The database is the source; the saved copy fills in any post the database did not return.
+const have = new Set(posts.map((p) => String(p.blogSlug || '')));
+for (const p of saved()) if (!have.has(String(p.blogSlug || ''))) posts.push(p);
 
 const now = Date.now();
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(OUT, { recursive: true });
-let n = 0, skipped = 0, missing = 0;
+let n = 0, skipped = 0;
 for (const p of posts) {
   if (!isLive(p, now)) { skipped++; continue; }
-  const post = await convert(p);
+  const post = convert(p);
   if (!post) { skipped++; continue; }
-  missing += post._missingImages; delete post._missingImages;
   fs.writeFileSync(path.join(OUT, post.slug + '.json'), JSON.stringify(post, null, 2));
   n++;
 }
-console.log(`admin blog sync: ${n} posts from the admin panel${skipped ? `, ${skipped} skipped (not live, scheduled, or already on the site)` : ''}${missing ? `, ${missing} images left out because they did not load` : ''}`);
+console.log(`admin blog sync: ${n} posts from the admin panel${skipped ? `, ${skipped} skipped (not live, scheduled, or already on the site)` : ''}`);

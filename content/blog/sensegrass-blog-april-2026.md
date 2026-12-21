@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-april-2026/cover.webp"
 coverAlt: "Satellite view of a village surrounded by green and dry farm plots"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 Nobody writes about Saimari. It sits in Banda district, deep in Bundelkhand, a region that only shows up in the news when things go wrong, drought, flood, sometimes both in the same year. Ten years ago, there was barely any signal, one broken road, and farming families living almost exactly like their grandfathers did, same routines, same limits. Look at it now. Motorcycles fill the lanes, solar pumps run in the fields, phones are everywhere, and women sell vegetables on WhatsApp and track payments on their own. It’s not some clean success story. It’s messier than that, a place in the middle of change, uneven, practical, still figuring itself out.
 

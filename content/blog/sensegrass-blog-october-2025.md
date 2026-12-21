@@ -11,6 +11,7 @@ cover: "/images/solutions/land-solution.webp"
 coverAlt: "Aerial view of a dense forest canopy"
 externalUrl: ""
 hidden: false
+keep: [title]
 ---
 Reinvention has always defined human progress. Wooden plows gave way to tractors, irrigation canals to precision sprinklers, and now sensors and drones guide decisions in real time. But the next transformation goes beyond machinery—it’s about how we think about land, water, and ecosystems themselves. What if every field, forest, and river existed not only in the real world but also as a living digital replica—able to predict, adapt, and warn before problems arise? These digital twins, powered by artificial intelligence, are reshaping how scientists and researchers imagine the future. And the shift is happening faster than many realize.
 

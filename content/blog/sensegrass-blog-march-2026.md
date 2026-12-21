@@ -11,6 +11,7 @@ cover: "/images/blog/sensegrass-blog-march-2026/cover.webp"
 coverAlt: "A soil core sample showing soil layers, beside a tablet with data"
 externalUrl: ""
 hidden: false
+keep: [title, cover]
 ---
 When two patches of land sit side by side, they are often treated as if they behave the same. In reality, they rarely do. One may hold moisture longer, support thicker vegetation, or react differently to shifts in temperature. Over time, these small differences shape how carbon builds, stabilizes, or declines. Soil carbon measurement has long reduced this complexity to a single number at a moment in time. But carbon is not static. It flows through systems, constantly responding to changing conditions and environmental pressures. It is not something you capture once. It is something you either understand in motion or misrepresent entirely.
 

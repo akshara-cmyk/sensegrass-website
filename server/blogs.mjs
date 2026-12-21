@@ -1,6 +1,15 @@
 // Turns a blog post saved by the Sensegrass admin panel (adminfarmos, MongoDB collection "blogsubmissions")
 // into the website's post format. Shared by the build step (scripts/sync_admin_blogs.mjs) and the live
 // blog endpoint of the site's server (server/api.mjs), so both show a post the same way.
+//
+// The layout is version 1's article template (components/BlogPosts/new-template/blog-view.jsx and
+// core/utils/blogData.js formatBlogData in the old code): an introduction, then up to five sections of text
+// beside an image (graphs, maps, photos) with its caption, alternating sides; the third section's image runs
+// full width below its text. Then references (the post's hyperLinks), the closing note (wishesText) and
+// "About the author" with photo and LinkedIn.
+//
+// Images are kept exactly as the admin panel saved them (its S3 storage); the page hides one that does not
+// load, so nothing is lost and images come back by themselves when the storage answers again.
 
 // Which posts the website shows (the same rule version 1 used), newest first.
 export const LIVE_QUERY = { isPublished: true, isLiveInWeb: true, alreadyInWeb: { $ne: true } };
@@ -8,19 +17,28 @@ export const isLive = (p, now = Date.now()) => p && p.isPublished && p.isLiveInW
 
 const clean = (s) => String(s ?? '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ').trim();
 export const when = (v) => { const x = v && typeof v === 'object' && '$date' in v ? v.$date : v; const d = x ? new Date(x) : null; return d && !isNaN(d) ? d : null; };
+const url = (s) => { const u = clean(s); return /^https?:\/\/\S+$/i.test(u) ? u : ''; };
 
-function prose(text) {
-  const t = clean(text); if (!t) return '';
+// Plain text from the admin panel's form -> paragraphs and bullet lists: [{ p: '…' } | { ul: ['…'] }]
+export function blocks(text) {
+  const t = clean(text); if (!t) return [];
   const out = []; let list = [];
-  const flush = () => { if (list.length) { out.push(list.map((l) => '- ' + l).join('\n')); list = []; } };
+  const flush = () => { if (list.length) { out.push({ ul: list }); list = []; } };
   for (const raw of t.split('\n')) {
     const line = raw.trim();
     if (!line) { flush(); continue; }
     const m = line.match(/^[-•–*]\s*(.+)$/);
-    if (m) list.push(m[1].trim()); else { flush(); out.push(line.replace(/^(#+)/, '\\$1')); }
+    if (m) list.push(m[1].trim()); else { flush(); out.push({ p: line }); }
   }
   flush();
-  return out.join('\n\n');
+  return out;
+}
+
+export const blockText = (bs) => (bs || []).map((b) => b.p || (b.ul || []).join(' ')).join(' ');
+
+// All the words of a structured post (for reading time and search).
+export function postText(p) {
+  return [blockText(p.intro), ...(p.sections || []).map((s) => [s.heading, s.sub, blockText(s.blocks), blockText(s.after), s.caption?.text].join(' ')), p.wishes].join(' ');
 }
 
 function summary(text) {
@@ -29,70 +47,70 @@ function summary(text) {
   return s;
 }
 
-// Images live in the admin panel's storage. Only use the ones that actually load.
-const okCache = new Map();
-async function loads(url) {
-  if (!url || !/^https:\/\//.test(url)) return false;
-  const hit = okCache.get(url);
-  if (hit && Date.now() - hit.t < 30 * 60 * 1000) return hit.ok; // re-check images every 30 minutes
-  let ok = false;
-  try {
-    const r = await fetch(url, { method: 'HEAD', signal: AbortSignal.timeout(8000) });
-    ok = r.ok && /^image\//.test(r.headers.get('content-type') || 'image/');
-  } catch { ok = false; }
-  okCache.set(url, { ok, t: Date.now() });
-  return ok;
-}
-
+// A site photo for posts without a banner, and to show if the banner does not load.
 const FALLBACK = ['/images/solutions/land-solution.webp', '/images/farm/sprout.webp', '/images/farm/golden.webp', '/images/farm/ploughed.webp',
   '/images/solutions/farm-solution.webp', '/images/farm/stubble.webp', '/images/forest/forest.webp', '/images/farm/green.webp'];
-const pick = (slug) => FALLBACK[[...slug].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FALLBACK.length];
+export const fallbackCover = (slug) => FALLBACK[[...String(slug)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FALLBACK.length];
 
-export async function convert(p) {
+// Version 1 put section 2 and 5 images on the left, section 3's image full width under its text.
+const ARRANGE = { 1: 'side', 2: 'side-rev', 3: 'stack', 4: 'side', 5: 'side-rev' };
+
+export function convert(p) {
   const d = p.data || {};
   const slug = clean(p.blogSlug).toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
   const date = when(p.publishAt) || when(p.createdAt);
   if (!slug || !date) return null;
   const title = clean(d.blogTitle) || slug;
   const a = d.authorDetails || {};
-  const parts = [prose(d.introParagraph)];
-  let missing = 0;
+  const sections = [];
   for (let i = 1; i < 10; i++) {
     const s = d['section' + i]; if (!s) continue;
-    const img = clean(s.imageUrl);
-    const show = img && await loads(img);
-    if (img && !show) missing++;
-    parts.push([
-      clean(s.heading) ? '## ' + clean(s.heading) : '',
-      prose(s.paragraph),
-      show ? `![${clean(s.heading || title).replace(/[[\]]/g, '')}](${img})` + (clean(s.imageCaption) ? `\n*${clean(s.imageCaption)}*` : '') : '',
-    ].filter(Boolean).join('\n\n'));
+    const heading = clean(s.heading), img = url(s.imageUrl), cap = clean(s.imageCaption);
+    const sec = { heading, sub: '', blocks: blocks(s.paragraph), after: [], arrange: ARRANGE[i] || (i % 2 ? 'side' : 'side-rev') };
+    if (img) sec.media = { type: /\.(mp4|webm|mov)(\?|$)/i.test(img) ? 'video' : 'image', src: img, alt: heading || title };
+    if (cap) sec.caption = { text: cap, href: '' };
+    if (sec.heading || sec.blocks.length || sec.media) sections.push(sec);
   }
-  if (p.wishesText) parts.push('*' + clean(p.wishesText) + '*');
-  const links = (p.hyperLinks || []).map(clean).filter((l) => /^https?:\/\//.test(l));
-  if (links.length) parts.push('## References\n\n' + links.map((l) => `- <${l}>`).join('\n'));
-  const banner = clean(d.bannerImage);
-  const cover = banner && await loads(banner) ? banner : '';
-  const authorImage = clean(a.imageUrl) && await loads(clean(a.imageUrl)) ? clean(a.imageUrl) : '';
-  return {
+  const banner = url(d.bannerImage);
+  const post = {
     slug,
     title,
     date: date.toISOString().slice(0, 10),
     publishAt: date.toISOString(),
     author: clean(a.name) || 'Sensegrass',
     authorAbout: clean(a.paragraph),
-    authorLink: clean(a.linkedInUrl) || clean(a.websiteUrl),
-    authorImage,
+    authorLink: url(a.linkedInUrl),
+    authorWebsite: url(a.websiteUrl),
+    authorImage: url(a.imageUrl),
     category: 'Digital Agriculture',
     summary: summary(d.introParagraph),
-    cover: cover || pick(slug),
-    coverAlt: cover ? title : 'Sensegrass field imagery',
-    coverIsFallback: !cover,
+    cover: banner || fallbackCover(slug),
+    coverFallback: fallbackCover(slug),
+    coverAlt: title,
     externalUrl: '',
     hidden: false,
     source: 'admin',
-    body: parts.filter(Boolean).join('\n\n'),
-    _missingImages: missing + (banner && !cover ? 1 : 0),
+    layout: 'sections',
+    intro: blocks(d.introParagraph),
+    sections,
+    references: (p.hyperLinks || []).map(url).filter(Boolean),
+    wishes: clean(p.wishesText),
   };
+  post.words = postText(post).split(/\s+/).filter(Boolean).length;
+  return post;
 }
 
+// The parts of a post the blog list needs.
+export const listItem = (p) => ({
+  slug: p.slug, title: p.title, date: p.date, category: p.category, summary: p.summary,
+  cover: p.cover, coverFallback: p.coverFallback || '', coverAlt: p.coverAlt, externalUrl: p.externalUrl || '',
+  minutes: Math.max(1, Math.round((p.words || 0) / 220)),
+});
+
+// For a saved copy of posts: drop the authors' private details (emails) before it is stored in the code.
+export function publicCopy(p) {
+  const { data = {}, ...rest } = p;
+  const { email, authorDetails = {}, ...d } = data;
+  const { email: _e, phone: _p, ...author } = authorDetails;
+  return { ...rest, data: { ...d, authorDetails: author } };
+}
