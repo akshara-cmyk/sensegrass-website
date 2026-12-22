@@ -15,6 +15,13 @@
     "ctaButton": "Book a demo",
     "aboutAuthor": "About the author",
     "loading": "Loading the article…",
-    "notFound": "This article could not be found. It may have been moved or unpublished."
+    "notFound": "This article could not be found. It may have been moved or unpublished.",
+    "docLabel": "The full document",
+    "docEyebrow": "THE FULL RECAP",
+    "docPages": "pages",
+    "docPage": "Page",
+    "docZoom": "opens full size in a new tab",
+    "openPdf": "Open PDF",
+    "downloadPdf": "Download PDF"
   }
 }

@@ -5,13 +5,13 @@ import Nav from './Nav';
 import Footer from './Footer';
 import { Article, ArticleCta } from './BlogParts';
 import { LivePostList } from './BlogLive';
-import { readingMinutes } from '@/lib/blog-format';
+import { postMinutes } from '@/lib/blog-format';
 import './Blog.css';
 
 // Only what the list needs (no article text), so the page stays small.
 const listFields = (p) => ({
   slug: p.slug, title: p.title, date: p.date, category: p.category, summary: p.summary,
-  cover: p.cover, coverAlt: p.coverAlt, externalUrl: p.externalUrl, minutes: readingMinutes(p.body),
+  cover: p.cover, coverAlt: p.coverAlt, externalUrl: p.externalUrl, minutes: postMinutes(p),
 });
 
 export function BlogList({ posts, content }) {
@@ -44,7 +44,7 @@ export function BlogPost({ post, content }) {
     <div className="bl">
       <Nav active="blog" content={content.nav} />
       <main id="main" tabIndex={-1}>
-        <Article post={{ ...post, minutes: readingMinutes(post.body) }} c={c} />
+        <Article post={{ ...post, minutes: postMinutes(post) }} c={c} />
         <ArticleCta c={c} />
       </main>
       <Footer content={content.footer} />
