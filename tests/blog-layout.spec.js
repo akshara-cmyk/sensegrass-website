@@ -10,6 +10,8 @@ test('admin-panel article shows its pictures, captions and author when the image
   await page.route(S3, (route) => route.fulfill({ status: 200, contentType: 'image/webp', body: PNG }));
   await page.goto('/blog/sensegrass-blog-sep-2026/');
   await expect(page.locator('.bl-sec')).toHaveCount(5);
+  await expect(page.locator('.bl-sec-h')).toHaveCount(5);
+  await expect(page.locator('.bl-banner-t')).toContainText('Hotter');
   await expect(page.locator('.bl-fig img')).toHaveCount(5);
   await expect(page.locator('.bl-fig figcaption').first()).toContainText('Lindsey');
   await expect(page.locator('.bl-author')).toContainText('About the author');

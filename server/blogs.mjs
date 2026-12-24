@@ -52,9 +52,9 @@ const FALLBACK = ['/images/solutions/land-solution.webp', '/images/farm/sprout.w
   '/images/solutions/farm-solution.webp', '/images/farm/stubble.webp', '/images/forest/forest.webp', '/images/farm/green.webp'];
 export const fallbackCover = (slug) => FALLBACK[[...String(slug)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FALLBACK.length];
 
-// As in the admin panel's preview: every section is text (with its heading) beside its picture, and
-// sections 2 and 5 have the picture on the left.
-const ARRANGE = { 2: 'side-rev', 5: 'side-rev' };
+// The guest-post template (the admin panel's preview): sections 1, 2, 4 and 5 are text (with its heading) beside
+// the picture, which is on the left in 2 and 5; section 3 is full width with its picture large below the text.
+const ARRANGE = { 2: 'side-rev', 3: 'stack', 5: 'side-rev' };
 
 // The author's other links (website, portfolio, organisation page, academic profiles), whatever the form calls
 // them: every web address in the author's details other than LinkedIn and the photo. Each gets an icon by site.

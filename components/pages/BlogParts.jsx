@@ -122,7 +122,7 @@ function Sections({ post, c }) {
       <Blocks items={post.intro} className="bl-lead" />
       {(post.sections || []).map((s, i) => (
         <section key={i} className={`bl-sec bl-sec--${s.arrange || 'side'}`}>
-          {s.heading && !s.headingInText ? <h2 className="bl-sec-h">{s.heading}</h2> : null}
+          {s.heading && (!s.headingInText || s.arrange === 'stack') ? <h2 className="bl-sec-h">{s.heading}</h2> : null}
           {s.arrange === 'stack' ? (
             <>
               {s.sub ? <h3 className="bl-sec-sub">{s.sub}</h3> : null}
@@ -158,21 +158,39 @@ function Sections({ post, c }) {
 export function Article({ post, c }) {
   return (
     <article>
-      <header className="bl-phero">
-        <div className="sg-wrap bl-narrow">
-          <a className="bl-back" href="/blog/">← {c.back}</a>
-          {post.category ? <div className="bl-cat">{post.category}</div> : null}
-          <h1 className="bl-ptitle">{post.title}</h1>
-          <div className="bl-pmeta">
-            <span>{c.by} {post.author}</span>
-            <span aria-hidden="true">·</span>
-            <time dateTime={post.date}>{formatDate(post.date)}</time>
-            <span aria-hidden="true">·</span>
-            <span>{post.minutes} {c.minRead}</span>
+      {post.pdfPages && post.pdfPages.length ? (
+        <>
+          <header className="bl-phero">
+            <div className="sg-wrap bl-narrow">
+              <a className="bl-back" href="/blog/">← {c.back}</a>
+              {post.category ? <div className="bl-cat">{post.category}</div> : null}
+              <h1 className="bl-ptitle">{post.title}</h1>
+              <div className="bl-pmeta">
+                <span>{c.by} {post.author}</span>
+                <span aria-hidden="true">·</span>
+                <time dateTime={post.date}>{formatDate(post.date)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{post.minutes} {c.minRead}</span>
+              </div>
+            </div>
+          </header>
+          {post.cover ? <div className="sg-wrap bl-cover"><img src={post.cover} alt={post.coverAlt || ''} /></div> : null}
+        </>
+      ) : (
+        // The guest-post template: the banner with the title across its foot, then the date.
+        <header className="bl-thero">
+          <div className="sg-wrap bl-mid">
+            <a className="bl-back" href="/blog/">← {c.back}</a>
+            {post.cover ? (
+              <div className="bl-banner">
+                <Img src={post.cover} fallback={post.coverFallback} alt={post.coverAlt || ''} />
+                <h1 className="bl-banner-t">{post.title}</h1>
+              </div>
+            ) : <h1 className="bl-ptitle">{post.title}</h1>}
+            <time className="bl-tdate" dateTime={post.date}>{formatDate(post.date)}</time>
           </div>
-        </div>
-      </header>
-      {post.cover ? <div className="sg-wrap bl-cover"><Img src={post.cover} fallback={post.coverFallback} alt={post.coverAlt || ''} /></div> : null}
+        </header>
+      )}
       {post.layout === 'sections' ? <Sections post={post} c={c} /> : (
         <>
           {post.html && post.html.trim() ? (
