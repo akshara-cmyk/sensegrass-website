@@ -35,6 +35,7 @@
       "already": "You’re already subscribed. Thank you!",
       "invalid": "Please enter a valid email address",
       "failed": "Subscribing isn’t available right now. Please try again later."
-    }
+    },
+    "email": "founders@sensegrass.com"
   }
 }

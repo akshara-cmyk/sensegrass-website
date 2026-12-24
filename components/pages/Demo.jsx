@@ -45,7 +45,8 @@ class Component extends React.Component {
   _rv() {
     return {
       sent: this.state.sent, notSent: !this.state.sent, submit: this._submit, sending: this.state.sending, error: this.state.error,
-      steps: this.props.content.data.steps
+      steps: this.props.content.data.steps,
+      offices: this.props.content.data.offices || []
     };
   }
   renderVals() { return Object.assign(this._rv(), { rootRef: (n) => { this._root = n; } }); }
@@ -157,6 +158,25 @@ class Component extends React.Component {
                   {c.form.investor}{" "}
                   <a href="/investors/" style={css("font-weight: 600; color: #102D27")}>{c.form.requestTheDeck}</a>
                 </p>
+                {c.form.email ? (
+                  <div className="sg-contact">
+                    <h2 className="sg-label sg-contact-k">
+                      <span aria-hidden="true"></span>
+                      {c.form.contactUs}
+                    </h2>
+                    <p className="sg-contact-mail">{c.form.emailLabel}: <a href={`mailto:${c.form.email}`}>{c.form.email}</a></p>
+                    {v.offices.length ? (
+                      <>
+                        <h3 className="sg-contact-sub">{c.form.wherePresent}</h3>
+                        <ul className="sg-offices">
+                          {v.offices.map((o) => (
+                            <li key={o.country}><span>{o.country}</span>{o.city ? <span className="sg-office-city">{o.city}</span> : null}{o.address ? <span className="sg-office-addr">{o.address}</span> : null}</li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
+                  </div>
+                ) : null}
               </aside>
             </div>
           </div>
