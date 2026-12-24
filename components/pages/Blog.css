@@ -59,14 +59,19 @@
 .bl-cat+.bl-ptitle{margin-top:10px}
 /* About the author (version 1 layout: heading, photo, name with LinkedIn, note) */
 .bl-author{margin:0 0 96px;padding:32px;border-radius:4px;background:#FAF9F4;border:1px solid rgba(16,45,39,.08)}
-.bl-author-k{margin:0 0 20px;font-family:var(--f-bc),sans-serif;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#566E70}
+.bl-author-k{margin:0 0 24px;text-align:center;font-family:var(--f-bc),sans-serif;font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#566E70}
 .bl-author-row{display:flex;gap:28px;align-items:flex-start}
 .bl-author-img,.bl-author-ph{width:112px;height:112px;border-radius:50%;object-fit:cover;flex:none;background:#E6E3D8}
 .bl-author-ph{display:flex;align-items:center;justify-content:center;font-family:var(--f-bc),sans-serif;font-size:36px;font-weight:500;color:#102D27;background:#C3D9A5}
 .bl-author-n{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-family:var(--f-bc),sans-serif;font-size:24px;font-weight:500;color:#102D27}
 .bl-author-li{display:inline-flex;color:#0A66C2}
 .bl-author-li:hover{color:#102D27}
-.bl-author-web{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#566E70;text-underline-offset:3px}
+.bl-author-ic{display:inline-flex;align-items:center;justify-content:center;color:#3D5E58}
+.bl-author-ic:hover{color:#102D27}
+.bl-author-badge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:4px;background:currentColor;font:700 10px/1 var(--f-bc),sans-serif}
+.bl-author-badge{color:#fff;background:#3D5E58}
+.bl-author-mail{display:inline-block;margin-top:4px;font-size:14px;color:#566E70;text-decoration:none}
+.bl-author-mail:hover{text-decoration:underline;text-underline-offset:3px}
 .bl-author p{margin:10px 0 0;font-size:16px;line-height:1.65;color:#3E5754}
 
 /* Version 1 article layout: sections of text beside a picture with its caption */
@@ -80,6 +85,8 @@
 .bl-sec-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
 .bl-sec--side-rev .bl-sec-row>.bl-fig{order:-1}
 .bl-sec-row:not(:has(.bl-fig)){grid-template-columns:minmax(0,1fr);max-width:800px}
+.bl-sec-text .bl-sec-h{margin-bottom:16px;font-size:30px}
+.bl-sec-row{align-items:start}
 .bl-sec-text{font-size:18px;line-height:1.75;color:#24413C}
 .bl-sec-text p{margin:0 0 1.1em}
 .bl-sec-text p:last-child{margin-bottom:0}

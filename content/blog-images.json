@@ -1,0 +1,43 @@
+{
+ "sensegrass-blog-november-2025": {
+  "3": {
+   "mode": "replace",
+   "src": "/images/blog/sensegrass-blog-november-2025/s3.webp",
+   "caption": {
+    "label": "",
+    "text": "Photo: Anurag Gautam on Unsplash",
+    "href": "https://unsplash.com/photos/wE3JiWG54G0"
+   }
+  },
+  "4": {
+   "mode": "replace",
+   "src": "/images/blog/sensegrass-blog-november-2025/s4.webp",
+   "caption": {
+    "label": "",
+    "text": "Photo: EqualStock on Unsplash",
+    "href": "https://unsplash.com/photos/71L0v2kw424"
+   }
+  },
+  "5": {
+   "mode": "replace",
+   "src": "/images/blog/sensegrass-blog-november-2025/s5.webp",
+   "caption": {
+    "label": "",
+    "text": "Photo: Deepak kumar on Unsplash",
+    "href": "https://unsplash.com/photos/j865ifqIWeo"
+   }
+  }
+ },
+ "sensegrass-blog-sep-2026": {
+  "1": {
+   "mode": "fallback",
+   "src": "/images/blog/sensegrass-blog-sep-2026/s1.webp",
+   "alt": "Bar chart of yearly global surface temperature compared with the 20th-century average",
+   "caption": {
+    "label": "",
+    "text": "Lindsey, R., & Dahlman, L. (2025, May 29). Climate change: global temperature. NOAA Climate.gov",
+    "href": "https://www.climate.gov/news-features/understanding-climate/climate-change-global-temperature"
+   }
+  }
+ }
+}

@@ -52,8 +52,27 @@ const FALLBACK = ['/images/solutions/land-solution.webp', '/images/farm/sprout.w
   '/images/solutions/farm-solution.webp', '/images/farm/stubble.webp', '/images/forest/forest.webp', '/images/farm/green.webp'];
 export const fallbackCover = (slug) => FALLBACK[[...String(slug)].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % FALLBACK.length];
 
-// Version 1 put section 2 and 5 images on the left, section 3's image full width under its text.
-const ARRANGE = { 1: 'side', 2: 'side-rev', 3: 'stack', 4: 'side', 5: 'side-rev' };
+// As in the admin panel's preview: every section is text (with its heading) beside its picture, and
+// sections 2 and 5 have the picture on the left.
+const ARRANGE = { 2: 'side-rev', 5: 'side-rev' };
+
+// The author's other links (website, portfolio, organisation page, academic profiles), whatever the form calls
+// them: every web address in the author's details other than LinkedIn and the photo. Each gets an icon by site.
+const KIND = [[/linkedin\./i, 'linkedin'], [/scholar\.google\./i, 'scholar'], [/researchgate\./i, 'researchgate'], [/orcid\.org/i, 'orcid'],
+  [/github\.com/i, 'github'], [/(twitter|x)\.com/i, 'x'], [/academia\.edu/i, 'academia']];
+export const linkKind = (u) => (KIND.find(([re]) => re.test(u)) || [null, 'web'])[1];
+function authorLinks(a) {
+  const seen = new Set([url(a.linkedInUrl), url(a.imageUrl)]);
+  const out = [];
+  const add = (v) => {
+    if (Array.isArray(v)) return v.forEach(add);
+    if (v && typeof v === 'object') return add(v.url || v.link || v.href || v.value);
+    const u = url(v);
+    if (u && !seen.has(u) && !/\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(u)) { seen.add(u); out.push({ url: u, kind: linkKind(u) }); }
+  };
+  for (const [k, v] of Object.entries(a)) if (!/^(imageUrl|linkedInUrl|email|name|paragraph)$/.test(k)) add(v);
+  return out;
+}
 
 export function convert(p) {
   const d = p.data || {};
@@ -66,7 +85,7 @@ export function convert(p) {
   for (let i = 1; i < 10; i++) {
     const s = d['section' + i]; if (!s) continue;
     const heading = clean(s.heading), img = url(s.imageUrl), cap = clean(s.imageCaption);
-    const sec = { heading, sub: '', blocks: blocks(s.paragraph), after: [], arrange: ARRANGE[i] || (i % 2 ? 'side' : 'side-rev') };
+    const sec = { n: i, heading, headingInText: true, sub: '', blocks: blocks(s.paragraph), after: [], arrange: ARRANGE[i] || 'side' };
     if (img) sec.media = { type: /\.(mp4|webm|mov)(\?|$)/i.test(img) ? 'video' : 'image', src: img, alt: heading || title };
     if (cap) sec.caption = { text: cap, href: '' };
     if (sec.heading || sec.blocks.length || sec.media) sections.push(sec);
@@ -80,7 +99,9 @@ export function convert(p) {
     author: clean(a.name) || 'Sensegrass',
     authorAbout: clean(a.paragraph),
     authorLink: url(a.linkedInUrl),
-    authorWebsite: url(a.websiteUrl),
+    authorWebsite: '',
+    authorLinks: authorLinks(a),
+    authorEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(a.email)) ? clean(a.email) : '',
     authorImage: url(a.imageUrl),
     category: 'Digital Agriculture',
     summary: summary(d.introParagraph),
@@ -107,10 +128,11 @@ export const listItem = (p) => ({
   minutes: Math.max(1, Math.round((p.words || 0) / 220)),
 });
 
-// For a saved copy of posts: drop the authors' private details (emails) before it is stored in the code.
+// For a saved copy of posts: keep what the article shows (the author's email is shown under their name, as
+// in version 1 and the admin panel's preview); drop anything else private, such as a phone number.
 export function publicCopy(p) {
   const { data = {}, ...rest } = p;
-  const { email, authorDetails = {}, ...d } = data;
-  const { email: _e, phone: _p, ...author } = authorDetails;
+  const d = { ...data }; delete d.email; // the submitter's contact address, not the author box
+  const author = { ...(data.authorDetails || {}) }; delete author.phone;
   return { ...rest, data: { ...d, authorDetails: author } };
 }

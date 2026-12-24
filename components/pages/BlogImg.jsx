@@ -20,21 +20,26 @@ export function Img({ src, fallback, alt = '', className, loading, width, height
   return <img ref={ref} src={state.src} alt={alt} className={className} loading={loading} width={width} height={height} onError={fail} />;
 }
 
-// An image or video with its caption. Renders nothing when the image does not load.
+// An image or video with its caption. If the image does not load, its replacement (media.fallback, with its
+// own caption) is shown; if there is none or it fails too, the figure renders nothing.
 export function Figure({ media, caption, wide }) {
-  const [gone, setGone] = React.useState(false);
-  if (!media || !media.src || gone) return null;
-  const cap = caption && (caption.label || caption.text) ? (
+  const [stage, setStage] = React.useState(0); // 0 original, 1 replacement, 2 nothing
+  if (!media || !media.src || stage === 2) return null;
+  const fb = media.fallback && media.fallback.src ? media.fallback : null;
+  const showing = stage === 1 && fb ? fb : media;
+  const cap0 = stage === 1 && fb ? fb.caption : caption;
+  const failed = () => setStage((s) => (s === 0 && fb ? 1 : 2));
+  const cap = cap0 && (cap0.label || cap0.text) ? (
     <figcaption>
-      {caption.label ? <span className="bl-cap-k">{caption.label} </span> : null}
-      {caption.href ? <a href={caption.href} target="_blank" rel="noopener noreferrer">{caption.text || caption.href}</a> : caption.text}
+      {cap0.label ? <span className="bl-cap-k">{cap0.label} </span> : null}
+      {cap0.href ? <a href={cap0.href} target="_blank" rel="noopener noreferrer">{cap0.text || cap0.href}</a> : cap0.text}
     </figcaption>
   ) : null;
   return (
     <figure className={'bl-fig' + (wide ? ' bl-fig--wide' : '')}>
-      {media.type === 'video'
-        ? <video controls preload="metadata" playsInline src={media.src} onError={() => setGone(true)} />
-        : <FigImg src={media.src} alt={media.alt || ''} onGone={() => setGone(true)} />}
+      {showing.type === 'video'
+        ? <video controls preload="metadata" playsInline src={showing.src} onError={failed} />
+        : <FigImg key={showing.src} src={showing.src} alt={showing.alt || ''} onGone={failed} />}
       {cap}
     </figure>
   );

@@ -22,7 +22,9 @@ test('admin-panel article stays readable when the image storage is down', async 
   await page.goto('/blog/sensegrass-blog-sep-2026/');
   await expect(page.locator('.bl-sec')).toHaveCount(5);
   for (let i = 0; i < 12; i++) { await page.mouse.wheel(0, 900); await page.waitForTimeout(120); } // pictures load as they come into view
-  await expect(page.locator('.bl-fig')).toHaveCount(0);
+  // Section 1 has a replacement picture (content/blog-images.json), shown only while the original fails.
+  await expect(page.locator('.bl-fig')).toHaveCount(1);
+  await expect(page.locator('.bl-fig figcaption')).toContainText('NOAA Climate.gov');
   await expect(page.locator('.bl-author-ph')).toBeVisible();
   await expect(page.locator('.bl-author')).toContainText('Hayden');
 });

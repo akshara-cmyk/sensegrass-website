@@ -73,9 +73,25 @@ const LinkedInIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
 );
 
-// "About the author", as in version 1: photo, name with LinkedIn, and their note.
+const ICON_PATHS = {
+  web: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4.1c.8 1.2 1.5 2.5 1.9 3.9h-3.8c.4-1.4 1.1-2.7 1.9-3.9zM4.3 14a8 8 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 11.9c-.8-1.2-1.5-2.5-1.9-3.9h3.8c-.4 1.4-1.1 2.7-1.9 3.9zm2.3-5.9H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8 8 0 0 1 0 4h-3.3z',
+  scholar: 'M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2v4.3C6 18.4 8.7 20 12 20s6-1.6 6-3.5v-4.3l-6 3.3-6-3.3z',
+  github: 'M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.9 1.3 3.6 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z',
+  x: 'M18.2 2H21l-6.5 7.4L22 22h-6l-4.7-6.1L5.9 22H3l7-8L2.5 2h6.1l4.2 5.6L18.2 2zm-1 18h1.7L7.4 3.9H5.6L17.2 20z',
+};
+const LINK_LABEL = { web: 'Website', scholar: 'Google Scholar', researchgate: 'ResearchGate', orcid: 'ORCID', github: 'GitHub', x: 'X (Twitter)', academia: 'Academia.edu', linkedin: 'LinkedIn' };
+function LinkIcon({ kind }) {
+  if (kind === 'researchgate' || kind === 'orcid') return <span className="bl-author-badge" aria-hidden="true">{kind === 'orcid' ? 'iD' : 'RG'}</span>;
+  const d = ICON_PATHS[kind === 'academia' ? 'scholar' : kind] || ICON_PATHS.web;
+  return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d={d} /></svg>;
+}
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+
+// "About the author", as in the admin panel's preview: photo, name with LinkedIn and their other links as
+// icons, their email, and their note.
 function Author({ post, c }) {
-  if (!post.authorAbout && !post.authorImage) return null;
+  if (!post.authorAbout && !post.authorImage && !post.authorEmail) return null;
+  const links = post.authorLinks || (post.authorWebsite ? [{ url: post.authorWebsite, kind: 'web' }] : []);
   return (
     <aside className="bl-author" aria-label={c.aboutAuthor}>
       <h2 className="bl-author-k">{c.aboutAuthor}</h2>
@@ -84,9 +100,12 @@ function Author({ post, c }) {
         <div>
           <div className="bl-author-n">
             <span>{post.author}</span>
-            {post.authorLink ? <a className="bl-author-li" href={post.authorLink} target="_blank" rel="noopener noreferrer" aria-label={`${post.author}: ${c.linkedIn || 'LinkedIn'}`}><LinkedInIcon /></a> : null}
-            {post.authorWebsite ? <a className="bl-author-web" href={post.authorWebsite} target="_blank" rel="noopener noreferrer">{c.website || 'Website'}</a> : null}
+            {post.authorLink ? <a className="bl-author-li" href={post.authorLink} target="_blank" rel="noopener noreferrer" aria-label={`${post.author}: ${c.linkedIn || 'LinkedIn'}`} title="LinkedIn"><LinkedInIcon /></a> : null}
+            {links.map((l) => (
+              <a key={l.url} className="bl-author-ic" href={l.url} target="_blank" rel="noopener noreferrer" aria-label={`${post.author}: ${LINK_LABEL[l.kind] || hostOf(l.url)}`} title={l.kind === 'web' ? hostOf(l.url) : LINK_LABEL[l.kind]}><LinkIcon kind={l.kind} /></a>
+            ))}
           </div>
+          {post.authorEmail ? <a className="bl-author-mail" href={`mailto:${post.authorEmail}`}>{post.authorEmail}</a> : null}
           {post.authorAbout ? <p>{post.authorAbout}</p> : null}
           {post.authorAboutExtra ? <p>{post.authorAboutExtra}</p> : null}
         </div>
@@ -103,7 +122,7 @@ function Sections({ post, c }) {
       <Blocks items={post.intro} className="bl-lead" />
       {(post.sections || []).map((s, i) => (
         <section key={i} className={`bl-sec bl-sec--${s.arrange || 'side'}`}>
-          {s.heading ? <h2 className="bl-sec-h">{s.heading}</h2> : null}
+          {s.heading && !s.headingInText ? <h2 className="bl-sec-h">{s.heading}</h2> : null}
           {s.arrange === 'stack' ? (
             <>
               {s.sub ? <h3 className="bl-sec-sub">{s.sub}</h3> : null}
@@ -113,6 +132,7 @@ function Sections({ post, c }) {
           ) : (
             <div className="bl-sec-row">
               <div className="bl-sec-text">
+                {s.heading && s.headingInText ? <h2 className="bl-sec-h">{s.heading}</h2> : null}
                 {s.sub ? <h3 className="bl-sec-sub">{s.sub}</h3> : null}
                 <Blocks items={s.blocks} />
               </div>
