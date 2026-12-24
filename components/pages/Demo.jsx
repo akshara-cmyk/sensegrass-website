@@ -170,7 +170,7 @@ class Component extends React.Component {
                         <h3 className="sg-contact-sub">{c.form.wherePresent}</h3>
                         <ul className="sg-offices">
                           {v.offices.map((o) => (
-                            <li key={o.country}><span>{o.country}</span>{o.city ? <span className="sg-office-city">{o.city}</span> : null}{o.address ? <span className="sg-office-addr">{o.address}</span> : null}</li>
+                            <li key={o.country}><span>{o.country}</span>{o.city ? <span className="sg-office-city"><span className="sg-sr">, </span>{o.city}</span> : null}{o.address ? <span className="sg-office-addr"><span className="sg-sr">, </span>{o.address}</span> : null}</li>
                           ))}
                         </ul>
                       </>

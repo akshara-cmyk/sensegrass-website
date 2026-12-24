@@ -31,3 +31,4 @@ h1,h2{text-transform:uppercase;font-weight:300 !important;letter-spacing:0.005em
 .sg-offices li{display:flex;flex-direction:column;font-family:var(--f-bc),sans-serif;font-size:17px;font-weight:500;color:#102D27}
 .sg-office-city{font-family:inherit;font-size:13.5px;font-weight:400;color:#566E70}
 .sg-office-addr{font-size:13px;font-weight:400;color:#566E70}
+.sg-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
