@@ -17,7 +17,7 @@
 # forms answer "temporarily unavailable".
 
 # 1) Build the static site into /app/out
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -27,13 +27,13 @@ RUN --mount=type=secret,id=mongodb_uri npm run build
 RUN mkdir -p /app/envfiles && for f in .env .env.local .env.production; do [ -f "$f" ] && cp "$f" /app/envfiles/ || true; done
 
 # 2) Install the form receiver's one dependency
-FROM node:20-alpine AS api
+FROM node:22-alpine AS api
 WORKDIR /srv/api
 COPY server/package.json ./
 RUN npm install --omit=dev --no-audit --no-fund
 
 # 3) Serve the site with nginx and run the form receiver next to it
-FROM node:20-alpine
+FROM node:22-alpine
 RUN apk add --no-cache nginx && mkdir -p /run/nginx && rm -f /etc/nginx/http.d/default.conf
 COPY nginx.conf /etc/nginx/http.d/sensegrass.conf
 COPY --from=build /app/out /usr/share/nginx/html

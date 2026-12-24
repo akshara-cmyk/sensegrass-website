@@ -174,12 +174,67 @@ export function Article({ post, c }) {
       </header>
       {post.cover ? <div className="sg-wrap bl-cover"><Img src={post.cover} fallback={post.coverFallback} alt={post.coverAlt || ''} /></div> : null}
       {post.layout === 'sections' ? <Sections post={post} c={c} /> : (
-        <div className="sg-wrap bl-narrow">
-          <div className="bl-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
-          <Author post={post} c={c} />
-        </div>
+        <>
+          {post.html && post.html.trim() ? (
+            <div className="sg-wrap bl-narrow">
+              <div className="bl-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+            </div>
+          ) : null}
+          <PdfDocument post={post} c={c} />
+          <div className="sg-wrap bl-narrow">
+            <Author post={post} c={c} />
+          </div>
+        </>
       )}
     </article>
+  );
+}
+
+// A designed PDF attached to a post, shown as its pages in the site's style, with Open and Download buttons.
+// Each page opens full size (pinch-zoom on phones), so the small print stays readable.
+export function PdfDocument({ post, c }) {
+  const pages = post.pdfPages || [];
+  if (!pages.length && !post.pdf) return null;
+  const n = pages.length;
+  const pad = (x) => String(x).padStart(2, '0');
+  const file = post.pdf ? encodeURI(post.pdf) : '';
+  const fileName = `${(post.title || 'document').replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')}.pdf`;
+  return (
+    <section className="sg-wrap bl-docwrap" aria-label={c.docLabel}>
+      <div className="bl-doc-bar">
+        <div>
+          <div className="bl-doc-k">{c.docEyebrow}</div>
+          <div className="bl-doc-n">{n ? `${n} ${c.docPages} · PDF` : 'PDF'}</div>
+        </div>
+        {file ? (
+          <div className="bl-doc-actions">
+            <a className="bl-btn bl-btn-ghost" href={file} target="_blank" rel="noopener">{c.openPdf} ↗</a>
+            <a className="bl-btn bl-btn-light" href={file} download={fileName}>{c.downloadPdf} ↓</a>
+          </div>
+        ) : null}
+      </div>
+      {n ? (
+        <ol className="bl-doc-pages">
+          {pages.map((pg, i) => (
+            <li key={pg.src}>
+              <a className="bl-doc-page" href={pg.src} target="_blank" rel="noopener">
+                <img
+                  src={pg.sm || pg.src}
+                  srcSet={pg.sm ? `${pg.sm} 800w, ${pg.src} 1600w` : undefined}
+                  sizes="(max-width: 1000px) 100vw, 920px"
+                  width={pg.width || undefined}
+                  height={pg.height || undefined}
+                  alt={pg.alt || `${c.docPage} ${i + 1}`}
+                  loading={i ? 'lazy' : undefined}
+                />
+                <span className="bl-sr"> ({c.docZoom})</span>
+              </a>
+              <div className="bl-doc-num" aria-hidden="true">{c.docPage} {pad(i + 1)} / {pad(n)}</div>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </section>
   );
 }
 

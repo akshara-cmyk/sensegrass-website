@@ -35,3 +35,11 @@ test('version 1 built-in article keeps its pictures beside the text', async ({ p
   await expect(page.locator('.bl-fig img')).toHaveCount(5);
   await expect(page.locator('.bl-author-img')).toBeVisible();
 });
+
+test('PDF post (2026 Recap) shows its pages with Open and Download buttons', async ({ page }) => {
+  await page.goto('/blog/sensegrass-2026-recap/');
+  await expect(page.locator('h1')).toContainText('2026 Recap');
+  await expect(page.locator('.bl-doc-page img')).toHaveCount(3);
+  await expect(page.getByRole('link', { name: /Download PDF/ })).toHaveAttribute('href', /SG%202026%20Recap\.pdf$/);
+  await expect(page.locator('.bl-sec')).toHaveCount(0);
+});

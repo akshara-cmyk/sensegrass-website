@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Saves website form entries and serves the live blog from the Sensegrass database (see api.mjs).",
   "dependencies": {
-    "mongodb": "^7.10.1"
+    "mongodb": "^8.0.0"
   }
 }

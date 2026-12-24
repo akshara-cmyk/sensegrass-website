@@ -5,7 +5,7 @@ import Nav from './Nav';
 import Footer from './Footer';
 import { Article, ArticleCta } from './BlogParts';
 import { LivePostList } from './BlogLive';
-import { postMinutes } from '@/lib/blog';
+import { postMinutes } from '@/lib/blog-format';
 import './Blog.css';
 
 // Only what the list needs (no article text), so the page stays small.

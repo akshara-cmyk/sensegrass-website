@@ -18,6 +18,13 @@
     "notFound": "This article could not be found. It may have been moved or unpublished.",
     "references": "References",
     "linkedIn": "LinkedIn profile",
-    "website": "Website"
+    "website": "Website",
+    "docLabel": "The full document",
+    "docEyebrow": "THE FULL RECAP",
+    "docPages": "pages",
+    "docPage": "Page",
+    "docZoom": "opens full size in a new tab",
+    "openPdf": "Open PDF",
+    "downloadPdf": "Download PDF"
   }
 }
