@@ -112,3 +112,10 @@ test('live blog: lists published posts newest first and serves one post with its
     assert.equal((await fetch(base + '/api/blogs/future-post')).status, 404);
   } finally { server.close(); }
 });
+
+test('health check reports whether the database is set up', async () => {
+  const run = async (getDb) => { const { server, base } = await serve(getDb); try { return await (await fetch(base + '/api/health?db=1')).json(); } finally { server.close(); } };
+  assert.deepEqual(await run(async () => ({ command: async () => ({ ok: 1 }) })), { ok: true, database: 'connected' });
+  assert.deepEqual(await run(async () => { throw new Error('MONGODB_URI is not set'); }), { ok: true, database: 'not configured' });
+  assert.deepEqual(await run(async () => { throw new Error('connect ECONNREFUSED'); }), { ok: true, database: 'unreachable' });
+});

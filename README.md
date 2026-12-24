@@ -39,24 +39,31 @@ Requires Node 18.18 or newer.
 
 ## Hosting (Docker on AWS)
 
-The database is **not** inside the container. The site connects to the existing Sensegrass database (the same one version 1 and the admin panel use), and the connection is set up in the code, as in version 1: the code reads the database address from a `.env` file in the project folder.
+The database is **not** inside the container. The site connects to the existing Sensegrass database (the same one version 1 and the admin panel use). The forms (Book a demo, Run a pilot, investor deck, newsletter) save to it and the blog reads new posts from it, exactly as in version 1.
 
-1. In the project folder on the server, create a file named `.env` (it is ignored by git, so it is never committed) with one line:
+### Database connection: the same `.env` as version 1
+
+Version 1 read the database address from the `.env` file in the project folder (`NEXT_PUBLIC_MONGODB_URI=...`). In version 1 that file was committed to GitHub; here it is **not** (`.gitignore` excludes it), because a repository is not a safe place for the database password.
+
+On the server, once:
+
+1. Put the `.env` file in the project folder, next to `Dockerfile`. Version 1's `.env` works as it is, or write one line:
    ```
    MONGODB_URI=mongodb+srv://user:password@cluster.example.net/database
    ```
-   Version 1's `.env` works as it is: its `NEXT_PUBLIC_MONGODB_URI` line is accepted too.
+   `git pull` never touches this file, so it stays for every later deploy.
 2. Build and run:
    ```bash
    docker build -t sensegrass-website .
    docker run -d -p 80:80 --restart unless-stopped sensegrass-website
    ```
+3. Check: open `https://sensegrass.com/api/health?db=1`. It should say `"database":"connected"`. `"not configured"` means the `.env` was not found when building; `"unreachable"` means the address is wrong or the database does not accept connections from the server.
 
-The image contains the static site (nginx) and a small Node server (`server/api.mjs`) for the forms and the live blog. nginx serves the pages and passes `/api/*` to it. The address is used only on the server: during the build to create pages for the posts published so far, and while running to save form entries and show new posts. It never reaches the browser (in the new code it is read by `server/dburl.mjs` only).
+Alternatives that keep the password out of the image: `docker run -e MONGODB_URI=… …` (takes priority over `.env`), and `docker build --secret id=mongodb_uri,env=MONGODB_URI …` for the build step. The address is used only on the server; it never reaches the browser (the new code reads it in `server/dburl.mjs` only).
 
-With the `.env` file the address ends up inside the image, as with version 1. To keep it out of the image instead, leave out the `.env` file and pass it from the hosting's secret settings: `docker build --secret id=mongodb_uri,env=MONGODB_URI …` and `docker run -e MONGODB_URI=… …`. An address given this way takes priority over the `.env` file.
+Without an address the site still runs, but the forms answer *temporarily unavailable* and the blog shows only the posts built into it.
 
-Without an address the site still runs: the blog shows only the posts built into it, and the forms answer *temporarily unavailable*.
+The image contains the static site (nginx) and a small Node server (`server/api.mjs`) for the forms and the live blog. nginx serves the pages and passes `/api/*` to it. Node 22.24 or newer (the database library needs it); the image uses `node:22-alpine`.
 
 ## Forms
 
@@ -65,7 +72,7 @@ Without an address the site still runs: the blog shows only the posts built into
 - the extra answers (industry, solution, investor stage, the product page the visitor came from) are written at the top of `message`;
 - as in version 1, the same email address can send one request per 24 hours.
 
-`/api/subscribe-email` (collection **`subscribeemails`**) is kept from version 1 for a newsletter sign-up, if one is added. Both endpoints ignore entries that fill in the hidden spam-trap field and accept a few requests per minute per visitor.
+*Join our newsletter* in the footer (every page) posts to `/api/subscribe-email`, which saves the email in the **`subscribeemails`** collection with source `website_footer`, as in version 1; an address already subscribed is told so. Wording in `content/footer.json` (`newsletter`). Both endpoints ignore entries that fill in the hidden spam-trap field and accept a few requests per minute per visitor.
 
 ## Blog posts
 

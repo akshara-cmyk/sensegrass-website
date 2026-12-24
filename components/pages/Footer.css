@@ -1,2 +1,17 @@
 body{margin:0}
 @media (max-width:600px){.sg-foot-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:28px 24px !important}}
+.sg-news{margin-top:28px}
+.sg-news-h{margin:0 0 6px;font-family:var(--f-bc),sans-serif;font-size:15px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#B7C8A7}
+.sg-news-p{margin:0 0 12px;font-size:13.5px;line-height:1.55}
+.sg-news-row{display:flex;gap:8px}
+.sg-news-row input{flex:1;min-width:0;height:40px;padding:0 12px;border:1px solid rgba(250,248,241,.22);border-radius:3px;background:rgba(250,248,241,.06);color:#FAF8F1;font:inherit;font-size:14px}
+.sg-news-row input::placeholder{color:rgba(250,248,241,.45)}
+.sg-news-row input:focus-visible{outline:2px solid #C3D9A5;outline-offset:1px}
+.sg-news-row button{height:40px;padding:0 16px;border:0;border-radius:3px;background:#C3D9A5;color:#0B211C;font-family:var(--f-bc),sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.sg-news-row button:hover{background:#D5E6BC}
+.sg-news-row button:disabled{opacity:.6;cursor:default}
+.sg-news-row button:focus-visible{outline:2px solid #FAF8F1;outline-offset:2px}
+.sg-news-msg{min-height:1.4em;margin:8px 0 0;font-size:13px}
+.sg-news-msg.is-success{color:#C3D9A5}
+.sg-news-msg.is-error{color:#F2B8A9}
+.sg-news-sr,.sg-news-trap{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}

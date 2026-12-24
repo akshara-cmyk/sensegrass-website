@@ -23,6 +23,18 @@
     "investors": "Investors",
     "logIn": "Log in",
     "sensegrass": "© Sensegrass",
-    "makingEnvironmentalIntelligenceA": "Making environmental intelligence actionable"
+    "makingEnvironmentalIntelligenceA": "Making environmental intelligence actionable",
+    "newsletter": {
+      "title": "Join our newsletter",
+      "text": "Sign up to our mailing list below and be the first to know about new updates. We promise we won’t spam your inbox.",
+      "label": "Your email address",
+      "placeholder": "Your email address",
+      "button": "Subscribe",
+      "sending": "Subscribing…",
+      "success": "Successfully subscribed to our newsletter!",
+      "already": "You’re already subscribed. Thank you!",
+      "invalid": "Please enter a valid email address",
+      "failed": "Subscribing isn’t available right now. Please try again later."
+    }
   }
 }

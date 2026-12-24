@@ -3,6 +3,7 @@
 import React from 'react';
 import { css, words, wordCount, maskWords } from '@/lib/dc';
 
+import Newsletter from './Newsletter';
 import './Footer.css';
 
 class Component extends React.Component { renderVals() { return {}; }
@@ -20,6 +21,7 @@ class Component extends React.Component { renderVals() { return {}; }
                 <span><span style={css("font-weight: 600")}>{c.footer.sense}</span><span style={css("font-weight: 200")}>{c.footer.grass}</span></span>
               </div>
               <p style={css("margin: 10px 0 0; font-size: 14px; line-height: 1.6")}>{c.footer.theWorldSFirst}</p>
+              {c.footer.newsletter ? <Newsletter c={c.footer.newsletter} /> : null}
             </div>
             <div className="sg-foot-grid" style={css("display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 56px; font-size: 13.5px")}>
               <div style={css("display: flex; flex-direction: column; gap: 10px")}>

@@ -6,6 +6,7 @@
 //   GET  /api/blogs            -> blog posts published in the admin panel (newest first), like version 1
 //   GET  /api/blogs/<address>  -> one of those posts, ready to show
 //   GET  /api/health           -> {"ok":true}
+//   GET  /api/health?db=1      -> {"ok":true,"database":"connected" | "not configured" | "unreachable"}
 //
 // Settings: the database address, from MONGODB_URI or a .env file in the project (see dburl.mjs); PORT (default 3001).
 import http from 'node:http';
@@ -98,7 +99,19 @@ export function createHandler(getDb) {
   const readBlogs = blogReader(getDb);
   return async (req, res) => {
     const url = new URL(req.url, 'http://x');
-    if (req.method === 'GET' && url.pathname === '/api/health') return reply(res, 200, { ok: true });
+    if (req.method === 'GET' && url.pathname === '/api/health') {
+      if (!url.searchParams.has('db')) return reply(res, 200, { ok: true });
+      // Lets whoever deploys the site check the database connection (no address or password is shown).
+      let database = 'connected';
+      try {
+        const db = await Promise.race([getDb(), new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
+        if (db && typeof db.command === 'function') await db.command({ ping: 1 });
+      } catch (e) {
+        database = /not set/i.test(String(e && e.message)) ? 'not configured' : 'unreachable';
+      }
+      res.setHeader('Cache-Control', 'no-store');
+      return reply(res, 200, { ok: true, database });
+    }
     if (req.method === 'GET' && /^\/api\/blogs\/?$|^\/api\/blogs\/[a-z0-9-]+\/?$/.test(url.pathname)) {
       let posts;
       try { posts = await readBlogs(); } catch (e) {

@@ -67,3 +67,32 @@ for (const [p, name] of [['/demo/', 'demo'], ['/investors/', 'investor-deck']]) 
     await expect(form.getByRole('alert')).toContainText('24 hours');
   });
 }
+
+test.describe('Footer newsletter (saved like version 1)', () => {
+  test('subscribes and sends the email with source website_footer', async ({ page }) => {
+    let sent = null;
+    await page.route('**/api/subscribe-email', async (route) => {
+      sent = JSON.parse(route.request().postData());
+      await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ success: true }) });
+    });
+    await page.goto('/');
+    const box = page.locator('footer .sg-news');
+    await box.getByLabel('Your email address').fill('reader@example.org');
+    await box.getByRole('button', { name: 'Subscribe' }).click();
+    await expect(box.locator('.sg-news-msg')).toHaveText('Successfully subscribed to our newsletter!');
+    expect(sent).toMatchObject({ email: 'reader@example.org', source: 'website_footer' });
+  });
+
+  test('already subscribed and unavailable are explained', async ({ page }) => {
+    let status = 409;
+    await page.route('**/api/subscribe-email', (route) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify({ success: false, error: 'x' }) }));
+    await page.goto('/blog/');
+    const box = page.locator('footer .sg-news');
+    await box.getByLabel('Your email address').fill('reader@example.org');
+    await box.getByRole('button', { name: 'Subscribe' }).click();
+    await expect(box.locator('.sg-news-msg')).toContainText('already subscribed');
+    status = 503;
+    await box.getByRole('button', { name: 'Subscribe' }).click();
+    await expect(box.locator('.sg-news-msg')).toContainText('isn’t available right now');
+  });
+});
