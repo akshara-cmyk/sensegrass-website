@@ -2,7 +2,31 @@
  "hero": {
   "bookADemo": "BOOK A DEMO",
   "letSLookAt": "Let’s look at the places you manage.",
-  "tellUsAboutYour": "Tell us about your land, sites or city, and the decisions you are working through. We will show you what the engine sees, and what it would recommend."
+  "tellUsAboutYour": "Tell us about your land, sites or city, and the decisions you are working through. We will show you what the engine sees, and what it would recommend.",
+  "visual": {
+   "image": "/images/solutions/land-solution.webp",
+   "alt": "Aerial view of forest canopy with an area outlined and readings for it, as the Sensegrass engine shows it",
+   "tag": "EXAMPLE VIEW",
+   "area": "Site 01 · 42 ha",
+   "readings": [
+    {
+     "k": "Canopy health",
+     "v": "0.81",
+     "u": "NDVI"
+    },
+    {
+     "k": "Soil moisture",
+     "v": "27",
+     "u": "%"
+    },
+    {
+     "k": "Change since last pass",
+     "v": "+3.2",
+     "u": "%"
+    }
+   ],
+   "caption": "An example of what the engine shows for a site: its boundary, live readings, and what changed."
+  }
  },
  "form": {
   "thankYouWeWill": "Thank you. We will be in touch within one working day.",
@@ -40,7 +64,9 @@
   "contactUs": "CONTACT",
   "emailLabel": "Email us",
   "email": "founders@sensegrass.com",
-  "wherePresent": "WHERE WE ARE"
+  "wherePresent": "WHERE WE ARE",
+  "whereTitle": "Working across six countries.",
+  "whereText": "Wherever your land, sites or city are, we can map them from space. Our team works from these places."
  },
  "data": {
   "steps": [

@@ -59,18 +59,37 @@ class Component extends React.Component {
         <Nav active="demo" content={this.props.content && this.props.content.nav} />
         <main id="main" tabIndex={-1} style={css("outline: none")}>
         <section className="sg-hero" style={css("position: relative; overflow: hidden; background: #102D27; color: #FAF8F1; padding: 104px 0 96px")}>
-          <div aria-hidden="true" className="sg-diamond" style={css("position: absolute; left: 82%; top: 50%; width: 380px; height: 380px; border: 1px solid rgba(183,200,167,0.28); transform: translate(-50%,-50%) rotate(45deg)")}>
-            <div style={css("position: absolute; left: -4px; top: -4px; width: 7px; height: 7px; border-radius: 50%; background: #B7C8A7")}></div>
-          </div>
-          <div aria-hidden="true" className="sg-diamond-r" style={css("position: absolute; left: 82%; top: 50%; width: 220px; height: 220px; border: 1px solid rgba(250,248,241,0.14); transform: translate(-50%,-50%) rotate(45deg)")}></div>
-          <div aria-hidden="true" className="sg-scan" style={css("position: absolute; top: 0; bottom: 0; width: 160px; background: linear-gradient(90deg, rgba(183,200,167,0), rgba(183,200,167,0.07), rgba(183,200,167,0))")}></div>
-          <div className="sg-wrap sg-intro" style={css("position: relative")}>
+          <div className="sg-wrap sg-dhero">
+          <div className="sg-intro" style={css("position: relative")}>
             <div style={css("display: flex; align-items: center; gap: 12px; font-family: var(--f-bc), sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.22em; color: #B7C8A7")}>
               <span style={css("width: 24px; height: 1px; background: #B7C8A7")}></span>
               {c.hero.bookADemo}
             </div>
             <h1 className="sg-h1" style={css("margin: 22px 0 0; max-width: 900px; font-family: var(--f-bc), sans-serif; font-weight: 500; font-size: 64px; line-height: 1.04; color: #FAF8F1")}>{maskWords(c.hero.letSLookAt, 0)}</h1>
             <p style={css("margin: 24px 0 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: rgba(250,248,241,0.8)")}>{c.hero.tellUsAboutYour}</p>
+          </div>
+          {c.hero.visual ? (
+            <figure className="sg-eng">
+              <div className="sg-eng-frame">
+                <img className="sg-ken" src={c.hero.visual.image} alt={c.hero.visual.alt} width="1400" height="933" />
+                <div aria-hidden="true" className="sg-scan"></div>
+                <svg className="sg-eng-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path className="sg-eng-area" pathLength="1" d="M22 30 L58 22 L76 38 L70 70 L40 78 L18 60 Z" />
+                </svg>
+                <span aria-hidden="true" className="sg-eng-pin" style={{ left: '46%', top: '48%' }}><i className="sg-ping"></i></span>
+                <span aria-hidden="true" className="sg-eng-c sg-eng-c1"></span><span aria-hidden="true" className="sg-eng-c sg-eng-c2"></span>
+                <span aria-hidden="true" className="sg-eng-c sg-eng-c3"></span><span aria-hidden="true" className="sg-eng-c sg-eng-c4"></span>
+                <span className="sg-eng-tag">{c.hero.visual.tag}</span>
+                <span className="sg-eng-area-l">{c.hero.visual.area}</span>
+                <ul className="sg-eng-read">
+                  {(c.hero.visual.readings || []).map((r) => (
+                    <li key={r.k}><span className="k">{r.k}</span><span className="v">{r.v}<small>{r.u}</small></span></li>
+                  ))}
+                </ul>
+              </div>
+              <figcaption>{c.hero.visual.caption}</figcaption>
+            </figure>
+          ) : null}
           </div>
         </section>
         <section style={css("padding: 112px 0;")}>
@@ -165,22 +184,30 @@ class Component extends React.Component {
                       {c.form.contactUs}
                     </h2>
                     <p className="sg-contact-mail">{c.form.emailLabel}: <a href={`mailto:${c.form.email}`}>{c.form.email}</a></p>
-                    {v.offices.length ? (
-                      <>
-                        <h3 className="sg-contact-sub">{c.form.wherePresent}</h3>
-                        <ul className="sg-offices">
-                          {v.offices.map((o) => (
-                            <li key={o.country}><span>{o.country}</span>{o.city ? <span className="sg-office-city"><span className="sg-sr">, </span>{o.city}</span> : null}{o.address ? <span className="sg-office-addr"><span className="sg-sr">, </span>{o.address}</span> : null}</li>
-                          ))}
-                        </ul>
-                      </>
-                    ) : null}
                   </div>
                 ) : null}
               </aside>
             </div>
           </div>
         </section>
+        {v.offices.length ? (
+          <section className="sg-where" aria-labelledby="sg-where-h">
+            <img className="sg-where-bg" src="/images/solutions/farm-solution.webp" alt="" width="1400" height="933" loading="lazy" />
+            <div className="sg-wrap sg-where-in">
+              <div className="sg-where-k">
+                <span aria-hidden="true"></span>
+                {c.form.wherePresent}
+              </div>
+              <h2 id="sg-where-h" className="sg-where-h">{c.form.whereTitle}</h2>
+              <p className="sg-where-p">{c.form.whereText}</p>
+              <ul className="sg-offices">
+                {v.offices.map((o) => (
+                  <li key={o.country}><span>{o.country}</span>{o.city ? <span className="sg-office-city"><span className="sg-sr">, </span>{o.city}</span> : null}{o.address ? <span className="sg-office-addr"><span className="sg-sr">, </span>{o.address}</span> : null}</li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ) : null}
         </main>
         <Footer  content={this.props.content && this.props.content.footer} />
       </div>
